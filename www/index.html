@@ -2423,7 +2423,7 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
     // pembagian Sisa Bersih, bukan pengeluaran (lihat getSisaBersihNow/getSumAlokasi).
     // Dengan begitu: Pemasukan − Terpakai = Sisa (konsisten).
     const terpakai = fixed + anak + mut + varTot + renTot;
-    const sisaAkhir = getSisaTotal();              // kanonik, sama dengan seluruh app
+    const sisaAkhir = getSisaBersihNow(); // hanyalah sisa bersih = pemasukan - tetap - anak - mutasi (tanpa dikurangi variabel/rencana)
     const pct = (v)=> base? Math.round(v/base*100):0;
     const terpakaiAlok = getTotalTerpakai();        // yang benar2 keluar dari alokasi
     const overBudget = sisaAkhir < 0 || terpakai > base;
@@ -3321,6 +3321,18 @@ document.getElementById('importArchiveFile')?.addEventListener('change', (e)=>{
       snap._meta.ditutup = snap._meta.ditutup || new Date().toISOString();
       snap._meta.periode = snap._meta.periode || labelPeriode(key);
       snap._meta.bulan = key;
+      // === Rekalkulasi sisa bersih untuk deck laporan ===
+      // Rumus: pemasukan - tetap - anak - mutasi (sesuai spesifikasi: mutasi mengurangi pemasukan, bukan pengeluaran)
+      // Ambil nilai langsung dari objek backup (rather than num() which needs DOM elements)
+      const incWill = Number(obj.incWill)||0;
+      const incWife = Number(obj.incWife)||0;
+      const pemasukanTambahan = (obj.pemasukanTambahan||[]).reduce((a,t)=>a+Number(t.nominal||0),0);
+      const base = incWill + incWife + pemasukanTambahan;
+      const mut = Number(obj.mutasiTabungan)||0;
+      const fixed = Number(obj.fixBensin)||0 + Number(obj.fixCicilan)||0 + Number(obj.fixRumah)||0;
+      const anak = (Number(obj.popokQty)||0)*(Number(obj.popokHarga)||0) + (Number(obj.susuQty)||0)*(Number(obj.susuHarga)||0);
+      snap.sisa = Math.max(0, base - mut - fixed - anak);
+      // ===============================================
       // merge: jangan timpa kalau sudah ada yang lebih baru
       const existing = reports[key];
       if(existing){
