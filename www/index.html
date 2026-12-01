@@ -640,16 +640,25 @@ body{background:var(--bg); color:var(--ink); font-size:14px; -webkit-font-smooth
 /* Pengeluaran: form di kiri, daftar di kanan. Tanpa preset/contoh cepat. */
 .var-layout{display:grid; grid-template-columns:minmax(280px,340px) minmax(0,1fr); gap:18px; align-items:start}
 .var-form-pane{padding-right:18px; border-right:1px solid var(--line)}
-.var-list-pane{min-width:0}
+.var-list-pane{min-width:0; padding:16px; background:var(--accent-soft);
+  border:1px solid var(--accent-2); border-radius:var(--r-card)}
+.var-list-pane .var-pane-head{margin:-16px -16px 14px; padding:12px 16px;
+  background:var(--accent); border-radius:var(--r-card) var(--r-card) 0 0}
+.var-list-pane .var-pane-head h3{color:var(--accent-ink); font-size:.88rem}
+.var-list-pane .var-pane-head p{color:rgba(255,255,255,.86)}
 .var-pane-head{margin-bottom:12px}
 .var-pane-head h3{margin:0; font-size:.82rem; font-weight:750; color:var(--ink)}
 .var-pane-head p{margin:2px 0 0; font-size:.72rem; color:var(--ink-muted)}
 .var-layout .var-form{grid-template-columns:1fr; gap:10px; margin-bottom:0}
 .var-layout .var-form label{font-size:.68rem; letter-spacing:.04em}
-.var-list-pane .total-row{margin-top:10px}
+.var-table-wrap{margin-top:10px; background:var(--surface); border-color:var(--accent-2) !important}
+.var-list-pane .total-row{margin-top:10px; border-top-color:var(--accent-2)}
+@media(min-width:901px){ .var-list-pane{min-height:460px} }
 @media(max-width:900px){
   .var-layout{grid-template-columns:1fr; gap:16px}
   .var-form-pane{padding-right:0; padding-bottom:16px; border-right:none; border-bottom:1px solid var(--line)}
+  .var-list-pane{padding:14px}
+  .var-list-pane .var-pane-head{margin:-14px -14px 12px; padding:11px 14px}
   .var-layout .var-form{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
@@ -1020,7 +1029,7 @@ html.motion-ready [data-reveal].is-visible{
               <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
             </select>
           </div>
-          <div style="overflow:auto; border:1px solid var(--border); border-radius:12px; max-height:320px">
+          <div class="var-table-wrap" style="overflow:auto; border:1px solid var(--border); border-radius:12px; max-height:320px">
             <table class="var-table" id="varTable">
               <thead><tr><th>Nama</th><th>Kategori</th><th>Harga per Item</th><th>Periode</th><th>Keterangan</th><th style="width:70px">Aksi</th></tr></thead>
               <tbody id="varBody"></tbody>
@@ -3589,7 +3598,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-01-g';
+const APP_BUILD='2026-12-01-h';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');

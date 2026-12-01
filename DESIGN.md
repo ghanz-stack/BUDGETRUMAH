@@ -44,6 +44,7 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - Desktop (≥901px): form tambah di kiri, daftar + filter + total di kanan, dipisah garis 1px.
 - Tablet/HP (≤900px): form di atas, daftar di bawah; form 2 kolom di tablet dan 1 kolom di HP.
 - Quick-add/contoh `＋ Kuota 250rb` … `＋ Sekolah 500rb` **dihapus**, termasuk handler matinya. Tidak ada preset pengganti.
+- Daftar pengeluaran adalah kartu besar bermist-teal (`--accent-soft` = `#CDEDF6`), border teal (`--accent-2` = `#5EB1BF`), header ink (`--accent` = `#042A2B`) dengan teks putih. Tabel tetap putih agar angka mudah dipindai.
 - Impor struk tetap penuh lebar di bawah kedua panel.
 
 ## QA minimum
