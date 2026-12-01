@@ -1253,8 +1253,8 @@ function loadCustomMode(id){
   let vals=[...m.vals];
   if(vals.length===6) vals=[vals[0],vals[1],vals[2],vals[3],vals[4],vals[5],350000,300000];
   else if(vals.length===7) vals=[...vals,300000];
-  // clamp ke sisaBersih saat load biar tidak over
-  const sisa=getSisaBersih();
+  // clamp ke Sisa untuk Alokasi saat load biar tidak over
+  const sisa=getSisaUntukAlokasi();
   const sum=vals.reduce((a,v)=>a+v,0);
   if(sum > sisa){
     const ratio=sisa/sum;
@@ -2425,10 +2425,10 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
     const renTot=getTotalRencana();
     const alok=getSumAlokasi();
     // === KARTU REKAP ===
-    // "Terpakai" = uang yang KELUAR/terikat. Alokasi TIDAK ikut — alokasi adalah
-    // pembagian Sisa untuk Alokasi, bukan pengeluaran.
-    // Dengan begitu: Pemasukan − Terpakai = Sisa (konsisten).
-    const terpakai = penguranganTetap + anak + varTot; // rencana tidak ikut: bukan uang yang keluar
+    // "Terpakai" = uang yang KELUAR/terikat: tetap + mutasi + anak + variabel + rencana.
+    // Alokasi TIDAK ikut (hanya pembagian Sisa untuk Alokasi).
+    // Catatan: sisaAkhir = pemasukan − tetap − mutasi − anak − variabel (rencana tidak dipotong).
+    const terpakai = penguranganTetap + anak + varTot + renTot;
     const sisaAkhir = getSisaBersihNow(); // pemasukan − pengurangan tetap − anak − variabel
     const pct = (v)=> base? Math.round(v/base*100):0;
     const terpakaiAlok = getTotalTerpakai();        // yang benar2 keluar dari alokasi
@@ -3372,7 +3372,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-01-a';
+const APP_BUILD='2026-12-01-b';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
@@ -4596,8 +4596,9 @@ function renderRekapSesi(snap, arsip){
   box.style.display='block';
   const r=snap.rekap||{};
   const pemasukan   = snap.base||0;
-  const pengeluaran = (r.pengeluaran!==undefined) ? r.pengeluaran : ((snap.fixed||0)+(snap.anak||0)+(snap.varTot||0)+(snap.renTot||0));
   const tabungan    = (r.tabungan!==undefined)    ? r.tabungan    : (snap.mut||0);
+  const pengeluaran = (r.pengeluaran!==undefined) ? r.pengeluaran
+    : (((snap.fixed||0)+(snap.mut||0))+(snap.anak||0)+(snap.varTot||0)+(snap.renTot||0));
   const dana        = (r.danaTerkumpul!==undefined)? r.danaTerkumpul
                         : (snap.rencana||[]).reduce((a,x)=>a+(Number(x.terkumpul)||0),0);
   const cicilanSisa = (typeof r.cicilanSisa==='number') ? r.cicilanSisa : null;
