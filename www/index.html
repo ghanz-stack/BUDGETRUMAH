@@ -637,6 +637,25 @@ body{background:var(--bg); color:var(--ink); font-size:14px; -webkit-font-smooth
 .console{border-radius:10px; border-color:#042A2B}
 .kpi span{border-radius:6px; background:var(--surface-2); font-size:.7rem}
 
+/* Pengeluaran: form di kiri, daftar di kanan. Tanpa preset/contoh cepat. */
+.var-layout{display:grid; grid-template-columns:minmax(280px,340px) minmax(0,1fr); gap:18px; align-items:start}
+.var-form-pane{padding-right:18px; border-right:1px solid var(--line)}
+.var-list-pane{min-width:0}
+.var-pane-head{margin-bottom:12px}
+.var-pane-head h3{margin:0; font-size:.82rem; font-weight:750; color:var(--ink)}
+.var-pane-head p{margin:2px 0 0; font-size:.72rem; color:var(--ink-muted)}
+.var-layout .var-form{grid-template-columns:1fr; gap:10px; margin-bottom:0}
+.var-layout .var-form label{font-size:.68rem; letter-spacing:.04em}
+.var-list-pane .total-row{margin-top:10px}
+@media(max-width:900px){
+  .var-layout{grid-template-columns:1fr; gap:16px}
+  .var-form-pane{padding-right:0; padding-bottom:16px; border-right:none; border-bottom:1px solid var(--line)}
+  .var-layout .var-form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .var-layout .var-form{grid-template-columns:1fr}
+}
+
 /* Deck: transform saja, jangan disentuh motion layout. */
 .deck-card{border-radius:var(--r-card); box-shadow:var(--shadow-1)}
 .deck-header{background:var(--ink) !important}
@@ -967,51 +986,51 @@ html.motion-ready [data-reveal].is-visible{
 
   <!-- VARIABEL -->
   <section class="page" id="page-pengeluaran">
-    <div class="page-title"><div class="icon sky">📦</div><div><h2>Pengeluaran</h2><p>Kuota, servis, pajak, Morinaga, sekolah — nominal beda tiap bulan. Tambah/edit/hapus, kategori auto-rekap.</p></div><span class="badge" id="badgeVariabel">Rp0 /bulan</span></div>
+    <div class="page-title"><div class="icon sky">📦</div><div><h2>Pengeluaran</h2><p>Catat pengeluaran yang nominalnya beda tiap bulan. Tambah/edit/hapus, kategori auto-rekap.</p></div><span class="badge" id="badgeVariabel">Rp0 /bulan</span></div>
     <div class="card">
-      <div class="var-form" id="varForm">
-        <div><label>Nama pengeluaran</label><input class="txt" id="varNama" placeholder="cth: Kuota Internet"></div>
-        <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varKategori">
-          <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
-        </select></div>
-        <div id="varTujuanWrap" style="display:none"><label>🏦 Alokasi tujuan <span>— dari 8 pos alokasi mana dananya diambil</span></label><select id="varTujuan">
-          <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option>
-        </select></div>
-        <div><label>Harga per Item (Rp) <span title="Yang dicatat untuk 1 item pembelian. Kalau struk di-import per item, isi ini = harga item SETELAH dikurangi hemat/diskon. Example: AYAM SAYAP UJUNG, QTY 220, 14.940 - 1.760 hemat = 13.180" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><input class="txt" id="varNominal" inputmode="numeric" placeholder="13180"></div>
-        <div><label>Periode <span title="Bulanan=tap bulan nominal tetap | Bulanan Variabel=tap bulan nominal beda (isi estimasi) | Tidak Tentu=insidental, isi estimasi/bulan atau 0 | Tahunan=1x/tahun auto ÷12" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varPeriode">
-          <option value="Bulanan">Bulanan</option><option value="Bulanan Variabel">Bulanan Variabel</option><option value="Tidak Tentu">Tidak Tentu</option><option value="Tahunan">Tahunan (÷12)</option>
-        </select></div>
-        <div><label>Keterangan</label><input class="txt" id="varKet" placeholder="cth: 2 HP + wifi"></div>
-        <div style="display:flex; gap:6px; align-items:end">
-          <button class="btn btn-accent" id="btnAddVar" style="white-space:nowrap">＋ Tambah</button>
-          <button class="btn btn-accent" id="btnSaveVar" style="display:none">💾 Simpan</button>
-          <button class="btn btn-soft" id="btnCancelVar" style="display:none">Batal</button>
+      <div class="var-layout">
+        <div class="var-pane var-form-pane">
+          <div class="var-pane-head"><h3>Tambah pengeluaran</h3><p>Satu baris untuk satu item atau estimasi bulanan.</p></div>
+          <div class="var-form" id="varForm">
+            <div><label>Nama pengeluaran</label><input class="txt" id="varNama" placeholder="cth: Kuota Internet"></div>
+            <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varKategori">
+              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
+            </select></div>
+            <div id="varTujuanWrap" style="display:none"><label>🏦 Alokasi tujuan <span>— dari 8 pos alokasi mana dananya diambil</span></label><select id="varTujuan">
+              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option>
+            </select></div>
+            <div><label>Harga per Item (Rp) <span title="Yang dicatat untuk 1 item pembelian. Kalau struk di-import per item, isi ini = harga item SETELAH dikurangi hemat/diskon. Example: AYAM SAYAP UJUNG, QTY 220, 14.940 - 1.760 hemat = 13.180" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><input class="txt" id="varNominal" inputmode="numeric" placeholder="13180"></div>
+            <div><label>Periode <span title="Bulanan=tap bulan nominal tetap | Bulanan Variabel=tap bulan nominal beda (isi estimasi) | Tidak Tentu=insidental, isi estimasi/bulan atau 0 | Tahunan=1x/tahun auto ÷12" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varPeriode">
+              <option value="Bulanan">Bulanan</option><option value="Bulanan Variabel">Bulanan Variabel</option><option value="Tidak Tentu">Tidak Tentu</option><option value="Tahunan">Tahunan (÷12)</option>
+            </select></div>
+            <div><label>Keterangan</label><input class="txt" id="varKet" placeholder="cth: 2 HP + wifi"></div>
+            <div style="display:flex; gap:6px; align-items:end">
+              <button class="btn btn-accent" id="btnAddVar" style="white-space:nowrap">＋ Tambah</button>
+              <button class="btn btn-accent" id="btnSaveVar" style="display:none">💾 Simpan</button>
+              <button class="btn btn-soft" id="btnCancelVar" style="display:none">Batal</button>
+            </div>
+          </div>
+        </div>
+        <div class="var-pane var-list-pane">
+          <div class="var-pane-head"><h3>Daftar pengeluaran</h3><p>Filter, ubah, atau hapus item yang sudah dicatat.</p></div>
+          <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center">
+            <input class="txt" id="varFilter" placeholder="🔍 Filter nama/kategori..." style="flex:1; min-width:160px; font-size:.78rem; padding:6px 10px">
+            <select id="varFilterKat" class="txt" style="width:180px; font-size:.78rem; padding:6px 8px">
+              <option value="">Semua kategori</option>
+              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
+            </select>
+          </div>
+          <div style="overflow:auto; border:1px solid var(--border); border-radius:12px; max-height:320px">
+            <table class="var-table" id="varTable">
+              <thead><tr><th>Nama</th><th>Kategori</th><th>Harga per Item</th><th>Periode</th><th>Keterangan</th><th style="width:70px">Aksi</th></tr></thead>
+              <tbody id="varBody"></tbody>
+            </table>
+          </div>
+          <div class="muted" style="margin-top:6px"><b>Harga per Item</b> = nominal yang dicatat untuk 1 item (mis. 1 baris struk atau 1 Hb). Untuk periode <b>Tahunan</b>, nominal yang dicatat adalah nilai setahun dan otomatis dibagi 12 saat dijumlahkan ke total bulanan.</div>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px" id="catRekap"></div>
+              <div class="total-row"><span>Total Variabel per bulan</span><span id="totalVariabel">Rp0</span></div>
         </div>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px" id="presetVariabel">
-        <button class="pill" data-add="kuota">＋ Kuota 250rb</button>
-        <button class="pill" data-add="motor">＋ Servis Motor 150rb</button>
-        <button class="pill" data-add="mobil">＋ Servis Mobil 300rb</button>
-        <button class="pill" data-add="pajak">＋ Pajak 2jt/th</button>
-        <button class="pill" data-add="morinaga">＋ Morinaga 400rb</button>
-        <button class="pill" data-add="sekolah">＋ Sekolah 500rb</button>
-      </div>
-      <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center">
-        <input class="txt" id="varFilter" placeholder="🔍 Filter nama/kategori..." style="flex:1; min-width:160px; font-size:.78rem; padding:6px 10px">
-        <select id="varFilterKat" class="txt" style="width:180px; font-size:.78rem; padding:6px 8px">
-          <option value="">Semua kategori</option>
-          <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
-        </select>
-      </div>
-      <div style="overflow:auto; border:1px solid var(--border); border-radius:12px; max-height:320px">
-        <table class="var-table" id="varTable">
-          <thead><tr><th>Nama</th><th>Kategori</th><th>Harga per Item</th><th>Periode</th><th>Keterangan</th><th style="width:70px">Aksi</th></tr></thead>
-          <tbody id="varBody"></tbody>
-        </table>
-      </div>
-      <div class="muted" style="margin-top:6px"><b>Harga per Item</b> = nominal yang dicatat untuk 1 item (mis. 1 baris struk atau 1 Hb). Untuk periode <b>Tahunan</b>, nominal yang dicatat adalah nilai setahun dan otomatis dibagi 12 saat dijumlahkan ke total bulanan.</div>
-      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px" id="catRekap"></div>
-      <div class="total-row"><span>Total Variabel per bulan</span><span id="totalVariabel">Rp0</span></div>
       <hr class="sep">
       <div style="background:#F6FBFC; border:1px solid #5EB1BF; border-radius:12px; padding:12px">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px"><span style="font-size:18px">🧾</span><b style="font-size:.9rem">Import Struk Belanja (Super Indo E-Receipt)</b><span class="badge" style="margin-left:auto">PDF → Variabel</span></div>
@@ -2948,22 +2967,6 @@ document.getElementById('btnCancelVar').addEventListener('click', cancelEditVar)
 document.getElementById('varNominal').addEventListener('input', e=>{
   const raw=rawDigits(e.target.value); e.target.value= raw? fmtRibuan(Number(raw)) : "";
 });
-document.querySelectorAll('#presetVariabel [data-add]').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    const map={
-      kuota:{nama:"Kuota", kategori:"Kuota", nominal:250000, periode:"Bulanan", ket:"Bulanan"},
-      motor:{nama:"Perawatan Motor", kategori:"Kuota", nominal:150000, periode:"Tidak Tentu", ket:"Tidak tentu"},
-      mobil:{nama:"Perawatan Mobil", kategori:"Kuota", nominal:300000, periode:"Tidak Tentu", ket:"Tidak tentu"},
-      pajak:{nama:"Pajak Kendaraan", kategori:"Kuota", nominal:2000000, periode:"Tahunan", ket:"1 tahun sekali"},
-      morinaga:{nama:"Susu Morinaga", kategori:"Kuota", nominal:400000, periode:"Bulanan Variabel", ket:"Bulanan tidak tentu"},
-      sekolah:{nama:"Sekolah Anak", kategori:"Kuota", nominal:500000, periode:"Bulanan Variabel", ket:"Bulanan / tidak tentu"},
-    };
-    const d=map[b.dataset.add]; if(!d) return;
-    if(variabel.some(v=>v.nama===d.nama)){ alert('Sudah ada'); return; }
-    variabel.push({id:Date.now()+Math.random(), ...d});
-    saveVariabel(); renderVariabel(); calc();
-  });
-});
 document.getElementById('btnAddRen').addEventListener('click', addRen);
 document.getElementById('btnSaveRen').addEventListener('click', addRen);
 document.getElementById('btnCancelRen').addEventListener('click', cancelEditRen);
@@ -3586,7 +3589,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-01-f';
+const APP_BUILD='2026-12-01-g';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');

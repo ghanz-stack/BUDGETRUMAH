@@ -39,5 +39,12 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - `#042A2B` di `#5EB1BF` / `#CDEDF6` / `#EF7B45`: aman.
 - Hindari teks putih di teal, mist, dan orange.
 
+## Halaman Pengeluaran
+- Style: **Kerja Padat** — tabel lebih utama daripada kartu, aksi utama konsisten di kiri.
+- Desktop (≥901px): form tambah di kiri, daftar + filter + total di kanan, dipisah garis 1px.
+- Tablet/HP (≤900px): form di atas, daftar di bawah; form 2 kolom di tablet dan 1 kolom di HP.
+- Quick-add/contoh `＋ Kuota 250rb` … `＋ Sekolah 500rb` **dihapus**, termasuk handler matinya. Tidak ada preset pengganti.
+- Impor struk tetap penuh lebar di bawah kedua panel.
+
 ## QA minimum
 375 / 768 / 1280 px, tanpa overflow horizontal; reduced-motion aktif; console error = 0; regresi rumus sisa 26/26 PASS.
