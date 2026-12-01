@@ -717,9 +717,9 @@ body.hide-nominal input.qty:focus {
         <div id="cicMobilRiwayat" style="margin-top:6px; max-height:80px; overflow:auto; font-size:.62rem; color:var(--muted)"></div>
       </div>
         <div class="row"><label>🏡 Rumah</label><input class="money" id="fixRumah" inputmode="numeric"></div>
-        <div class="row"><label>🏦 Mutasi ambil tabungan <span>— pindah ke tabungan (total tetap)</span></label><input class="money" id="mutasiTabungan" inputmode="numeric" style="width:150px"></div>
+        <div class="row"><label>🏦 Mutasi Ke Tabungan <span>— pindah ke tabungan (total pengurangan tetap)</span></label><input class="money" id="mutasiTabungan" inputmode="numeric" style="width:150px"></div>
         <div class="row"><label>📝 Keterangan mutasi</label><input class="txt" id="mutasiKet" placeholder="cth: Tutup minus belanja Agustus"></div>
-        <div class="total-row"><span>Total Tetap</span><span id="totalFixed">Rp0</span></div>
+        <div class="total-row"><span>Total pengurangan tetap</span><span id="totalFixed">Rp0</span></div>
         <div style="margin-top:10px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:10px">
           <div style="display:flex; gap:6px; align-items:end; flex-wrap:wrap">
             <div style="flex:1; min-width:140px"><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Nama Sesi Tetap</label><input class="txt" id="tetapSesiNama" placeholder="mis: Normal, Lebaran, Hemat"></div>
@@ -730,7 +730,7 @@ body.hide-nominal input.qty:focus {
         </div>
       </div>
       <div class="card">
-        <div class="card-head"><div class="icon amber">👶</div><div><h2>Anak</h2><p>Popok & susu</p></div><span class="badge" id="badgeAnak">~958rb</span></div>
+        <div class="card-head"><div class="icon amber">👶</div><div><h2>Pengeluaran Anak</h2><p>Popok & susu</p></div><span class="badge" id="badgeAnak">~958rb</span></div>
         <div class="row"><label>Popok <span>pack × harga</span></label><div class="inp-wrap"><input class="qty" id="popokQty" type="number" min="0"><input class="money" id="popokHarga" style="width:112px" inputmode="numeric"></div></div>
         <div class="row"><label>Susu <span>karton × harga</span></label><div class="inp-wrap"><input class="qty" id="susuQty" type="number" min="0"><input class="money" id="susuHarga" style="width:112px" inputmode="numeric"></div></div>
         <div class="total-row"><span>Total Anak</span><span id="totalAnak">Rp0</span></div>
@@ -926,7 +926,7 @@ body.hide-nominal input.qty:focus {
       <div class="row" style="flex-direction:column; align-items:stretch; gap:6px; margin-top:10px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:10px">
         <div style="display:flex; justify-content:space-between; align-items:center"><label style="font-weight:800; color:#065F46">💰 Sisa Alokasi</label><span class="badge" id="badgeSisaAlokasi" style="background:#065F46; color:#fff">Rp0</span></div>
         <input type="range" class="slider" id="slSisa" min="0" max="4000000" step="10000" disabled style="opacity:0.7">
-        <div style="display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted)"><span id="info_sisaAlokasi">Otomatis: Sisa Bersih − Total 8 Alokasi</span><span id="pctSisaAlokasi" style="font-weight:700; color:#059669">0%</span></div>
+        <div style="display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted)"><span id="info_sisaAlokasi">Otomatis: Sisa untuk Alokasi − Total 8 Alokasi</span><span id="pctSisaAlokasi" style="font-weight:700; color:#059669">0%</span></div>
         <div class="alokasi-bar" id="bar_sisaAlokasi"><div class="fill-sisa" style="width:0%; background:#059669"></div></div>
       </div>
         <hr class="sep">
@@ -2109,39 +2109,37 @@ try{
 }catch(e){ console.warn('[migrasi kategori] gagal', e); }
 function isAlokasiLocked(){ try{ return localStorage.getItem('budget-alokasi-locked')==='1'; }catch(e){ return false; } }
 // === RUMUS KANONIK — semua tampilan, donat, clamp & bagi rata WAJIB pakai ini ===
-// sebelumnya tiap bagian punya rumus sendiri → sisa occasionally selisih
+// Sisa Bersih = uang yang benar-benar tersisa setelah SEMUA pengeluaran.
+// Sisa untuk Alokasi = dasar pembagian 8 poin (diukur sebelum variabel dipakai).
 function getTotalVariabel(){ return variabel.reduce((a,v)=>a+monthlyOf(v),0); }
+function getPemasukanSekarang(){ return num('incWill')+num('incWife')+pemasukanTambahan.reduce((a,t)=>a+t.nominal,0); }
+function getTotalPenguranganTetap(){
+  // Mutasi ke tabungan ikut mengurangi pemasukan, bukan pengeluaran variabel.
+  return num('fixBensin')+num('fixCicilan')+num('fixRumah')+(num('mutasiTabungan')||0);
+}
+function getPengeluaranAnak(){ return num('popokQty')*num('popokHarga')+num('susuQty')*num('susuHarga'); }
+function getSisaUntukAlokasi(){
+  return Math.max(0, getPemasukanSekarang()-getTotalPenguranganTetap()-getPengeluaranAnak());
+}
+// Sisa total mentah (bisa negatif) — dipakai penanda over budget.
+function getSisaTotal(){
+  return getPemasukanSekarang()-getTotalPenguranganTetap()-getPengeluaranAnak()-getTotalVariabel();
+}
+function getSisaBersihNow(){ return Math.max(0, getSisaTotal()); }
 function getTotalRencana(){
   // RENCANA = DINAMIS dari kelebihan budget setelah alokasi 8 poin penuh
-  // BUKAN pengeluaran tetap - hanya kelebihan budget setelah alokasi 8 poin penuh
-  const sisaBersih = getSisaBersihNow();
+  // Dasarnya Sisa untuk Alokasi, bukan sisa akhir setelah variabel dipakai.
+  const sisaAlokasi = getSisaUntukAlokasi();
   const totalAlokasi = getSumAlokasi();
-  return Math.max(0, sisaBersih - totalAlokasi);
-}
-function getSisaBersihNow(){
-  const base=num('incWill')+num('incWife')+pemasukanTambahan.reduce((a,t)=>a+t.nominal,0);
-  const mut=num('mutasiTabungan')||0;
-  const fixed=num('fixBensin')+num('fixCicilan')+num('fixRumah');
-  const anak=num('popokQty')*num('popokHarga')+num('susuQty')*num('susuHarga');
-  // Sisa Bersih = Pemasukan - Tetap - Anak - Mutasi (TANPA rencana, rencana dinamis dari sisa)
-  return Math.max(0, base - mut - fixed - anak);
+  return Math.max(0, sisaAlokasi - totalAlokasi);
 }
 function getSumAlokasi(){ return ALOKASI_IDS.reduce((a,id)=>a+num(id),0); }
-function getSisaBelumAlokasi(){ return getSisaBersihNow() - getSumAlokasi(); } // bisa negatif = over budget
+function getSisaBelumAlokasi(){ return getSisaUntukAlokasi() - getSumAlokasi(); } // bisa negatif = over budget
 // pengeluaran yang kategorinya tidak termasuk 8 alokasi (harus 0 setelah migrasi)
 // 'Tabungan' dikecualikan — ia memang sengaja di luar 8 alokasi (ambil dari saldo tabungan)
 function getPengeluaranLuarAlokasi(){ return variabel.filter(v=>v.kategori!==KATEGORI_TABUNGAN && !ALOKASI_KATEGORI.includes(v.kategori)); }
 // pengeluaran yang memang mengurangi alokasi
 function getTotalTerpakai(){ return variabel.filter(v=>ALOKASI_KATEGORI.includes(v.kategori)).reduce((a,v)=>a+monthlyOf(v),0); }
-// sisa total = Sisa Bersih − total pengeluaran (uang yang benar-benar tersisa)
-function getSisaTotal(){ 
-  // Sisa Total = Sisa Bersih - Variabel - Rencana Dinamis
-  // Rencana dinamis = kelebihan budget setelah alokasi 8 poin penuh
-  const sisaBersih = getSisaBersihNow();
-  const totalTerpakai = getTotalTerpakai();
-  const rencanaDinamis = getTotalRencana();
-  return sisaBersih - totalTerpakai - rencanaDinamis;
-}
 // === TABUNGAN ===
 // Kategori 'Tabungan' = belanja yang dibiayai dari saldo tabungan (bukan dari alokasi bulan ini)
 // (deklarasi KATEGORI_TABUNGAN ada di atas, sebelum migrasi)
@@ -2208,16 +2206,18 @@ function setAlokasiLock(locked){
 }
 function calc(){
   applyLockState(); // kunci alokasi selalu sinkron, walau hitungan lain error
-  const incomeBase=num("incWill")+num("incWife"); const tambahan=pemasukanTambahan.reduce((a,t)=>a+t.nominal,0); const mutasi=num("mutasiTabungan")||0; const income=incomeBase+tambahan; // total = Will+Istri+Tambahan, mutasi mindahin
+  const incomeBase=num("incWill")+num("incWife"); const tambahan=pemasukanTambahan.reduce((a,t)=>a+t.nominal,0); const mutasi=num("mutasiTabungan")||0; const income=incomeBase+tambahan; // total = Will+Istri+Tambahan
   const fixed=num("fixBensin")+num("fixCicilan")+num("fixRumah");
-  const anak=num("popokQty")*num("popokHarga")+num("susuQty")*num("susuHarga");
+  const penguranganTetap=getTotalPenguranganTetap(); // Bensin + Cicilan + Rumah + Mutasi Ke Tabungan
+  const anak=getPengeluaranAnak();
   const sisaBruto=income-fixed-anak;
   const sisaSetelahMutasi=sisaBruto - mutasi;
   const badgeMut=document.getElementById("badgeMutasi"); if(badgeMut) badgeMut.textContent=rp(mutasi);
   const effEl=document.getElementById("totalEfektif"); if(effEl) effEl.textContent=rp(income - mutasi); // kas tersedia setelah mutasi
   const totalRencana=getTotalRencana();
-  const sisaBersih=getSisaBersihNow(); // model baru: pengeluaran TIDAK mengurangi sisa bersih
-  const sisaSetelahVariabel=sisaBersih; // pengeluaran mengurangi alokasi, bukan sisa
+  const sisaAlokasi=getSisaUntukAlokasi(); // dasar 8 alokasi (sebelum variabel dipakai)
+  const sisaBersih=getSisaBersihNow(); // pemasukan − pengurangan tetap − anak − variabel
+  const sisaSetelahVariabel=sisaBersih;
     const alokasi=num("alDapur")+num("alCemilan")+num("alTabungan")+num("alCadangan")+num("alWill")+num("alIstri")+num("alLaundry")+num("alART");
   // === HEADER KPI CHIPS — REAL TIME dari sumber value, update tiap calc() ===
   (function(){
@@ -2237,7 +2237,7 @@ function calc(){
     set('kpiVariabel','📦 Variabel: '+variabel.length+' pos = '+rp(_varTot),'Sumber: Menu Variabel → '+variabel.length+' pos total '+rp(_varTot)+'/bulan');
     set('kpiRencana','🎯 Rencana: '+rencana.length+' target = '+rp(_renTot)+'/bln','Sumber: Menu Rencana → '+rencana.length+' target cicilan '+rp(_renTot)+'/bulan');
     const _mutasi=num('mutasiTabungan');
-    set('kpiMutasi','🏦 Mutasi: −'+rp(_mutasi),'Sumber: Mutasi Tabungan → pindah '+rp(_mutasi)+' ke rek tabungan (total tetap '+rp(_base)+' − '+rp(_mutasi)+' = '+rp(_base-_mutasi)+' kas)');
+    set('kpiMutasi','🏦 Mutasi: −'+rp(_mutasi),'Sumber: Mutasi Ke Tabungan → pindah '+rp(_mutasi)+' ke rek tabungan (total pengurangan tetap '+rp(_base)+' − '+rp(_mutasi)+' = '+rp(_base-_mutasi)+' kas)');
     const eMut=document.getElementById('kpiMutasi'); if(eMut){ eMut.style.opacity=_mutasi===0?'0.42':'1'; eMut.style.background=_mutasi>0?'#FEF2F2':''; eMut.style.borderColor=_mutasi>0?'#FECACA':''; }
     ['kpiRumah','kpiCicilan','kpiBensin','kpiPopok','kpiSusu'].forEach(id=>{
       const e=document.getElementById(id); if(!e) return;
@@ -2248,10 +2248,10 @@ function calc(){
   })();
 
   document.getElementById("totalIncome").textContent=rp(income);
-  document.getElementById("totalFixed").textContent=rp(fixed);
-  const elTRB=document.getElementById('totalTransferBulanan'); if(elTRB) elTRB.textContent=rp(fixed + mutasi);
+  document.getElementById("totalFixed").textContent=rp(penguranganTetap);
+  const elTRB=document.getElementById('totalTransferBulanan'); if(elTRB) elTRB.textContent=rp(penguranganTetap);
   document.getElementById("totalAnak").textContent=rp(anak);
-  const elDTC=document.getElementById('dashTransferBulananCard'); if(elDTC) elDTC.textContent=rp(fixed + mutasi);
+  const elDTC=document.getElementById('dashTransferBulananCard'); if(elDTC) elDTC.textContent=rp(penguranganTetap);
   // Acuan di Menu Alokasi — Tabungan, Popok, Susu live dari sumber
   (function(){
     const pq=num('popokQty'), ph=num('popokHarga'), sq=num('susuQty'), sh=num('susuHarga');
@@ -2266,7 +2266,7 @@ function calc(){
     setT('refAnakTotal', rp(anak));
     setT('refSisaBersih', rp(sisaBersih));
   })();
-  document.getElementById("sisa").textContent=rp(sisaBruto);
+  document.getElementById("sisa").textContent=rp(sisaBersih);
   document.getElementById("sisaSetelahVariabel").textContent=rp(sisaSetelahVariabel);
   document.getElementById("sisaBersih").textContent=rp(sisaBersih);
   document.getElementById("hIncome").textContent=rp(income);
@@ -2277,30 +2277,30 @@ function calc(){
   // "Per hari" / "Per minggu" DIHAPUS sesuai permintaan — tidak ada lagi turunan sisa per waktu.
   // slider max + PAGAR KERAS — over = kunci total, tidak bisa tambah lagi
   // Sisa Alokasi — badge = uang yang BELUM dibagi ke 8 pos (harus 0 setelah alokasi penuh).
-  // Rumus lama (getSisaTotal) TIDAK berubah saat alokasi diisi → terbaca "masih ada sisa".
+  // Sisa akhir (sisa bersih) = pemasukan − pengurangan tetap − anak − variabel.
+  // Pagaran alokasi tetap memakai Sisa untuk Alokasi (sebelum variabel dipakai).
   const sum8 = getSumAlokasi();
   const totalTerpakai = getTotalTerpakai();
-  const sisaTotal = getSisaTotal(); // Sisa Bersih − total pengeluaran (untuk info)
-  const belumDialokasi = getSisaBelumAlokasi(); // Sisa Bersih − sum8 (bisa negatif = over)
+  const sisaTotal = getSisaTotal(); // sisa akhir mentah (bisa negatif)
+  const belumDialokasi = getSisaBelumAlokasi(); // Sisa untuk Alokasi − sum8 (bisa negatif = over)
   const sisaPerAlokasi = sum8 - totalTerpakai; // sisa yang sudah dialokasikan tapi belum terpakai
-  const slSisa2=document.getElementById('slSisa'); if(slSisa2){ slSisa2.max=Math.max(100000, sisaBersih); slSisa2.value=Math.max(0, belumDialokasi); }
+  const slSisa2=document.getElementById('slSisa'); if(slSisa2){ slSisa2.max=Math.max(100000, sisaAlokasi); slSisa2.value=Math.max(0, belumDialokasi); }
   const badgeSisa2=document.getElementById('badgeSisaAlokasi'); if(badgeSisa2){
-    // OVER muncul kalau: (a) alokasi melebihi sisa bersih, ATAU (b) pengeluaran melebihi sisa bersih.
-    // Dua-duanya harus terlihat — jangan sampai salah satunya ke-clamp jadi 0.
+    // OVER muncul kalau: (a) alokasi melebihi sisa untuk alokasi, ATAU (b) pengeluaran melebihi sisa akhir.
     const over2 = belumDialokasi < 0 || sisaTotal < 0;
     const overAmt = Math.min(belumDialokasi, sisaTotal);
     badgeSisa2.textContent = over2 ? 'OVER '+rp(Math.abs(overAmt)) : rp(belumDialokasi);
     badgeSisa2.style.background = over2 ? '#E11D48' : '#065F46';
   }
-  const pctSisa2=document.getElementById('pctSisaAlokasi'); if(pctSisa2) pctSisa2.textContent=sisaBersih? Math.round(belumDialokasi/sisaBersih*100)+'% belum' : '0%';
-  const barSisa2=document.getElementById('bar_sisaAlokasi'); if(barSisa2){ const f=barSisa2.querySelector('.fill-sisa'); if(f) f.style.width=(sisaBersih? Math.max(0, Math.min(100, Math.round(belumDialokasi/sisaBersih*100))):0)+'%'; }
+  const pctSisa2=document.getElementById('pctSisaAlokasi'); if(pctSisa2) pctSisa2.textContent=sisaAlokasi? Math.round(belumDialokasi/sisaAlokasi*100)+'% belum' : '0%';
+  const barSisa2=document.getElementById('bar_sisaAlokasi'); if(barSisa2){ const f=barSisa2.querySelector('.fill-sisa'); if(f) f.style.width=(sisaAlokasi? Math.max(0, Math.min(100, Math.round(belumDialokasi/sisaAlokasi*100))):0)+'%'; }
   const infoSisa2=document.getElementById('info_sisaAlokasi'); if(infoSisa2) infoSisa2.textContent =
-    (belumDialokasi < 0 ? `OVER alokasi ${rp(Math.abs(belumDialokasi))} — total 8 alokasi melebihi sisa bersih, kurangi salah satu. ` : '')
-    + (sisaTotal < 0 ? `OVER pengeluaran ${rp(Math.abs(sisaTotal))} — pengeluaran melebihi sisa bersih. ` : '')
-    + (belumDialokasi < 0 || sisaTotal < 0 ? '' : `Sisa bersih ${rp(sisaBersih)} − 8 alokasi ${rp(sum8)} = ${rp(belumDialokasi)} belum dibagi • terpakai ${rp(totalTerpakai)}, sisa di alokasi ${rp(sisaPerAlokasi)}`);
+    (belumDialokasi < 0 ? `OVER alokasi ${rp(Math.abs(belumDialokasi))} — total 8 alokasi melebihi sisa untuk alokasi, kurangi salah satu. ` : '')
+    + (sisaTotal < 0 ? `OVER pengeluaran ${rp(Math.abs(sisaTotal))} — pengeluaran melebihi sisa akhir. ` : '')
+    + (belumDialokasi < 0 || sisaTotal < 0 ? '' : `Sisa untuk alokasi ${rp(sisaAlokasi)} − 8 alokasi ${rp(sum8)} = ${rp(belumDialokasi)} belum dibagi • terpakai ${rp(totalTerpakai)}, sisa di alokasi ${rp(sisaPerAlokasi)}`);
 
     const totalAlokasiForPagar = num("alDapur")+num("alCemilan")+num("alTabungan")+num("alCadangan")+num("alWill")+num("alIstri")+num("alLaundry")+num("alART");
-const isOverAll = totalAlokasiForPagar > sisaBersih;
+const isOverAll = totalAlokasiForPagar > sisaAlokasi;
   const _slMap={slDapur:"alDapur",slCemilan:"alCemilan",slTabungan:"alTabungan",slCadangan:"alCadangan",slWill:"alWill",slIstri:"alIstri",slLaundry:"alLaundry",slART:"alART"};
   ALOKASI_SLIDERS.forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
@@ -2310,9 +2310,9 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
       el.max=cur; // pagar: mentok di nilai saat ini, cuma bisa kurangi
       el.style.opacity="0.45";
       el.style.cursor="not-allowed";
-      el.title="OVERBUDGET Rp"+fmtRibuan(totalAlokasiForPagar - sisaBersih)+" — kurangi salah satu alokasi dulu";
+      el.title="OVERBUDGET Rp"+fmtRibuan(totalAlokasiForPagar - sisaAlokasi)+" — kurangi salah satu alokasi dulu";
     } else {
-      el.max=Math.max(100000, sisaBersih);
+      el.max=Math.max(100000, sisaAlokasi);
       el.style.opacity="1";
       el.style.cursor="pointer";
       el.title="";
@@ -2340,26 +2340,26 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
   const overBanner=document.getElementById('overAlokasiBanner');
   if(overBanner){
     overBanner.style.display=isOverAll?'block':'none';
-    const sel=document.getElementById('overSelisih'); if(sel) sel.textContent=fmtRibuan(Math.max(0,totalAlokasiForPagar-sisaBersih));
+    const sel=document.getElementById('overSelisih'); if(sel) sel.textContent=fmtRibuan(Math.max(0,totalAlokasiForPagar-sisaAlokasi));
   }
-  const pct = sisaBersih>0 ? Math.min(100, (alokasi/sisaBersih)*100) : 0;
+  const pct = sisaAlokasi>0 ? Math.min(100, (alokasi/sisaAlokasi)*100) : 0;
   document.getElementById("barFill").style.width=pct+"%";
   document.getElementById("pctAlokasi").textContent=Math.round(pct)+"%";
   document.getElementById("pctAlokasiHero").textContent=Math.round(pct)+"%";
   const statusEl=document.getElementById("statusText");
-  const diff=sisaBersih-alokasi;
+  const diff=sisaAlokasi-alokasi;
   const bar=document.getElementById("barFill");
-  if(sisaBersih<=0){
-    bar.style.background='#F43F5E'; statusEl.innerHTML='<span class="dot" style="background:#F43F5E"></span><span>⚠️ Sisa bersih minus! Kurangi variabel/rencana atau naikkan pemasukan.</span>';
+  if(sisaAlokasi<=0){
+    bar.style.background='#F43F5E'; statusEl.innerHTML='<span class="dot" style="background:#F43F5E"></span><span>⚠️ Sisa untuk alokasi minus! Kurangi variabel/rencana atau naikkan pemasukan.</span>';
   } else if(diff<0){
-    bar.style.background='#F43F5E'; statusEl.innerHTML=`<span class="dot" style="background:#F43F5E"></span><span>Kelebihan ${rp(Math.abs(diff))} dari sisa bersih — kurangi alokasi.</span>`;
+    bar.style.background='#F43F5E'; statusEl.innerHTML=`<span class="dot" style="background:#F43F5E"></span><span>Kelebihan ${rp(Math.abs(diff))} dari sisa untuk alokasi — kurangi alokasi.</span>`;
   } else {
     bar.style.background='#fff'; statusEl.innerHTML=`<span class="dot"></span><span>Alokasi ${rp(alokasi)} • Sisa belum teralokasi: ${rp(diff)} — ${diff===0?'PAS!':'aman'} • <b>Sisa total ${rp(sisaTotal)}</b></span>`;
   }
-  // DONAT: berdasar Sisa Bersih, bukan ngawur — 4 alokasi + sisa belum dialokasikan
+  // DONAT: berdasar Sisa untuk Alokasi, bukan ngawur — 4 alokasi + sisa belum dialokasikan
   const valsAlok=[num("alDapur"),num("alCemilan"),num("alTabungan"),num("alCadangan"),num("alWill"),num("alIstri"),num("alLaundry"),num("alART")];
   const sumAlok=valsAlok.reduce((a,b)=>a+b,0);
-  const sisaBersihVal = getSisaBersihNow();
+  const sisaBersihVal = getSisaUntukAlokasi();
   const sisaBelum = getSisaBelumAlokasi(); // bisa negatif = over
   const valsDraw = sisaBelum>0 ? [...valsAlok, sisaBelum] : valsAlok;
   const colsDraw = sisaBelum>0 ? ['#0E7490','#8B5CF6','#059669','#0E7490','#0EA5E9','#EC4899','#F59E0B','#F97316','#E2E8F0'] : ['#0E7490','#8B5CF6','#059669','#0E7490','#0EA5E9','#EC4899','#F59E0B','#F97316'];
@@ -2421,15 +2421,15 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
     const mut=num('mutasiTabungan')||0;
     const fixed=num('fixBensin')+num('fixCicilan')+num('fixRumah');
     const anak=num('popokQty')*num('popokHarga')+num('susuQty')*num('susuHarga');
-    const varTot=getTotalTerpakai(); // pengeluaran yang mengurangi alokasi (8 kategori)
+    const varTot=getTotalVariabel(); // semua belanja variabel mengurangi sisa akhir
     const renTot=getTotalRencana();
     const alok=getSumAlokasi();
     // === KARTU REKAP ===
     // "Terpakai" = uang yang KELUAR/terikat. Alokasi TIDAK ikut — alokasi adalah
-    // pembagian Sisa Bersih, bukan pengeluaran (lihat getSisaBersihNow/getSumAlokasi).
+    // pembagian Sisa untuk Alokasi, bukan pengeluaran.
     // Dengan begitu: Pemasukan − Terpakai = Sisa (konsisten).
-    const terpakai = fixed + anak + mut + varTot + renTot;
-    const sisaAkhir = getSisaBersihNow(); // hanyalah sisa bersih = pemasukan - tetap - anak - mutasi (tanpa dikurangi variabel/rencana)
+    const terpakai = penguranganTetap + anak + varTot; // rencana tidak ikut: bukan uang yang keluar
+    const sisaAkhir = getSisaBersihNow(); // pemasukan − pengurangan tetap − anak − variabel
     const pct = (v)=> base? Math.round(v/base*100):0;
     const terpakaiAlok = getTotalTerpakai();        // yang benar2 keluar dari alokasi
     const overBudget = sisaAkhir < 0 || terpakai > base;
@@ -2521,7 +2521,7 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
     // keep hidden old ids for compat
     const sisaBVal = getSisaBersihNow();
     const sisaBEl=document.getElementById('sisaBersih'); if(sisaBEl) sisaBEl.textContent=rp(Math.max(0,sisaBVal));
-    const sisaEl=document.getElementById('sisa'); if(sisaEl) sisaEl.textContent=rp(base - fixed - anak);
+    const sisaEl=document.getElementById('sisa'); if(sisaEl) sisaEl.textContent=rp(sisaBVal);
   })();
   // log
   const lines=[];
@@ -2529,14 +2529,14 @@ const isOverAll = totalAlokasiForPagar > sisaBersih;
   add('info',`[BRUTO] ${rp(income)} − ${rp(fixed)} − ${rp(anak)} = ${rp(sisaBruto)}`);
   add('mut',`[MUTASI] −${rp(mutasi)} | [PENGELUARAN] ${variabel.length} pos = ${rp(getTotalTerpakai())}/bln (mengurangi alokasi) | [RENCANA] ${rencana.length} target = ${rp(totalRencana)}/bln`);
   if(getPengeluaranTabungan()>0) add('warn',`[TABUNGAN] tarik ${rp(getPengeluaranTabungan())}/bln dari saldo tabungan • saldo ${rp(getSaldoTabungan())}`);
-  add('info',`[BERSIH] ${rp(sisaBruto)} − ${rp(mutasi)} − ${rp(totalRencana)} = ${rp(sisaBersih)}`);
-  add('info',`[ALOKASI] ${rp(getSumAlokasi())} dari ${rp(sisaBersih)} → sisa belum teralokasi ${rp(getSisaBelumAlokasi())}`);
-  add('info',`[SISA TOTAL] ${rp(sisaBersih)} − pengeluaran ${rp(getTotalTerpakai())} = ${rp(getSisaTotal())}`);
+  add('info',`[BERSIH] ${rp(income)} − pengurangan tetap ${rp(penguranganTetap)} − anak ${rp(anak)} − variabel ${rp(getTotalVariabel())} = ${rp(sisaBersih)}`);
+  add('info',`[ALOKASI] ${rp(getSumAlokasi())} dari sisa untuk alokasi ${rp(sisaAlokasi)} → sisa belum teralokasi ${rp(getSisaBelumAlokasi())}`);
+  add('info',`[SISA AKHIR] ${rp(sisaBersih)} (sama dengan Sisa di dashboard)`);
   if(getPengeluaranLuarAlokasi().length) add('err',`[LARANGAN] ${getPengeluaranLuarAlokasi().length} pengeluaran di luar 8 alokasi: ${getPengeluaranLuarAlokasi().map(v=>v.nama+' ('+v.kategori+')').join(', ')}`);
-  if(diff<0) add('err',`[OVER] Alokasi melebihi sisa bersih ${rp(Math.abs(diff))}`);
+  if(diff<0) add('err',`[OVER] Alokasi melebihi sisa untuk alokasi ${rp(Math.abs(diff))}`);
   else if(diff>400000) add('warn',`[LONG] Masih longgar ${rp(diff)} — bisa tambah tabungan rencana`);
   else add('ok',`[OK] Sisa bersih aman`);
-  if(getSisaTotal()<0) add('err',`[OVER] Pengeluaran melebihi sisa bersih ${rp(Math.abs(getSisaTotal()))}`);
+  if(getSisaTotal()<0) add('err',`[OVER] Pengeluaran melebihi sisa akhir ${rp(Math.abs(getSisaTotal()))}`);
   document.getElementById('log').innerHTML=lines.join('<br>');
   renderCicilanMobil();
   saveCore();
@@ -2547,7 +2547,7 @@ function getSisaBersih(){
   return getSisaBersihNow();
 }
 function clampAlokasi(changedId, proposed){
-  const sisa=getSisaBersihNow();
+  const sisa=getSisaUntukAlokasi();
   let sumOthers=0;
   ALOKASI_IDS.forEach(id=>{ if(id!==changedId) sumOthers+=num(id); });
   // pagar keras: jika sudah over, max = nilai saat ini (cuma boleh kurangi)
@@ -2648,7 +2648,7 @@ document.getElementById('btnSaveMode')?.addEventListener('click', ()=>{
 document.querySelectorAll('[data-preset]').forEach(b=> b.addEventListener('click', ()=>{
   const pct=presetsPct[b.dataset.preset]; if(!pct) return;
 // hitung sisa bersih saat ini — rumus kanonik, biar pas dan ga selisih
-  const sisaB=getSisaBersihNow();
+  const sisaB=getSisaUntukAlokasi();
   let dapur=Math.round(sisaB*pct.alDapur), rek=Math.round(sisaB*pct.alCemilan), skin=Math.round(sisaB*pct.alTabungan), cad=Math.round(sisaB*pct.alCadangan);
   let will=Math.round(sisaB*pct.alWill), istri=Math.round(sisaB*pct.alIstri), laundry=Math.round(sisaB*pct.alLaundry), art=Math.round(sisaB*pct.alART);
   // adjust rounding remainder to cadangan
@@ -2670,7 +2670,7 @@ document.querySelectorAll('[data-preset]').forEach(b=> b.addEventListener('click
 }));
 document.getElementById('btnBagi').addEventListener('click', ()=>{
   // BUG FIX: dulu mutasi tabungan TIDAK dikurangi & ensureBulanan dipakai terbalik
-  const sisaBersih=getSisaBersihNow();
+  const sisaBersih=getSisaUntukAlokasi();
   const each=Math.floor(sisaBersih/8);
   ALOKASI_IDS.forEach(id=>{ const el=document.getElementById(id); if(el) el.value=fmtRibuan(each); });
   const rem=sisaBersih - each*8;
@@ -2702,7 +2702,7 @@ document.getElementById('btnExport').addEventListener('click', async ()=>{
   const sisaBersih=getSisaBersihNow();
   let t=`REKAP BUDGET KELUARGA — ${new Date().toLocaleDateString('id-ID')}\n`;
   t+=`Pemasukan ${rp(income)} (Mutasi -${rp(mutasi)} → Kas ${rp(income-mutasi)}) | Tetap ${rp(fixed)} | Anak ${rp(anak)} | Bruto ${rp(income-fixed-anak)} | Bersih ${rp(sisaBersih)}\n`;
-  t+=`Mutasi Tabungan: ${rp(mutasi)} — ${document.getElementById('mutasiKet')?.value||''}\n`;
+  t+=`Mutasi Ke Tabungan: ${rp(mutasi)} — ${document.getElementById('mutasiKet')?.value||''}\n`;
   t+=`--- PENGELUARAN (${variabel.length}) — mengurangi alokasi ---\n`;
   variabel.forEach(v=> t+=`- ${v.nama} [${v.kategori}] ${rp(v.nominal)} (${v.periode} → ${rp(monthlyOf(v))}/bln) — ${v.ket}\n`);
   t+=`Total Pengeluaran: ${rp(totalPengeluaran)}/bln\n`;
@@ -2713,7 +2713,7 @@ document.getElementById('btnExport').addEventListener('click', async ()=>{
   });
   t+=`Total Rencana: ${rp(totalRencana)}/bln\n`;
   t+=`Sisa Bersih: ${rp(sisaBersih)}\n`;
-  t+=`Sisa Total (Sisa Bersih − Pengeluaran): ${rp(getSisaTotal())}\n`;
+  t+=`Sisa Akhir: ${rp(getSisaBersihNow())}\n`;
   t+=`Alokasi: Dapur ${rp(num("alDapur"))} | Jajan ${rp(num("alCemilan"))} | Skincare ${rp(num("alTabungan"))} | Cadangan ${rp(num("alCadangan"))} | Will ${rp(num("alWill"))} | Istri ${rp(num("alIstri"))} | Laundry ${rp(num("alLaundry"))} | ART ${rp(num("alART"))}\n`;
   await saveFileCapacitorOrBrowser('rekap-budget-lengkap.txt', t, 'text/plain');
 });
@@ -3238,8 +3238,9 @@ function buildSnapshotFromBackup(obj){
   const base = numc('incWill')+numc('incWife')+tambahanNom;
   const mut = numc('mutasiTabungan')||0;
   const fixed = numc('fixBensin')+numc('fixCicilan')+numc('fixRumah');
+  const penguranganTetap = fixed + mut;
   const anak = numc('popokQty')*numc('popokHarga')+numc('susuQty')*numc('susuHarga');
-  const varTot = variabel.filter(v=>ALOKASI_KATEGORI.includes(v.kategori)).reduce((a,v)=>a+monthlyOf(v),0);
+  const varTot = variabel.reduce((a,v)=>a+monthlyOf(v),0);
   const alVals = ALOKASI_IDS.map(k=>numc(k));
   const alTot = alVals.reduce((a,b)=>a+b,0);
   const terpakaiByAlokasi = {};
@@ -3247,10 +3248,10 @@ function buildSnapshotFromBackup(obj){
     terpakaiByAlokasi[alId]=variabel.reduce((a,v)=>a+(v.kategori===kat? monthlyOf(v):0),0);
   });
   const terpakaiAlokasi = Object.values(terpakaiByAlokasi).reduce((a,b)=>a+b,0);
-  const sisaBersih = Math.max(0, base - mut - fixed - anak);
-  const renTot = Math.max(0, sisaBersih - alTot);
+  const sisaUntukAlokasi = Math.max(0, base - penguranganTetap - anak);
+  const renTot = Math.max(0, sisaUntukAlokasi - alTot);
   const terpakaiAll = fixed + anak + mut + renTot + varTot;
-  const sisa = base - terpakaiAll;
+  const sisa = base - penguranganTetap - anak - varTot;
   const danaTerkumpul = rencana.reduce((a,r)=>a+(Number(r.terkumpul)||0),0);
   const pengeluaranTabungan = variabel.filter(v=>v.kategori===KATEGORI_TABUNGAN).reduce((a,v)=>a+monthlyOf(v),0);
   const ch = (typeof hitungCicilanMobil==='function') ? hitungCicilanMobil() : {sisaBln:0, lunas:false, angsuran:0, total:0};
@@ -3327,17 +3328,22 @@ document.getElementById('importArchiveFile')?.addEventListener('change', (e)=>{
       snap._meta.ditutup = snap._meta.ditutup || new Date().toISOString();
       snap._meta.periode = snap._meta.periode || labelPeriode(key);
       snap._meta.bulan = key;
-      // === Rekalkulasi sisa bersih untuk deck laporan ===
-      // Rumus: pemasukan - tetap - anak - mutasi (sesuai spesifikasi: mutasi mengurangi pemasukan, bukan pengeluaran)
-      // Ambil nilai langsung dari objek backup (rather than num() which needs DOM elements)
-      const incWill = Number(obj.incWill)||0;
-      const incWife = Number(obj.incWife)||0;
-      const pemasukanTambahan = (obj.pemasukanTambahan||[]).reduce((a,t)=>a+Number(t.nominal||0),0);
+      // === Rekalkulasi sisa akhir untuk deck laporan ===
+      // Rumus: pemasukan − (Bensin+Cicilan+Rumah+Mutasi) − anak − variabel.
+      // Backup lengkap menyimpan field core di obj.core (fallback ke objek atas).
+      const core = obj.core || obj;
+      const incWill = Number(core.incWill)||0;
+      const incWife = Number(core.incWife)||0;
+      const tambahanList = Array.isArray(obj.tambahan) ? obj.tambahan : (Array.isArray(obj.pemasukanTambahan) ? obj.pemasukanTambahan : []);
+      const pemasukanTambahan = tambahanList.reduce((a,t)=>a+(Number(t.nominal)||0),0);
       const base = incWill + incWife + pemasukanTambahan;
-      const mut = Number(obj.mutasiTabungan)||0;
-      const fixed = Number(obj.fixBensin)||0 + Number(obj.fixCicilan)||0 + Number(obj.fixRumah)||0;
-      const anak = (Number(obj.popokQty)||0)*(Number(obj.popokHarga)||0) + (Number(obj.susuQty)||0)*(Number(obj.susuHarga)||0);
-      snap.sisa = Math.max(0, base - mut - fixed - anak);
+      const mut = Number(core.mutasiTabungan)||0;
+      const fixed = (Number(core.fixBensin)||0) + (Number(core.fixCicilan)||0) + (Number(core.fixRumah)||0);
+      const penguranganTetap = fixed + mut;
+      const anak = (Number(core.popokQty)||0)*(Number(core.popokHarga)||0) + (Number(core.susuQty)||0)*(Number(core.susuHarga)||0);
+      const varList = Array.isArray(obj.variabel) ? obj.variabel : [];
+      const varTot = varList.reduce((a,v)=>a+monthlyOf(v),0);
+      snap.sisa = Math.max(0, base - penguranganTetap - anak - varTot);
       // ===============================================
       // merge: jangan timpa kalau sudah ada yang lebih baru
       const existing = reports[key];
@@ -3366,7 +3372,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-10-23-b';
+const APP_BUILD='2026-12-01-a';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
@@ -4334,7 +4340,7 @@ function buildSnapshot(){
   const mut=num('mutasiTabungan')||0;
   const fixed=num('fixBensin')+num('fixCicilan')+num('fixRumah');
   const anak=num('popokQty')*num('popokHarga')+num('susuQty')*num('susuHarga');
-  const varTot=getTotalTerpakai();
+  const varTot=getTotalVariabel();
   const renTot=getTotalRencana();
   const alVals=ALOKASI_IDS.map(k=>num(k));
   const alTot=alVals.reduce((a,b)=>a+b,0);
@@ -4344,7 +4350,7 @@ function buildSnapshot(){
   });
   const terpakaiAlokasi=Object.values(terpakaiByAlokasi).reduce((a,b)=>a+b,0);
   const terpakaiAll=fixed+anak+mut+renTot+varTot;
-  const sisa=base - terpakaiAll;
+  const sisa=getSisaBersihNow(); // Sisa di deck = sisa akhir (sudah termasuk variabel)
   const danaTerkumpul=rencana.reduce((a,r)=>a+(Number(r.terkumpul)||0),0);
   const ch=hitungCicilanMobil();                 // .sisa = Rp, .sisaBln = bulan
   const cicilanSisa=ch.sisaBln;
