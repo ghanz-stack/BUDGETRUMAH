@@ -2543,8 +2543,10 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
 }
 
 
+// Legacy alias: dipakai pagar alokasi, jadi harus merujuk ke Sisa untuk Alokasi.
+// Sisa akhir (sudah dipotong variabel) ada di getSisaBersihNow().
 function getSisaBersih(){
-  return getSisaBersihNow();
+  return getSisaUntukAlokasi();
 }
 function clampAlokasi(changedId, proposed){
   const sisa=getSisaUntukAlokasi();
@@ -3265,7 +3267,7 @@ function buildSnapshotFromBackup(obj){
     variabel: [...variabel],
     rencana: [...rencana],
     alokasi: { dapur: numc('alDapur'), rekreasi: numc('alCemilan'), skincare: numc('alTabungan'), cadangan: numc('alCadangan'), will: numc('alWill'), istri: numc('alIstri'), laundry: numc('alLaundry'), art: numc('alART') },
-    rekap: { pengeluaran: fixed+anak+varTot+renTot, tabungan: mut, danaTerkumpul, pengeluaranTabungan, saldoTabungan: mut - pengeluaranTabungan, cicilanSisa: ch.sisaBln, cicilanLunas: !!ch.lunas, cicilanMulai: '', cicilanSisaAwal: ch.angsuran>0 ? Math.ceil(ch.total/ch.angsuran) : 0 }
+    rekap: { pengeluaran: penguranganTetap+anak+varTot+renTot, tabungan: mut, danaTerkumpul, pengeluaranTabungan, saldoTabungan: mut - pengeluaranTabungan, cicilanSisa: ch.sisaBln, cicilanLunas: !!ch.lunas, cicilanMulai: '', cicilanSisaAwal: ch.angsuran>0 ? Math.ceil(ch.total/ch.angsuran) : 0 }
   };
 }
 
@@ -3372,7 +3374,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-01-b';
+const APP_BUILD='2026-12-01-c';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
@@ -4339,6 +4341,7 @@ function buildSnapshot(){
   const base=num('incWill')+num('incWife')+pemasukanTambahan.reduce((a,t)=>a+t.nominal,0);
   const mut=num('mutasiTabungan')||0;
   const fixed=num('fixBensin')+num('fixCicilan')+num('fixRumah');
+  const penguranganTetap=fixed+mut;
   const anak=num('popokQty')*num('popokHarga')+num('susuQty')*num('susuHarga');
   const varTot=getTotalVariabel();
   const renTot=getTotalRencana();
@@ -4349,7 +4352,7 @@ function buildSnapshot(){
     terpakaiByAlokasi[alId]=variabel.reduce((a,v)=>a+(v.kategori===kat? monthlyOf(v):0),0);
   });
   const terpakaiAlokasi=Object.values(terpakaiByAlokasi).reduce((a,b)=>a+b,0);
-  const terpakaiAll=fixed+anak+mut+renTot+varTot;
+  const terpakaiAll=penguranganTetap+anak+renTot+varTot;
   const sisa=getSisaBersihNow(); // Sisa di deck = sisa akhir (sudah termasuk variabel)
   const danaTerkumpul=rencana.reduce((a,r)=>a+(Number(r.terkumpul)||0),0);
   const ch=hitungCicilanMobil();                 // .sisa = Rp, .sisaBln = bulan
@@ -4361,7 +4364,7 @@ function buildSnapshot(){
     base, mut, fixed, anak, varTot, renTot, alVals, alTot, terpakaiByAlokasi, terpakaiAlokasi,
     terpakaiAll, sisa,
     // REKAP SESI — ringkasan angka utama yang dibutuhkan saat sesi ditutup
-    rekap:{ pengeluaran:fixed+anak+varTot+renTot, tabungan:mut, danaTerkumpul,
+    rekap:{ pengeluaran:penguranganTetap+anak+varTot+renTot, tabungan:mut, danaTerkumpul,
             pengeluaranTabungan:getPengeluaranTabungan(), saldoTabungan:getSaldoTabungan(),
             cicilanSisa, cicilanLunas:!!ch.lunas,
             cicilanMulai:'', cicilanSisaAwal },
@@ -4461,7 +4464,7 @@ function buildRekapSemua(){
     alVals:ALOKASI_IDS.map(id=>alokasi[ALOKASI_KUNCI[id]]||0),
     alTot, alokasi, terpakaiByAlokasi,
     pemasukan, tetap, anakRows, anakInfo:anakInfo||{},
-    rekap:{ pengeluaran:acc.fixed+acc.anak+acc.varTot+acc.renTot, tabungan:acc.mut,
+    rekap:{ pengeluaran:acc.fixed+acc.mut+acc.anak+acc.varTot+acc.renTot, tabungan:acc.mut,
             danaTerkumpul:danaTerkumpul, cicilanSisa:cicilanSisa, cicilanLunas:cicilanSisa<=0,
             cicilanSisaAwal:cicilanSisaAwal },
     variabel, rencana:rencana||[], perPeriode
@@ -4546,6 +4549,9 @@ function renderPengeluaranDetail(snap, totalPengeluaran){
     const tParts=[{k:'Rumah',v:t.rumah},{k:'Cicilan mobil',v:t.cicilan},{k:'Bensin',v:t.bensin}];
     out.push(line('Tetap', tParts.reduce((a,p)=>a+(Number(p.v)||0),0), tParts));
 
+    const mutasiVal=Number(snap.mut)||0;
+    out.push(line('Mutasi Ke Tabungan', mutasiVal, [{k:'Mutasi Ke Tabungan', v:mutasiVal}]));
+
     const ai=snap.anakInfo||{};
     const aParts=[
       {k:'Popok '+(Number(ai.qtyPopok)||0)+'×'+money(ai.hargaPopok), v:(Number(ai.qtyPopok)||0)*(Number(ai.hargaPopok)||0)},
@@ -4577,7 +4583,7 @@ function renderPengeluaranDetail(snap, totalPengeluaran){
     });
     out.push(line('Rencana', renTot, rParts));
 
-    const sum=(Number(snap.fixed)||0)+(Number(snap.anak)||0)+(Number(snap.varTot)||0)+(Number(snap.renTot)||0);
+    const sum=(Number(snap.fixed)||0)+mutasiVal+(Number(snap.anak)||0)+(Number(snap.varTot)||0)+(Number(snap.renTot)||0);
     out.push('<div style="display:flex; justify-content:space-between; gap:8px; border-top:1px dashed var(--border); padding-top:5px; margin-top:2px; font-weight:800">'
       + '<span>= Total Pengeluaran</span><span>'+money(sum)+'</span></div>');
     if(typeof totalPengeluaran==='number' && Math.abs(totalPengeluaran-sum)>1){
@@ -4894,12 +4900,13 @@ document.getElementById('btnExportLaporan')?.addEventListener('click', async ()=
   txt+=`Tetap: ${rp(snap.fixed)} | Anak: ${rp(snap.anak)} | Mutasi: ${rp(snap.mut)}\n`;
   const _t=snap.tetap||{};
   txt+=`  - Tetap: Rumah ${rp(_t.rumah||0)} | Cicilan ${rp(_t.cicilan||0)} | Bensin ${rp(_t.bensin||0)}\n`;
+  txt+=`  - Mutasi Ke Tabungan: ${rp(snap.mut||0)}\n`;
   const _ar=getAnakRows(snap);
   txt+=`  - Anak: ${_ar.map(r=>`${r.k}${(r.qty&&r.hrg)?` ${r.qty} ${r.unit}×${rp(r.hrg)}`:''}=${rp(rowVal(r))}`).join(' | ')||'-'}\n`;
   if(snap._meta && snap._meta.semua){
     txt+=`\n=== REKAP ANTAR PERIODE (${(snap.perPeriode||[]).length}) ===\n`;
     (snap.perPeriode||[]).forEach(p=>{
-      txt+=`${p.label}\n  Masuk ${rp(p.base)} (Will ${rp(p.will||0)} + Istri ${rp(p.istri||0)} + Tambahan ${rp(p.tambahan||0)}) | Keluar ${rp(p.terpakaiAll)} (Tetap ${rp(p.fixed)} + Anak ${rp(p.anak)} + Variabel ${rp(p.varTot)} + Rencana ${rp(p.renTot)}) | Sisa ${rp(p.sisa)}\n`;
+      txt+=`${p.label}\n  Masuk ${rp(p.base)} (Will ${rp(p.will||0)} + Istri ${rp(p.istri||0)} + Tambahan ${rp(p.tambahan||0)}) | Keluar ${rp(p.terpakaiAll)} (Tetap ${rp(p.fixed)} + Mutasi ${rp(p.mut||0)} + Anak ${rp(p.anak)} + Variabel ${rp(p.varTot)} + Rencana ${rp(p.renTot)}) | Sisa ${rp(p.sisa)}\n`;
     });
     txt+=`\n`;
   }
@@ -4908,7 +4915,7 @@ document.getElementById('btnExportLaporan')?.addEventListener('click', async ()=
   (snap.pemasukan.tambahan||[]).forEach(t=> txt+=`+ ${t.sumber||'-'} [${t.kategori||'-'}] ${rp(t.nominal)}${t.ket? ' — '+t.ket : ''}\n`);
   if(!(snap.pemasukan.tambahan||[]).length) txt+=`(tidak ada pemasukan tambahan)\n`;
   txt+=`\n=== PENGELUARAN TETAP & ANAK ===\n`;
-  txt+=`Rumah ${rp(_t.rumah||0)} | Cicilan mobil ${rp(_t.cicilan||0)} | Bensin ${rp(_t.bensin||0)}\n`;
+  txt+=`Rumah ${rp(_t.rumah||0)} | Cicilan mobil ${rp(_t.cicilan||0)} | Bensin ${rp(_t.bensin||0)} | Mutasi Ke Tabungan ${rp(snap.mut||0)}\n`;
   txt+=`${_ar.map(r=>`${r.k}${(r.qty&&r.hrg)?` ${r.qty} ${r.unit}×${rp(r.hrg)}`:''}=${rp(rowVal(r))}`).join(' | ')||'Anak: -'}\n`;
   txt+=`\n=== PENGELUARAN PER ALOKASI (terpakai / sisa) ===\n`;
   const _alId=['alDapur','alCemilan','alTabungan','alCadangan','alWill','alIstri','alLaundry','alART'];
