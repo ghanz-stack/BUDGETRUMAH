@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0E7490">
+<meta name="theme-color" content="#042A2B">
 <link rel="icon" href="icon-192.png">
 <!-- pdf.js SELF-HOSTED (lokal, bukan CDN) - wajib untuk Import Struk Super Indo.
      CDN sebelumnya bikin error MIME type sehingga pdfjsLib undefined & import struk mati. -->
@@ -23,16 +23,16 @@ try{
 <style>
 
 :root{
-  --bg:#EEF2FB; --card:#FFFFFF; --border:#E1E7F5; --text:#1F2430; --muted:#6B7A99;
-  --accent:#0E7490; --accent2:#06B6D4; --accentHover:#0c5f77;
-  --emerald:#059669; --amber:#F59E0B; --rose:#E11D48; --violet:#7C3AED;
-  --console-bg:#0F172A; --console-fg:#E2E8F0;
+  --bg:#F4F8F9; --card:#FFFFFF; --border:#BFDCE3; --text:#042A2B; --muted:#4A6668;
+  --accent:#042A2B; --accent2:#5EB1BF; --accentHover:#0A3E40;
+  --emerald:#042A2B; --amber:#EF7B45; --rose:#D84727; --violet:#5EB1BF;
+  --console-bg:#042A2B; --console-fg:#BFDCE3;
 }
 *{box-sizing:border-box}
 html,body{margin:0; min-height:100%}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5}
 .header{
-  background: linear-gradient(135deg, #0F766E 0%, #0E7490 35%, #06B6D4 75%, #22D3EE 100%);
+  background: linear-gradient(135deg, #042A2B 0%, #042A2B 35%, #5EB1BF 75%, #5EB1BF 100%);
   color:#fff; padding:28px 20px 22px; position:relative; overflow:hidden;
 }
 .header::after{
@@ -49,7 +49,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; backgroun
 .stat-chip{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(8px); border-radius:14px; padding:10px 14px; min-width:145px}
 .stat-chip .k{font-size:.70rem; text-transform:uppercase; letter-spacing:.07em; opacity:.86}
 .stat-chip .v{font-size:1.02rem; font-weight:800; margin-top:2px}
-.stat-chip.good{background:rgba(16,185,129,.22); border-color:rgba(16,185,129,.35)}
+.stat-chip.good{background:rgba(94,177,191,.22); border-color:rgba(94,177,191,.35)}
 
 .wrap{max-width:1040px; margin:0 auto; padding:18px 16px 40px}
 .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
@@ -57,37 +57,37 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; backgroun
 .grid2{display:grid; grid-template-columns:1.15fr .85fr; gap:14px}
 @media(max-width:860px){ .grid2{grid-template-columns:1fr} }
 
-.card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; box-shadow:0 4px 18px rgba(4,42,43,.05)}
 .card-head{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap}
 .icon{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:18px; color:#fff; flex-shrink:0}
-.icon.teal{background:linear-gradient(135deg,#0E7490,#22D3EE)}
-.icon.violet{background:linear-gradient(135deg,#7C3AED,#EC4899)}
-.icon.amber{background:linear-gradient(135deg,#F59E0B,#F97316)}
-.icon.emerald{background:linear-gradient(135deg,#059669,#34D399)}
-.icon.rose{background:linear-gradient(135deg,#E11D48,#FB7185)}
-.icon.sky{background:linear-gradient(135deg,#0284C7,#22D3EE)}
-.icon.orange{background:linear-gradient(135deg,#EA580C,#FACC15)}
+.icon.teal{background:linear-gradient(135deg,#042A2B,#5EB1BF)}
+.icon.violet{background:linear-gradient(135deg,#5EB1BF,#5EB1BF)}
+.icon.amber{background:linear-gradient(135deg,#EF7B45,#EF7B45)}
+.icon.emerald{background:linear-gradient(135deg,#042A2B,#CDEDF6)}
+.icon.rose{background:linear-gradient(135deg,#D84727,#D84727)}
+.icon.sky{background:linear-gradient(135deg,#042A2B,#5EB1BF)}
+.icon.orange{background:linear-gradient(135deg,#D84727,#EF7B45)}
 .card-head h2{margin:0; font-size:.97rem; font-weight:800}
 .card-head p{margin:1px 0 0; font-size:.77rem; color:var(--muted)}
-.badge{margin-left:auto; font-size:.70rem; font-weight:700; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#F8FAFC; color:var(--muted)}
-.badge.live{background:#ECFDF5; color:#065F46; border-color:#A7F3D0}
+.badge{margin-left:auto; font-size:.70rem; font-weight:700; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#F6FBFC; color:var(--muted)}
+.badge.live{background:#CDEDF6; color:#042A2B; border-color:#5EB1BF}
 
 .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
-.row label{font-size:.84rem; font-weight:600; flex:1; color:#334155}
+.row label{font-size:.84rem; font-weight:600; flex:1; color:#042A2B}
 .row label span{font-weight:500; color:var(--muted); font-size:.76rem}
 .inp-wrap{display:flex; align-items:center; gap:6px}
-.money, .qty, .txt, select{border:1px solid var(--border); background:#F8FAFC; border-radius:10px; padding:8px 10px; font-size:.88rem; font-weight:600; color:var(--text); outline:none; transition:.15s}
+.money, .qty, .txt, select{border:1px solid var(--border); background:#F6FBFC; border-radius:10px; padding:8px 10px; font-size:.88rem; font-weight:600; color:var(--text); outline:none; transition:.15s}
 .txt{width:100%; font-weight:500}
 .money{width:150px; text-align:right}
 .qty{width:64px; text-align:center}
-.money:focus, .qty:focus, .txt:focus, select:focus{border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(6,182,214,.15)}
+.money:focus, .qty:focus, .txt:focus, select:focus{border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(94,177,191,.15)}
 .slider{width:100%; accent-color:var(--accent)}
 .total-row{display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); font-weight:800}
 .total-row span:first-child{color:var(--muted); font-weight:600; font-size:.83rem}
 .big{font-size:1.65rem; font-weight:900; letter-spacing:-.02em}
 .muted{color:var(--muted); font-size:.78rem}
 
-.sisa-card{background:linear-gradient(135deg,#0F766E 0%, #0E7490 45%, #0891B2 100%); color:#fff; border:none; position:relative; overflow:hidden}
+.sisa-card{background:linear-gradient(135deg,#042A2B 0%, #042A2B 45%, #042A2B 100%); color:#fff; border:none; position:relative; overflow:hidden}
 .sisa-card::after{content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; background:radial-gradient(circle, rgba(255,255,255,.18), transparent 70%)}
 .sisa-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px}
 @media(max-width:640px){ .sisa-grid{grid-template-columns:1fr 1fr} }
@@ -101,9 +101,9 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; backgroun
 @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.15)}}
 
 .presets{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
-.pill{border:1px solid var(--border); background:#F8FAFC; padding:8px 12px; border-radius:999px; font-size:.81rem; font-weight:700; cursor:pointer; transition:.15s}
+.pill{border:1px solid var(--border); background:#F6FBFC; padding:8px 12px; border-radius:999px; font-size:.81rem; font-weight:700; cursor:pointer; transition:.15s}
 .pill.active{background:var(--accent); color:#fff; border-color:var(--accent)}
-.pill:hover{transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.pill:hover{transform:translateY(-1px); box-shadow:0 4px 12px rgba(4,42,43,.06)}
 
 .chart-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
 .legend{display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; width:100%; font-size:.77rem}
@@ -115,27 +115,27 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; backgroun
 .var-form label{font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
 .var-table{width:100%; border-collapse:separate; border-spacing:0; font-size:.84rem}
 .var-table th{font-size:.70rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); text-align:left; padding:8px 8px; border-bottom:1px solid var(--border)}
-.var-table td{padding:9px 8px; border-bottom:1px solid #F1F5F9; vertical-align:top}
+.var-table td{padding:9px 8px; border-bottom:1px solid #F6FBFC; vertical-align:top}
 .var-table tr:last-child td{border-bottom:none}
-.tag{font-size:.70rem; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background:#F8FAFC}
-.tag.bulanan{background:#ECFDF5; color:#065F46; border-color:#A7F3D0}
-.tag.variabel{background:#FEF3C7; color:#92400E; border-color:#FDE68A}
-.tag.tahunan{background:#EFF6FF; color:#1E40AF; border-color:#BFDBFE}
-.tag.tidak{background:#F3F4F6; color:#374151; border-color:#E5E7EB}
-.cat-chip{display:inline-flex; align-items:center; gap:6px; background:#F1F5F9; border:1px solid var(--border); padding:5px 10px; border-radius:999px; font-size:.74rem; font-weight:700; margin:3px}
+.tag{font-size:.70rem; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background:#F6FBFC}
+.tag.bulanan{background:#CDEDF6; color:#042A2B; border-color:#5EB1BF}
+.tag.variabel{background:#FCE9DF; color:#042A2B; border-color:#EF7B45}
+.tag.tahunan{background:#CDEDF6; color:#042A2B; border-color:#5EB1BF}
+.tag.tidak{background:#F6FBFC; color:#042A2B; border-color:#BFDCE3}
+.cat-chip{display:inline-flex; align-items:center; gap:6px; background:#F6FBFC; border:1px solid var(--border); padding:5px 10px; border-radius:999px; font-size:.74rem; font-weight:700; margin:3px}
 .cat-chip b{color:var(--accent)}
 .actions{display:flex; gap:6px}
 .btn-icon{border:1px solid var(--border); background:#fff; border-radius:8px; width:28px; height:28px; display:grid; place-items:center; cursor:pointer; font-size:13px}
-.btn-icon:hover{background:#F8FAFC}
-.btn-icon.danger:hover{background:#FEF2F2; border-color:#FECACA}
+.btn-icon:hover{background:#F6FBFC}
+.btn-icon.danger:hover{background:#FBE6DF; border-color:#D84727}
 
 /* RENCANA */
 .rencana-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px}
 @media(max-width:860px){ .rencana-grid{grid-template-columns:1fr} }
-.rencana-card{border:1px solid var(--border); border-radius:14px; padding:14px; background:#F8FAFC; display:flex; flex-direction:column; gap:8px}
-.rencana-card h4{margin:0; font-size:.85rem; font-weight:800; color:#1E293B}
+.rencana-card{border:1px solid var(--border); border-radius:14px; padding:14px; background:#F6FBFC; display:flex; flex-direction:column; gap:8px}
+.rencana-card h4{margin:0; font-size:.85rem; font-weight:800; color:#042A2B}
 .rencana-card .meta{display:flex; justify-content:space-between; font-size:.7rem; color:var(--muted)}
-.rencana-card .progress{height:8px; background:#E2E8F0; border-radius:999px; overflow:hidden}
+.rencana-card .progress{height:8px; background:#BFDCE3; border-radius:999px; overflow:hidden}
 .rencana-card .progress>div{height:100%; border-radius:999px; transition:width .3s}
 .rencana-card .actions{display:flex; gap:6px; margin-top:4px}
 .rencana-card .btn{flex:1; font-size:.7rem; padding:8px 10px}
@@ -146,21 +146,21 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; backgroun
 .rencana-form label{font-size:.65rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.3px}
 .rencana-form input,.rencana-form select{width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px; font-size:.9rem; font-weight:600; box-sizing:border-box}
 .rencana-form .btn-row{display:flex; gap:6px; align-items:end; grid-column:1 / -1; margin-top:4px}
-.rencana-bar{height:8px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin:8px 0}
+.rencana-bar{height:8px; background:#BFDCE3; border-radius:999px; overflow:hidden; margin:8px 0}
 .rencana-bar>div{height:100%; border-radius:999px; transition:width .2s}
 
-.console{background:var(--console-bg); color:var(--console-fg); border-radius:14px; padding:12px 14px; font-family:Consolas, ui-monospace, monospace; font-size:.76rem; line-height:1.6; max-height:240px; overflow:auto; border:1px solid #1E293B}
-.console .ok{color:#34D399} .console .warn{color:#FBBF24} .console .err{color:#FB7185} .console .info{color:#7DD3FC} .console .mut{color:#94A3B8}
+.console{background:var(--console-bg); color:var(--console-fg); border-radius:14px; padding:12px 14px; font-family:Consolas, ui-monospace, monospace; font-size:.76rem; line-height:1.6; max-height:240px; overflow:auto; border:1px solid #042A2B}
+.console .ok{color:#CDEDF6} .console .warn{color:#EF7B45} .console .err{color:#D84727} .console .info{color:#5EB1BF} .console .mut{color:#CDEDF6}
 
 .btn{border:none; border-radius:12px; padding:10px 13px; font-weight:800; font-size:.85rem; cursor:pointer; transition:.15s; display:inline-flex; align-items:center; gap:7px; justify-content:center}
-.btn-accent{background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(14,116,144,.22)}
+.btn-accent{background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(4,42,43,.22)}
 .btn-accent:hover{background:var(--accentHover); transform:translateY(-1px)}
-.btn-soft{background:#EEF2FB; color:var(--accent); border:1px solid var(--border)}
-.btn-soft:hover{background:#E1E7F5}
+.btn-soft{background:#F4F8F9; color:var(--accent); border:1px solid var(--border)}
+.btn-soft:hover{background:#BFDCE3}
 .btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
 hr.sep{border:none; border-top:1px solid var(--border); margin:14px 0}
 .kpi{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
-.kpi span{background:#F1F5F9; border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:.73rem; font-weight:700; color:#334155}
+.kpi span{background:#F6FBFC; border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:.73rem; font-weight:700; color:#042A2B}
 
 /* NAV */
 .nav-wrap{position:sticky; top:0; z-index:20; background:rgba(238,242,251,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border)}
@@ -169,7 +169,7 @@ hr.sep{border:none; border-top:1px solid var(--border); margin:14px 0}
 .nav{max-width:1040px; margin:0 auto; padding:10px 16px; display:flex; flex-wrap:wrap;
      justify-content:center; align-items:center; gap:8px}
 .nav-btn{flex-shrink:0; display:inline-flex; align-items:center; gap:7px; padding:10px 15px; border-radius:999px; border:1px solid var(--border); background:#fff; font-weight:800; font-size:.82rem; cursor:pointer; white-space:nowrap; transition:.15s}
-.nav-btn.active{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 14px rgba(14,116,144,.22)}
+.nav-btn.active{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 14px rgba(4,42,43,.22)}
 .nav-btn .ico{font-size:15px}
 .page{display:none; animation:fade .18s ease}
 .page.active{display:block}
@@ -181,7 +181,7 @@ hr.sep{border:none; border-top:1px solid var(--border); margin:14px 0}
 @media(max-width:720px){
   .nav{padding:10px 12px}
   .nav-btn{padding:9px 12px; font-size:.79rem}
-  .bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:6px 0 calc(6px + env(safe-area-inset-bottom)); z-index:30; box-shadow:0 -4px 18px rgba(15,23,42,.06)}
+  .bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:6px 0 calc(6px + env(safe-area-inset-bottom)); z-index:30; box-shadow:0 -4px 18px rgba(4,42,43,.06)}
   /* 8 item: min-width:0 biar boleh menyusut, padding horizontal 0 biar
      label panjang kayak "Pemasukan" tetep muat tanpa meluber. */
   .bnav-btn{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center;
@@ -263,14 +263,14 @@ html,body{overflow-x:hidden; max-width:100vw}
 @media(max-width:480px){ .tmb-form{grid-template-columns:1fr} }
 
 
-.alokasi-bar{height:8px; background:#E2E8F0; border-radius:999px; overflow:hidden; display:flex; margin-top:4px}
-.alokasi-bar .fill-terpakai{background:#E11D48; transition:width .2s}
-.alokasi-bar .fill-sisa{background:#059669; transition:width .2s}
+.alokasi-bar{height:8px; background:#BFDCE3; border-radius:999px; overflow:hidden; display:flex; margin-top:4px}
+.alokasi-bar .fill-terpakai{background:#D84727; transition:width .2s}
+.alokasi-bar .fill-sisa{background:#042A2B; transition:width .2s}
 .alokasi-bar .fill-kosong{background:transparent}
 
 
 /* AUTO AIM — input fokus auto select + highlight */
-.money:focus, .txt:focus, .qty:focus{outline:none; border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(6,182,214,.18)}
+.money:focus, .txt:focus, .qty:focus{outline:none; border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(94,177,191,.18)}
 
 
 /* LAPORAN DECK */
@@ -278,9 +278,9 @@ html,body{overflow-x:hidden; max-width:100vw}
 .deck-track{display:flex; transition:transform .35s cubic-bezier(.4,0,.2,1); will-change:transform}
 .deck-slide{min-width:100%; padding:10px; box-sizing:border-box}
 .deck-nav{display:flex; justify-content:center; gap:6px; margin:6px 0 4px}
-.deck-dot{width:8px; height:8px; border-radius:50%; background:#E2E8F0; border:none; cursor:pointer; transition:.2s}
+.deck-dot{width:8px; height:8px; border-radius:50%; background:#BFDCE3; border:none; cursor:pointer; transition:.2s}
 .deck-dot.active{background:var(--accent); transform:scale(1.25)}
-.deck-arrow{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:rgba(255,255,255,.92); backdrop-filter:blur(6px); display:grid; place-items:center; font-size:18px; font-weight:800; cursor:pointer; z-index:2; box-shadow:0 4px 12px rgba(15,23,42,.12)}
+.deck-arrow{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:rgba(255,255,255,.92); backdrop-filter:blur(6px); display:grid; place-items:center; font-size:18px; font-weight:800; cursor:pointer; z-index:2; box-shadow:0 4px 12px rgba(4,42,43,.12)}
 .deck-arrow.left{left:6px}
 .deck-arrow.right{right:6px}
 .deck-arrow:active{transform:translateY(-50%) scale(0.95)}
@@ -343,7 +343,7 @@ html,body{overflow-x:hidden; max-width:100vw}
   .stat-chip{flex:1 1 100%}
   .money{font-size:.8rem}
 }
-.deck-card{background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 6px 24px rgba(15,23,42,.08)}
+.deck-card{background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 6px 24px rgba(4,42,43,.08)}
 .deck-header{padding:16px; color:#fff; position:relative; overflow:hidden}
 .deck-header::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 85% 15%, rgba(255,255,255,.18), transparent 35%); pointer-events:none}
 .deck-title{position:relative; z-index:1; margin:0; font-size:1.15rem; font-weight:800}
@@ -351,7 +351,7 @@ html,body{overflow-x:hidden; max-width:100vw}
 .deck-body{padding:14px}
 .deck-kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px}
 @media(max-width:640px){ .deck-kpi{grid-template-columns:1fr} }
-.deck-kpi .kbox{background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center}
+.deck-kpi .kbox{background:#F6FBFC; border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center}
 .deck-kpi .kbox b{font-size:1.05rem; display:block}
 /* HEADER BUTTONS */
 .header-mode-btn{
@@ -395,10 +395,10 @@ html,body{overflow-x:hidden; max-width:100vw}
   transform: translateY(-1px);
 }
 .privacy-btn.active{
-  background: rgba(15,23,42,.45);
+  background: rgba(4,42,43,.45);
   border-color: rgba(255,255,255,.45);
-  color: #FDE047;
-  box-shadow: 0 0 12px rgba(253,224,71,.25);
+  color: #EF7B45;
+  box-shadow: 0 0 12px rgba(239,123,69,.25);
 }
 
 body.hide-nominal .stat-chip .v,
@@ -492,17 +492,229 @@ body.hide-nominal input.qty:focus {
   filter: none !important;
 }
 
+
+/* ==========================================================================
+   VISUAL SYSTEM v2 — "Editorial Finance Console"
+   Minimalis, flat, satu aksen, motion disiplin. ENGINE-SAFE:
+   tidak ada ID, selector JS, handler, atau rumus yang diubah di blok ini.
+   ========================================================================== */
+:root{
+  --bg:#F4F8F9;
+  --surface:#FFFFFF;
+  --surface-2:#F6FBFC;
+  --ink:#042A2B;
+  --ink-muted:#4A6668;
+  --line:#BFDCE3;
+  --accent:#042A2B;
+  --accent-hover:#0A3E40;
+  --accent-ink:#FFFFFF;
+  --accent-2:#5EB1BF;
+  --accent-soft:#CDEDF6;
+  --ok:#042A2B;
+  --ok-soft:#CDEDF6;
+  --warn:#EF7B45;
+  --warn-soft:#FCE9DF;
+  --danger:#D84727;
+  --danger-soft:#FBE6DF;
+  /* Alias untuk CSS lama — tidak ada warna di luar palet ASE. */
+  --card:var(--surface); --border:var(--line); --text:var(--ink); --muted:var(--ink-muted);
+  --emerald:var(--ink); --amber:var(--warn); --rose:var(--danger); --violet:var(--accent-2);
+  --console-bg:#042A2B; --console-fg:#CDEDF6;
+  --r-control:8px;
+  --r-card:12px;
+  --r-dialog:14px;
+  --shadow-1:0 1px 2px rgba(4,42,43,.06);
+  --shadow-2:0 10px 28px rgba(4,42,43,.12);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --dur-1:120ms; --dur-2:200ms; --dur-3:360ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --py:0px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg); color:var(--ink); font-size:14px; -webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.header :focus-visible,.sisa-card :focus-visible,#kartuJam :focus-visible,.deck-header :focus-visible{outline-color:#FFFFFF}
+
+/* Parallax: SATU layer dekoratif. Tidak pernah pada kartu/tabel/input/deck. */
+.ambient{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  transform:translate3d(0,var(--py),0); will-change:transform}
+.ambient::before{content:""; position:absolute; inset:-18%;
+  background:radial-gradient(circle at 12% 16%, rgba(94,177,191,.10), transparent 32%),
+             radial-gradient(circle at 88% 74%, rgba(239,123,69,.05), transparent 30%)}
+.ambient-grid{position:absolute; inset:0;
+  background-image:linear-gradient(rgba(4,42,43,.025) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(4,42,43,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, transparent 82%);
+  mask-image:linear-gradient(to bottom, #000 0%, transparent 82%)}
+.header,.nav-wrap,.wrap,.bottom-nav,#periodeBanner,#periodeModal{position:relative; z-index:1}
+#periodeBanner{position:fixed !important; z-index:9999 !important}
+
+/* Header: kompak, flat, tanpa radial/glow. */
+.header{background:var(--ink); padding:20px 24px 18px; border-bottom:3px solid var(--accent-2)}
+.header::after{display:none}
+.header-inner{max-width:1120px}
+.brand h1{font-size:1.3rem; font-weight:700; letter-spacing:-.015em}
+.brand h1 span.logo{width:32px; height:32px; border-radius:9px; background:rgba(255,255,255,.14)}
+.brand p{font-size:.82rem; opacity:.88}
+.header-mode-btn,.privacy-btn{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.24); backdrop-filter:none; border-radius:9px}
+.header-mode-btn:hover,.privacy-btn:hover{background:rgba(255,255,255,.2)}
+.privacy-btn.active{background:rgba(4,42,43,.55); box-shadow:0 0 0 2px rgba(239,123,69,.45)}
+.stat-chip{background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.22); border-radius:10px;
+  padding:8px 12px; min-width:132px; backdrop-filter:none}
+.stat-chip .k{font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; opacity:.8}
+.stat-chip .v{font-size:.96rem; font-variant-numeric:tabular-nums}
+.stat-chip.good{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.32)}
+
+/* Shell + navigasi */
+.wrap{max-width:1120px; padding:20px 24px 48px}
+.nav-wrap{background:rgba(244,245,247,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(8px)}
+.nav{max-width:1120px; padding:8px 24px; gap:6px; justify-content:flex-start}
+.nav-btn{border-radius:8px; border-color:transparent; background:transparent; padding:8px 12px;
+  font-size:.8rem; font-weight:700; color:var(--ink-muted)}
+.nav-btn:hover{background:var(--surface); border-color:var(--line)}
+.nav-btn.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:var(--shadow-1)}
+.bottom-nav{background:rgba(255,255,255,.97); backdrop-filter:blur(8px)}
+.bnav-btn.active{color:var(--accent); font-weight:800}
+
+.page{animation:fade var(--dur-3) var(--ease-out)}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+.page-title{margin:20px 0 14px}
+.page-title h2{font-size:1.2rem; font-weight:750; letter-spacing:-.01em}
+.page-title p{font-size:.82rem}
+
+/* Ikon: flat, soft-tint, tanpa gradient — 100% palet ASE. */
+.icon,.card-head .icon[style],.page-title .icon[style]{
+  width:32px !important; height:32px !important; border-radius:9px !important; font-size:16px !important;
+  background:var(--accent-soft) !important; color:var(--ink) !important; box-shadow:none !important}
+.icon.teal{background:var(--accent-soft) !important; color:var(--ink) !important}
+.icon.violet{background:var(--accent-2) !important; color:var(--ink) !important}
+.icon.amber{background:var(--warn) !important; color:var(--ink) !important}
+.icon.emerald{background:var(--accent-soft) !important; color:var(--ink) !important}
+.icon.rose{background:var(--danger) !important; color:#FFFFFF !important}
+.icon.sky{background:var(--accent-2) !important; color:var(--ink) !important}
+.icon.orange{background:var(--warn) !important; color:var(--ink) !important}
+
+/* Kartu & panel */
+.card{border-radius:var(--r-card) !important; box-shadow:var(--shadow-1) !important;
+  border-color:var(--line) !important; padding:16px}
+.card-head h2{font-size:.94rem; font-weight:750}
+.card-head p{font-size:.76rem}
+.badge{border-radius:6px; background:var(--surface-2); padding:5px 9px; font-size:.68rem}
+.badge.live{background:var(--ok-soft); color:var(--ok); border-color:#5EB1BF}
+.sisa-card,#kartuJam{background:var(--accent) !important}
+.sisa-card::after,.header::after,.deck-header::after{display:none}
+.sisa-box{border-radius:9px; background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20)}
+.sisa-box .v{font-variant-numeric:tabular-nums}
+.progress,.progress>div,.alokasi-bar,.rencana-bar{border-radius:6px}
+.dot{animation:breath 2.8s var(--ease-out) infinite}
+@keyframes breath{0%,100%{transform:scale(1); opacity:.85} 50%{transform:scale(1.08); opacity:1}}
+
+/* Kontrol */
+.money,.qty,.txt,select{border-radius:var(--r-control); border-color:var(--line); background:#fff;
+  font-size:.86rem; min-height:36px}
+.money:focus,.qty:focus,.txt:focus,select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(4,42,43,.12)}
+.btn{border-radius:var(--r-control); font-size:.82rem; min-height:36px}
+.btn-accent{background:var(--accent); color:var(--accent-ink); box-shadow:var(--shadow-1)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-soft{background:var(--surface-2); color:var(--accent); border:1px solid var(--line)}
+.btn-soft:hover{background:var(--accent-soft)}
+.pill{border-radius:var(--r-control); background:var(--surface-2); font-size:.78rem}
+.pill.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.nav-btn,.btn,.pill,.deck-dot,.btn-icon,.bnav-btn{
+  transition:background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out),
+             border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out),
+             box-shadow var(--dur-1) var(--ease-out)}
+.btn:hover,.pill:hover{transform:translateY(-2px)}
+.btn:active,.pill:active{transform:translateY(0)}
+.btn-icon:hover{background:var(--accent-soft)}
+.slider{cursor:pointer}
+
+/* Tabel: rata kanan untuk angka, header menempel. */
+.var-table th{position:sticky; top:0; z-index:1; background:var(--surface-2); color:var(--ink-muted); font-size:.68rem}
+.var-table td{font-variant-numeric:tabular-nums}
+.tag{border-radius:6px}
+.console{border-radius:10px; border-color:#042A2B}
+.kpi span{border-radius:6px; background:var(--surface-2); font-size:.7rem}
+
+/* Deck: transform saja, jangan disentuh motion layout. */
+.deck-card{border-radius:var(--r-card); box-shadow:var(--shadow-1)}
+.deck-header{background:var(--ink) !important}
+.deck-slide:nth-child(2) .deck-header{box-shadow:inset 0 3px 0 var(--accent-2)}
+.deck-slide:nth-child(3) .deck-header{box-shadow:inset 0 3px 0 var(--warn)}
+.deck-slide:nth-child(4) .deck-header{box-shadow:inset 0 3px 0 var(--accent-soft)}
+.deck-slide:nth-child(5) .deck-header{box-shadow:inset 0 3px 0 var(--danger)}
+.deck-slide:nth-child(6) .deck-header{box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+.deck-header::after{display:none}
+.deck-dot{border-radius:3px; width:10px; height:6px}
+.deck-dot.active{background:var(--ink); transform:none; width:22px}
+.deck-kpi .kbox{border-radius:9px; background:var(--surface-2)}
+
+/* Banner & modal periode: satu palet dengan header. */
+#periodeBanner{background:var(--accent) !important; box-shadow:var(--shadow-2)}
+#periodeModal > div{border-radius:var(--r-dialog) !important; box-shadow:var(--shadow-2)}
+#periodeModal > div > div:first-child{background:var(--accent) !important}
+#btnMulaiPeriode{background:#fff !important; color:var(--ink) !important}
+#cicMobilBar{background:var(--accent-2) !important}
+
+/* State UI (dipakai komponen baru; aman untuk yang lama). */
+.state{padding:12px; border:1px dashed var(--line); border-radius:var(--r-card);
+  background:var(--surface-2); color:var(--ink-muted); font-size:.82rem}
+.state.error{border-color:var(--danger); background:var(--danger-soft); color:var(--ink)}
+.state.ok{border-color:#5EB1BF; background:var(--ok-soft); color:var(--ok)}
+
+/* Reveal — hanya aktif kalau JS motion siap. Konten tidak pernah tersembunyi permanen. */
+html.motion-ready [data-reveal]{opacity:0; transform:translateY(8px)}
+html.motion-ready [data-reveal].is-visible{
+  opacity:1; transform:none;
+  transition:opacity var(--dur-3) var(--ease-out) var(--reveal-delay,0ms),
+             transform var(--dur-3) var(--ease-out) var(--reveal-delay,0ms)}
+[data-value-pop]{animation:value-pop var(--dur-3) var(--ease-out)}
+@keyframes value-pop{from{opacity:.55; transform:translateY(2px)} to{opacity:1; transform:none}}
+
+/* Sentuhan: target lebih besar di tablet/HP tanpa merusak tabel. */
+@media(min-width:721px) and (max-width:1024px){
+  .nav-btn,.btn,.pill{min-height:44px}
+}
+@media(max-width:720px){
+  .nav-wrap{display:none}
+  .nav-btn,.btn,.pill{min-height:44px}
+  .btn-icon{min-width:40px; min-height:40px}
+  .bnav-btn{min-height:48px}
+  .card{padding:14px}
+  .wrap{padding-left:16px; padding-right:16px}
+  .header{padding:18px 16px 16px}
+  .nav{padding:8px 16px}
+}
+
+/* Reduced motion: semua diam, parallax mati, reveal langsung tampil. */
+/* Sisa warna hardcoded lama yang masih pakai inline style — diselaraskan ke ASE. */
+#dashTransferBulananCard{color:var(--ink) !important}
+.card[style*="border-left"]{border-left-color:var(--accent-2) !important}
+.sisa-card .badge{color:var(--ink) !important; background:var(--surface) !important}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important}
+  .ambient{transform:none !important}
+  .dot{animation:none !important}
+  html.motion-ready [data-reveal]{opacity:1 !important; transform:none !important}
+}
 </style>
 </head>
 <body>
 
+<!-- LAYER PARALLAX — dekoratif saja, pointer-events:none, tidak mengandung data/ID. -->
+<div class="ambient" aria-hidden="true"><div class="ambient-grid"></div></div>
+
 <!-- BANNER PERIODE BARU — muncul saat lewat hari ke-25, TIDAK auto-reset -->
-<div id="periodeBanner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:9999; background:linear-gradient(135deg,#7C3AED,#EC4899); color:#fff; padding:9px 12px; box-shadow:0 6px 20px rgba(0,0,0,.3)">
+<div id="periodeBanner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:9999; background:var(--ink); color:#fff; padding:9px 12px; border-top:3px solid var(--accent-2); box-shadow:var(--shadow-2)">
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; max-width:1100px; margin:0 auto">
     <span style="font-weight:800; font-size:.82rem">🗓️ Periode baru sudah masuk</span>
     <span id="periodeBannerInfo" style="font-size:.74rem; opacity:.92"></span>
     <span style="margin-left:auto; display:flex; gap:6px">
-      <button id="btnMulaiPeriode" style="background:#fff; color:#7C3AED; border:0; border-radius:8px; padding:6px 10px; font-weight:800; font-size:.74rem; cursor:pointer">🔒 Tutup Periode &amp; Mulai Baru</button>
+      <button id="btnMulaiPeriode" style="background:#fff; color:var(--ink); border:0; border-radius:8px; padding:6px 10px; font-weight:800; font-size:.74rem; cursor:pointer">🔒 Tutup Periode &amp; Mulai Baru</button>
       <button id="btnPeriodeNanti" style="background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:8px; padding:6px 10px; font-size:.74rem; cursor:pointer">Nanti</button>
     </span>
   </div>
@@ -511,23 +723,23 @@ body.hide-nominal input.qty:focus {
 <!-- POPUP PERIODE MANUAL — muncul saat tombol "Sesi Baru" ditekan.
      User mengisi tanggal mulai periode yang AKAN berjalan; hasilnya disimpan ke
      budget-periode (kunci+anchor) sehingga ikut tampil di kolom periode laporan. -->
-<div id="periodeModal" style="display:none; position:fixed; inset:0; z-index:10001; background:rgba(15,23,42,.55); padding:16px; overflow:auto; -webkit-overflow-scrolling:touch">
-  <div style="background:#fff; border-radius:16px; max-width:440px; margin:7vh auto 0; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.4)">
-    <div style="background:linear-gradient(135deg,#7C3AED,#EC4899); color:#fff; padding:14px 16px">
+<div id="periodeModal" style="display:none; position:fixed; inset:0; z-index:10001; background:rgba(4,42,43,.62); padding:16px; overflow:auto; -webkit-overflow-scrolling:touch">
+  <div style="background:#fff; border-radius:var(--r-dialog); max-width:440px; margin:7vh auto 0; overflow:hidden; box-shadow:var(--shadow-2)">
+    <div style="background:var(--ink); color:#fff; padding:14px 16px; border-bottom:3px solid var(--accent-2)">
       <div style="font-weight:800; font-size:.95rem">🗓️ Mulai Sesi / Periode Baru</div>
       <div id="periodeModalSub" style="font-size:.74rem; opacity:.93; margin-top:3px; line-height:1.5">—</div>
     </div>
     <div style="padding:14px 16px 4px">
-      <div style="background:#F8FAFC; border:1px dashed var(--border); border-radius:10px; padding:9px 10px">
+      <div style="background:var(--surface-2); border:1px dashed var(--line); border-radius:10px; padding:9px 10px">
         <div style="font-size:.63rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--muted)">Sesi sekarang (akan diarsipkan)</div>
         <div id="periodeModalLama" style="font-weight:800; font-size:.84rem; margin-top:2px">—</div>
       </div>
       <label for="periodeModalMulai" style="display:block; font-size:.70rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin:13px 0 5px">Mulai periode baru</label>
-      <input type="date" id="periodeModalMulai" style="width:100%; padding:11px 10px; border:1.5px solid var(--border); border-radius:11px; font-size:.95rem; font-weight:700; box-sizing:border-box">
-      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:9px; font-size:.78rem; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:8px 10px">
-        <span style="color:#065F46">Periode baru</span><b id="periodeModalBaru" style="color:#065F46; text-align:right">—</b>
+      <input type="date" id="periodeModalMulai" style="width:100%; padding:11px 10px; border:1.5px solid var(--line); border-radius:11px; font-size:.95rem; font-weight:700; box-sizing:border-box">
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:9px; font-size:.78rem; background:var(--accent-soft); border:1px solid var(--accent-2); border-radius:10px; padding:8px 10px">
+        <span style="color:var(--ink)">Periode baru</span><b id="periodeModalBaru" style="color:var(--ink); text-align:right">—</b>
       </div>
-      <div id="periodeModalErr" style="display:none; margin-top:9px; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; border-radius:9px; padding:8px 10px; font-size:.74rem; line-height:1.5"></div>
+      <div id="periodeModalErr" style="display:none; margin-top:9px; background:var(--danger-soft); border:1px solid var(--danger); color:var(--ink); border-radius:9px; padding:8px 10px; font-size:.74rem; line-height:1.5"></div>
       <div class="muted" style="font-size:.67rem; margin-top:10px; line-height:1.55">Isi tanggal mulai sesi (tgl 1–28). Sistem otomatis menutup 1 hari sebelum tanggal yang sama di bulan berikutnya — hasilnya tersimpan di kolom <b>Periode</b> pada menu Laporan.</div>
     </div>
     <div style="display:flex; gap:8px; padding:12px 16px 16px">
@@ -588,7 +800,7 @@ body.hide-nominal input.qty:focus {
     <div class="page-title"><div class="icon teal">📊</div><div><h2>Dashboard</h2><p>Ringkasan bruto → bersih &amp; status</p></div><span class="badge live">auto hitung</span></div>
 
     <!-- KALENDER + JAM LIVE -->
-    <div class="card" id="kartuJam" style="background:linear-gradient(135deg,#0F766E,#0E7490); color:#fff; border:0; margin-bottom:12px">
+    <div class="card" id="kartuJam" style="background:var(--ink); color:#fff; border:0; border-top:3px solid var(--accent-2); margin-bottom:12px">
       <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
         <div style="font-size:2.1rem; font-weight:800; letter-spacing:1px; line-height:1; font-variant-numeric:tabular-nums" id="clockTime">--:--:--</div>
         <div style="min-width:0">
@@ -597,7 +809,7 @@ body.hide-nominal input.qty:focus {
           <div style="font-size:.70rem; opacity:.75" id="clockPeriod">—</div>
         </div>
         <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap">
-          <button class="btn" id="btnSesiBaru" style="background:#fff; color:#0F766E; border:0; font-weight:800">🔒 Tutup Sesi &amp; Mulai Baru</button>
+          <button class="btn" id="btnSesiBaru" style="background:#fff; color:var(--ink); border:0; font-weight:800">🔒 Tutup Sesi &amp; Mulai Baru</button>
           <button class="btn" id="btnKeLaporan" style="background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.5)">📑 Laporan</button>
         </div>
       </div>
@@ -614,7 +826,7 @@ body.hide-nominal input.qty:focus {
     </div>
 
     <div class="card sisa-card">
-      <div class="card-head" style="margin-bottom:4px"><div class="icon" style="background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25)">✨</div><div><h2 style="color:#fff">Rekap — Pemasukan & Terpakai</h2><p style="color:rgba(255,255,255,.85)">Pemasukan, terpakai, sisa & top 3 pengeluaran</p></div><span class="badge" style="background:#fff; color:#0E7490" id="badgeRekap">live</span></div>
+      <div class="card-head" style="margin-bottom:4px"><div class="icon" style="background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25)">✨</div><div><h2 style="color:#fff">Rekap — Pemasukan & Terpakai</h2><p style="color:rgba(255,255,255,.85)">Pemasukan, terpakai, sisa & top 3 pengeluaran</p></div><span class="badge" style="background:#fff; color:var(--ink)" id="badgeRekap">live</span></div>
       <div class="sisa-grid rekap-grid">
         <div class="sisa-box"><div class="k">Pemasukan</div><div class="v" id="dashRekapPemasukan">Rp0</div><div class="k" style="margin-top:4px; opacity:.85" id="dashRekapPemasukanSub">Will+Istri</div></div>
         <div class="sisa-box"><div class="k">Terpakai</div><div class="v" id="dashRekapTerpakai">Rp0</div><div class="k" style="margin-top:4px; opacity:.85" id="dashRekapTerpakaiSub">0%</div></div>
@@ -628,16 +840,16 @@ body.hide-nominal input.qty:focus {
       </div>
       <div style="display:none"><span id="sisa"></span><span id="sisaSetelahVariabel"></span><span id="sisaBersih"></span><span id="pctAlokasiHero"></span><div id="barFill"></div><div id="statusText"></div></div>
     </div>
-    <div class="card" style="margin-top:10px; border-left:4px solid #0E7490; background:#F8FAFC">
+    <div class="card" style="margin-top:10px; border-left:4px solid var(--accent-2); background:var(--surface-2)">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
         <div style="display:flex; align-items:center; gap:10px">
-          <div style="width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#0E7490,#06B6D4); display:grid; place-items:center; font-size:16px; color:#fff; flex-shrink:0">💳</div>
+          <div style="width:34px; height:34px; border-radius:10px; background:var(--accent-2); display:grid; place-items:center; font-size:16px; color:var(--ink); flex-shrink:0">💳</div>
           <div>
             <div style="font-size:.76rem; font-weight:800; color:var(--text); text-transform:uppercase; letter-spacing:.03em">TRANSFER KE REKENING BULANAN</div>
             <div style="font-size:.70rem; color:var(--muted); margin-top:1px">⛽ Bensin mobil + 🚗 Cicilan mobil + 🏡 Rumah + 🏦 Mutasi Tabungan</div>
           </div>
         </div>
-        <div style="font-size:1.15rem; font-weight:900; color:#0E7490; letter-spacing:-.01em" id="dashTransferBulananCard" data-mask-nominal>Rp0</div>
+        <div style="font-size:1.15rem; font-weight:900; color:var(--ink); letter-spacing:-.01em" id="dashTransferBulananCard" data-mask-nominal>Rp0</div>
       </div>
     </div>
 
@@ -668,25 +880,25 @@ body.hide-nominal input.qty:focus {
         <div class="card-head"><div class="icon violet">🏠</div><div><h2>Tetap</h2><p>Wajib tiap bulan</p></div><span class="badge" id="pctFixed">46%</span></div>
         <div class="row"><label>⛽ Bensin mobil</label><input class="money" id="fixBensin" inputmode="numeric"></div>
         <div class="row"><label>🚗 Cicilan mobil</label><input class="money" id="fixCicilan" inputmode="numeric"></div>
-      <div id="cicilanMobilBox" style="margin:-2px 0 6px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:9px">
+      <div id="cicilanMobilBox" style="margin:-2px 0 6px; background:var(--accent-soft); border:1px solid var(--accent-2); border-radius:10px; padding:9px">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:.74rem">
-          <span style="font-weight:800; color:#1E40AF">Cicilan mobil</span>
-          <span id="cicMobilSisa" style="font-weight:800; color:#1D4ED8; text-align:right">—</span>
+          <span style="font-weight:800; color:var(--ink)">Cicilan mobil</span>
+          <span id="cicMobilSisa" style="font-weight:800; color:var(--ink); text-align:right">—</span>
         </div>
-        <div style="height:7px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin-top:6px">
-          <div id="cicMobilBar" style="width:0%; background:linear-gradient(90deg,#60A5FA,#1D4ED8); height:100%; transition:width .3s"></div>
+        <div style="height:7px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:6px">
+          <div id="cicMobilBar" style="width:0%; background:var(--accent-2); height:100%; transition:width .3s"></div>
         </div>
         <div style="display:flex; justify-content:space-between; gap:8px; font-size:.66rem; color:var(--muted); margin-top:4px">
           <span id="cicMobilInfo">—</span><span id="cicMobilSelesai" style="text-align:right">—</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px">
-          <div style="background:#fff; border:1px solid #BFDBFE; border-radius:8px; padding:6px">
+          <div style="background:#fff; border:1px solid var(--accent-2); border-radius:8px; padding:6px">
             <div style="font-size:.57rem; color:var(--muted); text-transform:uppercase">Sisa pinjaman (Rp)</div>
-            <div id="cicMobilSisaRp" style="font-size:.84rem; font-weight:800; color:#1D4ED8">Rp0</div>
+            <div id="cicMobilSisaRp" style="font-size:.84rem; font-weight:800; color:var(--ink)">Rp0</div>
           </div>
-          <div style="background:#fff; border:1px solid #BFDBFE; border-radius:8px; padding:6px">
+          <div style="background:#fff; border:1px solid var(--accent-2); border-radius:8px; padding:6px">
             <div style="font-size:.57rem; color:var(--muted); text-transform:uppercase">Sisa (bulan)</div>
-            <div id="cicMobilSisaBln" style="font-size:.84rem; font-weight:800; color:#1E3A8A">—</div>
+            <div id="cicMobilSisaBln" style="font-size:.84rem; font-weight:800; color:var(--ink)">—</div>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr; gap:6px; margin-top:6px">
@@ -702,7 +914,7 @@ body.hide-nominal input.qty:focus {
           <button class="btn btn-accent" id="btnCicMobilBayar" style="font-size:.68rem; padding:4px 8px">Bayar</button>
           <button class="btn btn-soft" id="btnCicMobilTambah" style="font-size:.68rem; padding:4px 8px">+ Tambah Angsuran</button>
           <button class="btn btn-soft" id="btnCicMobilSave" style="font-size:.68rem; padding:4px 8px">Simpan Total</button>
-          <button class="btn btn-soft" id="btnCicMobilReset" style="font-size:.68rem; padding:4px 8px; background:#FEF2F2; color:#991B1B; border-color:#FECACA">Reset</button>
+          <button class="btn btn-soft" id="btnCicMobilReset" style="font-size:.68rem; padding:4px 8px; background:var(--danger-soft); color:var(--ink); border-color:var(--danger)">Reset</button>
         </div>
         <details style="margin-top:6px">
           <summary style="font-size:.60rem; color:var(--muted); cursor:pointer; user-select:none">⚙️ Koreksi sisa (opsional)</summary>
@@ -720,7 +932,7 @@ body.hide-nominal input.qty:focus {
         <div class="row"><label>🏦 Mutasi Ke Tabungan <span>— pindah ke tabungan (total pengurangan tetap)</span></label><input class="money" id="mutasiTabungan" inputmode="numeric" style="width:150px"></div>
         <div class="row"><label>📝 Keterangan mutasi</label><input class="txt" id="mutasiKet" placeholder="cth: Tutup minus belanja Agustus"></div>
         <div class="total-row"><span>Total pengurangan tetap</span><span id="totalFixed">Rp0</span></div>
-        <div style="margin-top:10px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:10px">
+        <div style="margin-top:10px; background:#F6FBFC; border:1px solid var(--border); border-radius:10px; padding:10px">
           <div style="display:flex; gap:6px; align-items:end; flex-wrap:wrap">
             <div style="flex:1; min-width:140px"><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Nama Sesi Tetap</label><input class="txt" id="tetapSesiNama" placeholder="mis: Normal, Lebaran, Hemat"></div>
             <button class="btn btn-accent" id="btnSaveTetapSesi" style="white-space:nowrap">💾 Simpan Sesi</button>
@@ -736,7 +948,7 @@ body.hide-nominal input.qty:focus {
         <div class="total-row"><span>Total Anak</span><span id="totalAnak">Rp0</span></div>
       </div>
     </div>
-      <div class="card-head"><div class="icon teal">➕</div><div><h2>Pemasukan Tambahan</h2><p>Bonus, freelance, jualan, THR — tambah/edit/hapus, total langsung ke pemasukan</p></div><span class="badge" id="badgeTambahan" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0">Rp0</span></div>
+      <div class="card-head"><div class="icon teal">➕</div><div><h2>Pemasukan Tambahan</h2><p>Bonus, freelance, jualan, THR — tambah/edit/hapus, total langsung ke pemasukan</p></div><span class="badge" id="badgeTambahan" style="background:#CDEDF6; color:#042A2B; border-color:#5EB1BF">Rp0</span></div>
       <div class="tmb-form" style="display:grid; gap:8px; align-items:end; margin-bottom:10px">
         <div><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Sumber</label><input class="txt" id="tmbSumber" placeholder="cth: Bonus Q3"></div>
         <div><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Kategori</label><select id="tmbKategori"><option>Bonus</option><option>Freelance</option><option>Jualan</option><option>THR</option><option>Cashback</option><option>Lainnya</option></select></div>
@@ -759,14 +971,14 @@ body.hide-nominal input.qty:focus {
     <div class="card">
       <div class="var-form" id="varForm">
         <div><label>Nama pengeluaran</label><input class="txt" id="varNama" placeholder="cth: Kuota Internet"></div>
-        <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F1F5F9">?</span></label><select id="varKategori">
+        <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varKategori">
           <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
         </select></div>
         <div id="varTujuanWrap" style="display:none"><label>🏦 Alokasi tujuan <span>— dari 8 pos alokasi mana dananya diambil</span></label><select id="varTujuan">
           <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option>
         </select></div>
-        <div><label>Harga per Item (Rp) <span title="Yang dicatat untuk 1 item pembelian. Kalau struk di-import per item, isi ini = harga item SETELAH dikurangi hemat/diskon. Example: AYAM SAYAP UJUNG, QTY 220, 14.940 - 1.760 hemat = 13.180" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F1F5F9">?</span></label><input class="txt" id="varNominal" inputmode="numeric" placeholder="13180"></div>
-        <div><label>Periode <span title="Bulanan=tap bulan nominal tetap | Bulanan Variabel=tap bulan nominal beda (isi estimasi) | Tidak Tentu=insidental, isi estimasi/bulan atau 0 | Tahunan=1x/tahun auto ÷12" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F1F5F9">?</span></label><select id="varPeriode">
+        <div><label>Harga per Item (Rp) <span title="Yang dicatat untuk 1 item pembelian. Kalau struk di-import per item, isi ini = harga item SETELAH dikurangi hemat/diskon. Example: AYAM SAYAP UJUNG, QTY 220, 14.940 - 1.760 hemat = 13.180" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><input class="txt" id="varNominal" inputmode="numeric" placeholder="13180"></div>
+        <div><label>Periode <span title="Bulanan=tap bulan nominal tetap | Bulanan Variabel=tap bulan nominal beda (isi estimasi) | Tidak Tentu=insidental, isi estimasi/bulan atau 0 | Tahunan=1x/tahun auto ÷12" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varPeriode">
           <option value="Bulanan">Bulanan</option><option value="Bulanan Variabel">Bulanan Variabel</option><option value="Tidak Tentu">Tidak Tentu</option><option value="Tahunan">Tahunan (÷12)</option>
         </select></div>
         <div><label>Keterangan</label><input class="txt" id="varKet" placeholder="cth: 2 HP + wifi"></div>
@@ -801,7 +1013,7 @@ body.hide-nominal input.qty:focus {
       <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px" id="catRekap"></div>
       <div class="total-row"><span>Total Variabel per bulan</span><span id="totalVariabel">Rp0</span></div>
       <hr class="sep">
-      <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:12px; padding:12px">
+      <div style="background:#F6FBFC; border:1px solid #5EB1BF; border-radius:12px; padding:12px">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px"><span style="font-size:18px">🧾</span><b style="font-size:.9rem">Import Struk Belanja (Super Indo E-Receipt)</b><span class="badge" style="margin-left:auto">PDF → Variabel</span></div>
         <div class="muted" style="margin-bottom:8px">Format: <code>E-Receipt_*.pdf</code> Super Indo — baca <b>Tanggal, Total, Hemat</b> dan <b>item per baris</b> (nama, qty, harga, hemat). Pilih <b>Import per Item</b> untuk catat tiap baris sebagai 1 pengeluaran. File diproses lokal (tidak upload).</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
@@ -812,7 +1024,7 @@ body.hide-nominal input.qty:focus {
           <button class="btn btn-soft" id="btnClearStruk" style="margin-left:auto">🗑️ Clear Preview</button>
         </div>
         <div id="strukRekap" style="margin-top:8px"></div>
-<div id="strukPreview" style="margin-top:10px; overflow:auto; max-height:320px; border:1px solid #E0F2FE; border-radius:10px; background:#fff; display:none"></div>
+<div id="strukPreview" style="margin-top:10px; overflow:auto; max-height:320px; border:1px solid #CDEDF6; border-radius:10px; background:#fff; display:none"></div>
         <div class="muted" style="margin-top:6px">Format tiap item yang disimpan: <code>{nama:"AYAM SAYAP UJUNG", kategori:"Belanja Dapur &amp; Masak", nominal:13180, periode:"Bulanan Variabel", ket:"QTY 220"}</code> — <b>nominal = harga per item setelah dikurangi hemat/diskon</b>. Langsung masuk tabel di atas &amp; ikut hitung Sisa Alokasi.</div>
       </div>
     </div>
@@ -849,15 +1061,15 @@ body.hide-nominal input.qty:focus {
   <!-- ALOKASI -->
   <section class="page" id="page-alokasi">
     <div class="page-title"><div class="icon emerald">🍳</div><div><h2>Alokasi Sisa Bersih</h2><p>Dari sisa bersih — 8 poin: Dapur, Jajan, Skincare, Kuota, Will, Istri, Laundry, ART</p></div><span class="badge" id="pctAlokasi">0%</span></div>
-    <div class="card" style="margin-bottom:12px; border-left:4px solid #0E7490">
+    <div class="card" style="margin-bottom:12px; border-left:4px solid #042A2B">
       <div class="card-head"><div class="icon teal">📌</div><div><h2>Acuan — Tabungan & Anak</h2><p>Live dari Menu Pemasukan, jadi dasar hitung alokasi</p></div><button class="btn btn-soft" style="margin-left:auto; padding:6px 10px; font-size:.76rem" onclick="goPage('pemasukan')">✏️ Edit di Pemasukan</button></div>
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px" class="rekap-grid">
-        <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">🏦 TABUNGAN (MUTASI)</div><div id="refMutasiVal" style="font-weight:800">Rp0</div><div class="muted" id="refMutasiKet" style="font-size:.72rem">—</div></div>
-        <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">👶 POPOK</div><div id="refPopokVal" style="font-weight:800">0×Rp0</div><div class="muted" id="refPopokTotal" style="font-size:.72rem">= Rp0</div></div>
-        <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">🥛 SUSU</div><div id="refSusuVal" style="font-weight:800">0×Rp0</div><div class="muted" id="refSusuTotal" style="font-size:.72rem">= Rp0</div></div>
+        <div style="background:#FBE6DF; border:1px solid #D84727; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">🏦 TABUNGAN (MUTASI)</div><div id="refMutasiVal" style="font-weight:800">Rp0</div><div class="muted" id="refMutasiKet" style="font-size:.72rem">—</div></div>
+        <div style="background:#FCE9DF; border:1px solid #EF7B45; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">👶 POPOK</div><div id="refPopokVal" style="font-weight:800">0×Rp0</div><div class="muted" id="refPopokTotal" style="font-size:.72rem">= Rp0</div></div>
+        <div style="background:#CDEDF6; border:1px solid #5EB1BF; border-radius:12px; padding:10px"><div class="muted" style="font-size:.70rem; font-weight:700">🥛 SUSU</div><div id="refSusuVal" style="font-weight:800">0×Rp0</div><div class="muted" id="refSusuTotal" style="font-size:.72rem">= Rp0</div></div>
       </div>
       <div class="total-row"><span>Total Anak (Popok+Susu) — sudah kepotong sebelum alokasi</span><span id="refAnakTotal">Rp0</span></div>
-      <div style="display:flex; justify-content:space-between; font-size:.78rem; margin-top:6px"><span class="muted">Sisa Bersih buat 8 alokasi</span><span id="refSisaBersih" style="font-weight:800; color:#059669">Rp0</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:.78rem; margin-top:6px"><span class="muted">Sisa Bersih buat 8 alokasi</span><span id="refSisaBersih" style="font-weight:800; color:#042A2B">Rp0</span></div>
     </div>
     <div class="grid2">
       <div class="card">
@@ -869,15 +1081,15 @@ body.hide-nominal input.qty:focus {
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px">
           <button class="btn btn-accent" id="btnSaveMode" style="padding:8px 12px; font-size:.8rem">💾 Simpan Mode</button>
           <span class="muted" style="font-size:.72rem">Simpan racikan 8 alokasi</span>
-          <button class="btn btn-soft" id="btnLockAlokasi" style="margin-left:auto; padding:8px 12px; font-size:.8rem; border-color:#E11D48; color:#E11D48">🔒 Terkunci</button>
+          <button class="btn btn-soft" id="btnLockAlokasi" style="margin-left:auto; padding:8px 12px; font-size:.8rem; border-color:#D84727; color:#D84727">🔒 Terkunci</button>
         </div>
         <div id="customModes" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px"></div>
-        <div id="alokasiLockOverlay" style="display:none; background:#FEF2F2; border:1px solid #FECACA; border-radius:12px; padding:10px; margin-top:8px; text-align:center">
-          <b style="color:#991B1B">🔒 Alokasi Terkunci</b><div class="muted" style="font-size:.76rem">Simpan mode mengunci alokasi — klik Buka Kunci untuk edit lagi</div>
+        <div id="alokasiLockOverlay" style="display:none; background:#FBE6DF; border:1px solid #D84727; border-radius:12px; padding:10px; margin-top:8px; text-align:center">
+          <b style="color:#042A2B">🔒 Alokasi Terkunci</b><div class="muted" style="font-size:.76rem">Simpan mode mengunci alokasi — klik Buka Kunci untuk edit lagi</div>
           <button class="btn btn-accent" id="btnUnlockAlokasi" style="margin-top:8px">🔓 Buka Kunci Alokasi</button>
         </div>
-        <div id="overAlokasiBanner" style="display:none; background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:10px; margin-top:8px; text-align:center">
-          <b style="color:#92400E">⚠️ Alokasi Melebihi Sisa Bersih</b>
+        <div id="overAlokasiBanner" style="display:none; background:#FCE9DF; border:1px solid #EF7B45; border-radius:12px; padding:10px; margin-top:8px; text-align:center">
+          <b style="color:#042A2B">⚠️ Alokasi Melebihi Sisa Bersih</b>
           <div class="muted" style="font-size:.76rem">Ini bukan terkunci — total alokasi sudah Rp<span id="overSelisih">0</span> melebihi sisa bersih. Turunkan salah satu alokasi dulu untuk bisa menambah yang lain.</div>
         </div>
         <div class="row" style="flex-direction:column; align-items:stretch; gap:6px">
@@ -923,11 +1135,11 @@ body.hide-nominal input.qty:focus {
         <input type="range" class="slider" id="slART" min="0" max="1000000" step="50000">
         <div class="muted" id="info_alART" style="font-size:.72rem; display:flex; justify-content:space-between; gap:8px"><span>Terpakai: Rp0</span><span>Sisa: Rp0</span></div><div class="alokasi-bar" id="bar_alART"><div class="fill-terpakai" style="width:0%"></div><div class="fill-sisa" style="width:0%"></div></div><div style="display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:2px"><span id="pct_alART_terpakai">0% terpakai</span><span id="pct_alART_sisa">100% sisa</span></div>
       </div>
-      <div class="row" style="flex-direction:column; align-items:stretch; gap:6px; margin-top:10px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:10px">
-        <div style="display:flex; justify-content:space-between; align-items:center"><label style="font-weight:800; color:#065F46">💰 Sisa Alokasi</label><span class="badge" id="badgeSisaAlokasi" style="background:#065F46; color:#fff">Rp0</span></div>
+      <div class="row" style="flex-direction:column; align-items:stretch; gap:6px; margin-top:10px; background:#F6FBFC; border:1px solid #5EB1BF; border-radius:12px; padding:10px">
+        <div style="display:flex; justify-content:space-between; align-items:center"><label style="font-weight:800; color:#042A2B">💰 Sisa Alokasi</label><span class="badge" id="badgeSisaAlokasi" style="background:#042A2B; color:#fff">Rp0</span></div>
         <input type="range" class="slider" id="slSisa" min="0" max="4000000" step="10000" disabled style="opacity:0.7">
-        <div style="display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted)"><span id="info_sisaAlokasi">Otomatis: Sisa untuk Alokasi − Total 8 Alokasi</span><span id="pctSisaAlokasi" style="font-weight:700; color:#059669">0%</span></div>
-        <div class="alokasi-bar" id="bar_sisaAlokasi"><div class="fill-sisa" style="width:0%; background:#059669"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted)"><span id="info_sisaAlokasi">Otomatis: Sisa untuk Alokasi − Total 8 Alokasi</span><span id="pctSisaAlokasi" style="font-weight:700; color:#042A2B">0%</span></div>
+        <div class="alokasi-bar" id="bar_sisaAlokasi"><div class="fill-sisa" style="width:0%; background:#042A2B"></div></div>
       </div>
         <hr class="sep">
         <div class="total-row"><span>Terpakai dari sisa bersih</span><span id="pctAlokasi2">0%</span></div>
@@ -951,7 +1163,7 @@ body.hide-nominal input.qty:focus {
   
   <!-- LAPORAN DECK -->
   <section class="page" id="page-laporan">
-    <div class="page-title"><div class="icon" style="background:linear-gradient(135deg,#0E7490,#8B5CF6)">📑</div><div><h2>Laporan Bulanan — Deck</h2><p>Visual deck per bulan, cover semua lini. Simpan snapshot & export.</p></div>
+    <div class="page-title"><div class="icon" style="background:linear-gradient(135deg,#042A2B,#5EB1BF)">📑</div><div><h2>Laporan Bulanan — Deck</h2><p>Visual deck per bulan, cover semua lini. Simpan snapshot & export.</p></div>
       <span class="badge" id="badgeLaporan">live</span>
     </div>
 
@@ -973,7 +1185,7 @@ body.hide-nominal input.qty:focus {
       <div class="deck-track" id="deckTrack">
         <!-- Slide 1: Cover -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#0F766E,#0E7490 40%,#06B6D4)">
+          <div class="deck-header" style="background:linear-gradient(135deg,#042A2B,#042A2B 40%,#5EB1BF)">
             <h3 class="deck-title" id="deckCoverTitle">Laporan —</h3>
             <p class="deck-sub" id="deckCoverSub">Memuat...</p>
           </div>
@@ -981,17 +1193,17 @@ body.hide-nominal input.qty:focus {
             <div class="deck-kpi">
               <div class="kbox"><b id="deckCoverPemasukan">Rp0</b><span>Total Pemasukan</span></div>
               <div class="kbox"><b id="deckCoverTerpakai">Rp0</b><span>Total Terpakai</span></div>
-              <div class="kbox" style="background:#0E7490; color:#fff; border-color:#0E7490"><b id="deckCoverSisa" style="color:#fff">Rp0</b><span style="color:rgba(255,255,255,.85)">Sisa Akhir</span></div>
+              <div class="kbox" style="background:#042A2B; color:#fff; border-color:#042A2B"><b id="deckCoverSisa" style="color:#fff">Rp0</b><span style="color:rgba(255,255,255,.85)">Sisa Akhir</span></div>
             </div>
-            <div id="deckCoverStatus" style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:10px; font-size:.82rem; font-weight:700; color:#065F46; text-align:center">Sehat</div>
+            <div id="deckCoverStatus" style="background:#CDEDF6; border:1px solid #5EB1BF; border-radius:12px; padding:10px; font-size:.82rem; font-weight:700; color:#042A2B; text-align:center">Sehat</div>
             <!-- REKAP SESI — pemasukan, pengeluaran, tabungan, dana rencana, sisa cicilan -->
-            <div id="deckRekapSesi" style="display:none; margin-top:10px; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:8px 10px">
+            <div id="deckRekapSesi" style="display:none; margin-top:10px; background:#F6FBFC; border:1px solid var(--border); border-radius:12px; padding:8px 10px">
               <div style="font-size:.66rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px">📋 Rekap Sesi</div>
               <div style="display:grid; grid-template-columns:1fr auto; gap:4px 8px; font-size:.76rem">
                 <span>💰 Pemasukan</span><b id="rkPemasukan" style="text-align:right">Rp0</b>
                 <span>🛒 Pengeluaran</span><b id="rkPengeluaran" style="text-align:right">Rp0</b>
                 <!-- JABARAN PER POS — total Pengeluaran dipecah jadi Tetap / Anak / Variabel / Rencana -->
-                <div id="rkPengeluaranDetail" style="grid-column:1 / -1; margin-top:2px; background:#F8FAFC; border:1px dashed var(--border); border-radius:8px; padding:6px 8px; font-size:.70rem; line-height:1.65; color:#334155; white-space:normal"></div>
+                <div id="rkPengeluaranDetail" style="grid-column:1 / -1; margin-top:2px; background:#F6FBFC; border:1px dashed var(--border); border-radius:8px; padding:6px 8px; font-size:.70rem; line-height:1.65; color:#042A2B; white-space:normal"></div>
                 <span>🏦 Tabungan (setoran mutasi)</span><b id="rkTabungan" style="text-align:right">Rp0</b>
                 <span>💸 Tarik dari tabungan</span><b id="rkTarikTab" style="text-align:right">Rp0</b>
                 <span>🏦 Saldo tabungan (kumulatif)</span><b id="rkSaldoTab" style="text-align:right">Rp0</b>
@@ -1002,12 +1214,12 @@ body.hide-nominal input.qty:focus {
                 <b id="rkSisa" style="text-align:right; border-top:1px dashed var(--border); padding-top:4px">Rp0</b>
               </div>
             </div>
-            <div id="deckArsipBadge" style="display:none; margin-top:10px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:8px; font-size:.78rem; font-weight:700; color:#1E40AF; text-align:center">🔒 Arsip — sesi sudah selesai, hanya bisa dilihat</div>
+            <div id="deckArsipBadge" style="display:none; margin-top:10px; background:#CDEDF6; border:1px solid #5EB1BF; border-radius:12px; padding:8px; font-size:.78rem; font-weight:700; color:#042A2B; text-align:center">🔒 Arsip — sesi sudah selesai, hanya bisa dilihat</div>
           </div>
         </div></div>
         <!-- Slide 2: Pemasukan -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#7C3AED,#EC4899)"><h3 class="deck-title">Pemasukan & Mutasi</h3><p class="deck-sub">Will, Istri, tambahan & pindah ke tabungan</p></div>
+          <div class="deck-header" style="background:linear-gradient(135deg,#5EB1BF,#5EB1BF)"><h3 class="deck-title">Pemasukan & Mutasi</h3><p class="deck-sub">Will, Istri, tambahan & pindah ke tabungan</p></div>
           <div class="deck-body">
             <div id="deckPeriodePemasukan" style="display:none; margin-bottom:8px"></div>
             <canvas id="deckPeriodeChart" width="320" height="130" style="display:none; max-width:100%; margin-top:8px"></canvas>
@@ -1019,15 +1231,15 @@ body.hide-nominal input.qty:focus {
         </div></div>
         <!-- Slide 3: Pengeluaran -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#0284C7,#22D3EE)"><h3 class="deck-title">Pengeluaran — Tetap, Anak & Variabel</h3><p class="deck-sub">Per kategori, hemat & terbesar</p></div>
+          <div class="deck-header" style="background:linear-gradient(135deg,#042A2B,#5EB1BF)"><h3 class="deck-title">Pengeluaran — Tetap, Anak & Variabel</h3><p class="deck-sub">Per kategori, hemat & terbesar</p></div>
           <div class="deck-body">
             <div id="deckPeriodePengeluaran" style="display:none; margin-bottom:8px"></div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px">
-              <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:8px">
+              <div style="background:#F6FBFC; border:1px solid var(--border); border-radius:10px; padding:8px">
                 <b>Tetap</b> <span id="deckTetap" style="font-weight:800">Rp0</span> <span class="muted" id="deckTetapPct">0%</span>
                 <div id="deckTetapDetail" style="margin-top:6px; display:grid; gap:3px; font-size:.72rem"></div>
               </div>
-              <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:8px">
+              <div style="background:#F6FBFC; border:1px solid var(--border); border-radius:10px; padding:8px">
                 <b>Anak</b> <span id="deckAnak" style="font-weight:800">Rp0</span> <span class="muted" id="deckAnakPct">0%</span>
                 <div id="deckAnakDetail" style="margin-top:6px; display:grid; gap:3px; font-size:.72rem"></div>
               </div>
@@ -1038,21 +1250,21 @@ body.hide-nominal input.qty:focus {
         </div></div>
         <!-- Slide 4: Alokasi -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#059669,#10B981)"><h3 class="deck-title">Alokasi — Tetap, Anak & 8 Poin</h3><p class="deck-sub">Pengeluaran tetap + kebutuhan anak + 8 alokasi variabel</p></div>
+          <div class="deck-header" style="background:linear-gradient(135deg,#042A2B,#5EB1BF)"><h3 class="deck-title">Alokasi — Tetap, Anak & 8 Poin</h3><p class="deck-sub">Pengeluaran tetap + kebutuhan anak + 8 alokasi variabel</p></div>
           <div class="deck-body">
-            <div style="font-size:.70rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#7C3AED; margin-bottom:6px">🔒 Grup 1 — Alokasi Tetap (kepotong sebelum dibagi)</div>
+            <div style="font-size:.70rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#5EB1BF; margin-bottom:6px">🔒 Grup 1 — Alokasi Tetap (kepotong sebelum dibagi)</div>
             <div id="deckAlokasiTetapList" style="display:grid; gap:6px"></div>
-            <div style="font-size:.70rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#059669; margin:12px 0 6px">🎯 Grup 2 — Alokasi 8 Poin (Terpakai & Sisa)</div>
+            <div style="font-size:.70rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#042A2B; margin:12px 0 6px">🎯 Grup 2 — Alokasi 8 Poin (Terpakai & Sisa)</div>
             <canvas id="deckAlokasiChart" width="320" height="180" style="max-width:100%"></canvas>
             <div id="deckAlokasiList" style="display:grid; gap:6px; margin-top:10px"></div>
             <div class="total-row"><span>Total Alokasi (Tetap + Anak + 8 Poin)</span><span id="deckAlokasiTotal">Rp0</span></div>
             <div style="display:flex; justify-content:space-between; font-size:.76rem; margin-top:4px"><span class="muted">Terpakai (Tetap + Anak + Variabel)</span><span id="deckAlokasiTerpakai" style="font-weight:700">Rp0</span></div>
-            <div style="display:flex; justify-content:space-between; font-size:.76rem"><span class="muted">Sisa Alokasi (8 Poin saja)</span><span id="deckAlokasiSisa" style="font-weight:700; color:#059669">Rp0</span></div>
+            <div style="display:flex; justify-content:space-between; font-size:.76rem"><span class="muted">Sisa Alokasi (8 Poin saja)</span><span id="deckAlokasiSisa" style="font-weight:700; color:#042A2B">Rp0</span></div>
           </div>
         </div></div>
         <!-- Slide 5: Rencana -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#EA580C,#F59E0B)"><h3 class="deck-title">Rencana Pembiayaan</h3><p class="deck-sub">Target, terkumpul, kurang & jadwal bulanan</p></div>
+          <div class="deck-header" style="background:linear-gradient(135deg,#D84727,#EF7B45)"><h3 class="deck-title">Rencana Pembiayaan</h3><p class="deck-sub">Target, terkumpul, kurang & jadwal bulanan</p></div>
           <div class="deck-body">
             <div id="deckRencanaList" style="display:grid; gap:8px"></div>
             <div class="total-row"><span>Cicilan /bulan (bulan ini)</span><span id="deckRencanaTotal">Rp0</span></div>
@@ -1060,10 +1272,10 @@ body.hide-nominal input.qty:focus {
         </div></div>
         <!-- Slide 6: Ringkasan -->
         <div class="deck-slide"><div class="deck-card">
-          <div class="deck-header" style="background:linear-gradient(135deg,#1E293B,#334155)"><h3 class="deck-title">Ringkasan & Top 3</h3><p class="deck-sub">Rekomendasi & status kesehatan budget</p></div>
+          <div class="deck-header" style="background:linear-gradient(135deg,#042A2B,#042A2B)"><h3 class="deck-title">Ringkasan & Top 3</h3><p class="deck-sub">Rekomendasi & status kesehatan budget</p></div>
           <div class="deck-body">
             <div id="deckTop3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px"></div>
-            <div id="deckRekom" style="margin-top:10px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:.78rem; line-height:1.5"></div>
+            <div id="deckRekom" style="margin-top:10px; background:#F6FBFC; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:.78rem; line-height:1.5"></div>
             <div class="muted" style="font-size:.70rem; margin-top:8px" id="deckMeta">—</div>
           </div>
         </div></div>
@@ -1078,7 +1290,7 @@ body.hide-nominal input.qty:focus {
 
   <!-- LAPORAN ALOKASI -->
   <section class="page" id="page-laporan-alokasi">
-    <div class="page-title"><div class="icon" style="background:linear-gradient(135deg,#059669,#0E7490)">📊</div><div><h2>Laporan Alokasi &amp; Spending</h2><p>Budget alokasi, pemakaian, detail item per titik alokasi, dan analisis mana yang paling banyak spending</p></div><span class="badge live" id="badgeLapAlok">live</span></div>
+    <div class="page-title"><div class="icon" style="background:linear-gradient(135deg,#042A2B,#042A2B)">📊</div><div><h2>Laporan Alokasi &amp; Spending</h2><p>Budget alokasi, pemakaian, detail item per titik alokasi, dan analisis mana yang paling banyak spending</p></div><span class="badge live" id="badgeLapAlok">live</span></div>
 
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
@@ -1095,15 +1307,15 @@ body.hide-nominal input.qty:focus {
   <!-- DATA MANAJEMEN -->
   <section class="page" id="page-data">
     <div class="page-title"><div class="icon teal">💾</div><div><h2>Manajemen Data</h2><p>Backup, Export, Restore — semua perubahan auto-sync. Data tersimpan aman di HP ini.</p></div><span class="badge" id="badgeData">auto-save ON</span></div>
-    <div class="card" style="border-left:4px solid #0E7490; margin-bottom:14px">
+    <div class="card" style="border-left:4px solid #042A2B; margin-bottom:14px">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
         <b style="font-size:.85rem">🔄 PWA tidak update?</b><span class="muted" style="font-size:.76rem">Klik hard refresh untuk ambil versi terbaru dari Pages</span>
         <button class="btn btn-accent" id="btnHardRefresh" style="margin-left:auto; padding:8px 12px; font-size:.8rem">🔄 Hard Refresh PWA</button>
       </div>
       <div class="muted" style="font-size:.72rem; margin-top:6px">Hapus cache SW, update service worker, reload — data budget tetap aman (tidak terhapus).</div>
     </div>
-    <div class="card" style="border-left:4px solid #7C3AED; margin-bottom:14px">
-      <div class="card-head"><div class="icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">☁️</div><div><h2>Sync Online — Akses di HP/PC Manapun</h2><p>Firestore realtime, pakai Kode Sync (tanpa login ribet)</p></div><span class="badge" id="badgeOnline" style="background:#FEF3C7; color:#92400E">offline</span></div>
+    <div class="card" style="border-left:4px solid #5EB1BF; margin-bottom:14px">
+      <div class="card-head"><div class="icon" style="background:linear-gradient(135deg,#5EB1BF,#5EB1BF)">☁️</div><div><h2>Sync Online — Akses di HP/PC Manapun</h2><p>Firestore realtime, pakai Kode Sync (tanpa login ribet)</p></div><span class="badge" id="badgeOnline" style="background:#FCE9DF; color:#042A2B">offline</span></div>
       <div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:end; margin-bottom:8px">
         <div><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Kode Sync (buat & pakai di semua device)</label><input class="txt" id="syncCode" placeholder="mis: KELUARGA123" style="text-transform:uppercase"></div>
         <button class="btn btn-accent" id="btnSyncConnect" style="white-space:nowrap">🔗 Connect</button>
@@ -1111,7 +1323,7 @@ body.hide-nominal input.qty:focus {
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px">
         <button class="btn btn-soft" id="btnSyncCopy" style="flex:1; font-size:.78rem">📋 Salin Kode</button>
         <button class="btn btn-soft" id="btnSyncShare" style="flex:1; font-size:.78rem">🔗 Bagikan Kode</button>
-        <span id="syncCodeBadge" style="display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:999px; background:#ECFDF5; color:#065F46; font-size:.72rem; font-weight:700; border:1px solid #A7F3D0">—</span>
+        <span id="syncCodeBadge" style="display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:999px; background:#CDEDF6; color:#042A2B; font-size:.72rem; font-weight:700; border:1px solid #5EB1BF">—</span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         <button class="btn btn-soft" id="btnSyncPush" style="flex:1">⬆️ Push ke Cloud</button>
@@ -1127,11 +1339,11 @@ body.hide-nominal input.qty:focus {
     <div class="card">
       <div class="card-head"><div class="icon sky">🔒</div><div><h2>Penyimpanan Aman</h2><p>localStorage + file backup — edit apapun langsung ke-update</p></div><span class="badge live">● sinkron</span></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:.82rem">
-        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px">
+        <div style="background:#F6FBFC; border:1px solid var(--border); border-radius:12px; padding:12px">
           <div class="muted" style="font-weight:700; text-transform:uppercase; font-size:.70rem">Status Penyimpanan</div>
           <div id="dataStatus" style="margin-top:6px; line-height:1.7">Memuat…</div>
         </div>
-        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px">
+        <div style="background:#F6FBFC; border:1px solid var(--border); border-radius:12px; padding:12px">
           <div class="muted" style="font-weight:700; text-transform:uppercase; font-size:.70rem">Backup Terakhir</div>
           <div id="backupInfo" style="margin-top:6px; line-height:1.7">Belum ada</div>
         </div>
@@ -1152,14 +1364,14 @@ body.hide-nominal input.qty:focus {
         <label class="btn btn-soft" style="width:100%; cursor:pointer">📂 Import / Restore JSON Lengkap<input type="file" id="importFile" accept=".json" style="display:none"></label>
         <label class="btn btn-soft" style="width:100%; margin-top:8px; cursor:pointer">🗂️ Import Backup sebagai Arsip (sesi lama, tidak timpa data sekarang)<input type="file" id="importArchiveFile" accept=".json" style="display:none"></label>
         <button class="btn btn-soft" id="btnRestoreSnap" style="width:100%; margin-top:8px">↩️ Restore Snapshot Terakhir</button>
-        <button class="btn btn-soft" id="btnResetAll" style="width:100%; margin-top:8px; background:#FEF2F2; color:#991B1B; border-color:#FECACA">🗑️ Reset Semua ke 0</button>
+        <button class="btn btn-soft" id="btnResetAll" style="width:100%; margin-top:8px; background:#FBE6DF; color:#042A2B; border-color:#D84727">🗑️ Reset Semua ke 0</button>
         <div class="muted" style="margin-top:8px">Restore akan <b>memulihkan 100% transaksi, rencana, alokasi, laporan, dan pengaturan</b>, lalu auto-reload dan menghitung ulang seluruh dashboard & header.</div>
       </div>
     </div>
 
     <div class="card" style="margin-top:14px">
       <div class="card-head"><div class="icon violet">🧾</div><div><h2>Pratinjau Data (JSON)</h2><p>Live — berubah setiap edit</p></div><button class="btn btn-soft" id="btnCopyJson" style="margin-left:auto; padding:6px 10px; font-size:.78rem">📋 Copy</button></div>
-      <pre id="jsonPreview" style="background:#0F172A; color:#E2E8F0; border-radius:12px; padding:12px; font-size:.72rem; line-height:1.5; max-height:260px; overflow:auto; white-space:pre-wrap; word-break:break-all"></pre>
+      <pre id="jsonPreview" style="background:#042A2B; color:#BFDCE3; border-radius:12px; padding:12px; font-size:.72rem; line-height:1.5; max-height:260px; overflow:auto; white-space:pre-wrap; word-break:break-all"></pre>
     </div>
   </section>
 
@@ -1241,9 +1453,9 @@ function renderCustomModes(){
   if(!c) return;
   if(!customModes.length){ c.innerHTML='<span class="muted" style="font-size:.72rem">Belum ada mode custom — atur alokasi lalu Simpan</span>'; return; }
   c.innerHTML=customModes.map(m=>`
-    <span class="pill" style="background:#F1F5F9; border-color:#E1E7F5; display:inline-flex; align-items:center; gap:6px">
+    <span class="pill" style="background:#F6FBFC; border-color:#BFDCE3; display:inline-flex; align-items:center; gap:6px">
       <b style="cursor:pointer" onclick="loadCustomMode('${m.id}')" title="Klik untuk load ${m.nama}">${m.nama}</b>
-      <span style="cursor:pointer; color:#E11D48" onclick="deleteCustomMode('${m.id}')" title="Hapus">×</span>
+      <span style="cursor:pointer; color:#D84727" onclick="deleteCustomMode('${m.id}')" title="Hapus">×</span>
     </span>
   `).join('');
 }
@@ -1329,10 +1541,10 @@ function renderTetapSessions(){
   if(!c) return;
   if(!tetapSessions.length){ c.innerHTML='<span class="muted" style="font-size:.72rem">Belum ada sesi — atur Bensin/Cicilan/Rumah lalu Simpan</span>'; return; }
   c.innerHTML=tetapSessions.map(s=>`
-    <span class="pill" style="background:#EEF2FB; border-color:#E1E7F5; display:inline-flex; align-items:center; gap:6px">
+    <span class="pill" style="background:#F4F8F9; border-color:#BFDCE3; display:inline-flex; align-items:center; gap:6px">
       <b style="cursor:pointer" onclick="loadTetapSesi('${s.id}')" title="Load ${s.nama} — ${rp(s.data.fixBensin)}/${rp(s.data.fixCicilan)}/${rp(s.data.fixRumah)}">${s.nama}</b>
       <small class="muted" style="font-size:.68rem">${new Date(s.createdAt).toLocaleDateString('id-ID')}</small>
-      <span style="cursor:pointer; color:#E11D48" onclick="deleteTetapSesi('${s.id}')" title="Hapus">×</span>
+      <span style="cursor:pointer; color:#D84727" onclick="deleteTetapSesi('${s.id}')" title="Hapus">×</span>
     </span>
   `).join('');
 }
@@ -1429,7 +1641,7 @@ function renderCicilanMobil(){
   if(riw){
     const ps = (cicilanMobil.payments || []).slice().reverse();
     riw.innerHTML = ps.length
-      ? ps.map(p => '<div style="border-bottom:1px solid #E2E8F0; padding:2px 0">• ' + new Date(p.date).toLocaleDateString('id-ID') + ' — ' + rp(p.amount) + (p.note ? ' (' + p.note + ')' : '') + '</div>').join('')
+      ? ps.map(p => '<div style="border-bottom:1px solid #BFDCE3; padding:2px 0">• ' + new Date(p.date).toLocaleDateString('id-ID') + ' — ' + rp(p.amount) + (p.note ? ' (' + p.note + ')' : '') + '</div>').join('')
       : '<span class="muted">Belum ada pembayaran</span>';
   }
   const kpi = document.getElementById('kpiCicilan');
@@ -1804,7 +2016,7 @@ function renderVariabel(){
     const ketTxt = v.kategori===KATEGORI_TABUNGAN
       ? `🏦 Tabungan → ${v.tujuan||'?'}${v.ket? ' • '+v.ket : ''}`
       : (v.ket||'-');
-    tr.innerHTML=`<td><b>${v.nama}</b></td><td><span class="tag" ${v.kategori===KATEGORI_TABUNGAN?'style="background:#FCE7F3; color:#9D174D; border-color:#FBCFE8"':''}>${v.kategori}</span></td><td>${rp(v.nominal)}</td><td><span class="tag ${tagClass}">${v.periode}</span></td><td class="muted">${ketTxt}</td><td><div class="actions"><button class="btn-icon" onclick="editVar(${v.id})" title="Edit">✏️</button><button class="btn-icon danger" onclick="delVar(${v.id})" title="Hapus">🗑️</button></div></td>`;
+    tr.innerHTML=`<td><b>${v.nama}</b></td><td><span class="tag" ${v.kategori===KATEGORI_TABUNGAN?'style="background:#FBE6DF; color:#042A2B; border-color:#D84727"':''}>${v.kategori}</span></td><td>${rp(v.nominal)}</td><td><span class="tag ${tagClass}">${v.periode}</span></td><td class="muted">${ketTxt}</td><td><div class="actions"><button class="btn-icon" onclick="editVar(${v.id})" title="Edit">✏️</button><button class="btn-icon danger" onclick="delVar(${v.id})" title="Hapus">🗑️</button></div></td>`;
     body.appendChild(tr);
   });
   // cat rekap
@@ -1912,7 +2124,7 @@ function renderRencana(){
     const bln=monthsUntil(r.deadline);
     const cicilan = kurang>0 ? Math.ceil(kurang/bln) : 0;
     const pct = r.target? Math.min(100, Math.round(r.terkumpul/r.target*100)) : 0;
-    const col = pct>=100? '#059669' : pct>=50? '#0E7490' : '#F59E0B';
+    const col = pct>=100? '#042A2B' : pct>=50? '#042A2B' : '#EF7B45';
     const card=document.createElement('div');
     card.className='rencana-card';
     const months=getMonthList(r.deadline);
@@ -1929,7 +2141,7 @@ function renderRencana(){
     card.innerHTML=`<div style="display:flex; justify-content:space-between; gap:8px"><h4>${r.nama}</h4><span class="tag">${r.kategori}</span></div>
       <div class="muted" style="font-size:.77rem">${r.ket||''} • Deadline ${r.deadline||'-'} • ${bln} bln • ${dinamisInfo}</div>
       <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
-        <span class="tag">Target ${rp(r.target)}</span><span class="tag" style="background:#ECFDF5">Terkumpul ${rp(r.terkumpul)}</span><span class="tag" style="background:#FEF3C7">Kurang ${rp(kurang)}</span>
+        <span class="tag">Target ${rp(r.target)}</span><span class="tag" style="background:#CDEDF6">Terkumpul ${rp(r.terkumpul)}</span><span class="tag" style="background:#FCE9DF">Kurang ${rp(kurang)}</span>
       </div>
       <div class="rencana-bar"><div style="width:${pct}%; background:${col}"></div></div>
       <div style="display:flex; justify-content:space-between; font-size:.78rem"><span class="muted">${pct}% • Flat ${rp(flat)}/bln</span><b style="color:${col}">Bulan ini ${rp(curMonthVal)}/bln</b></div>
@@ -1940,7 +2152,7 @@ function renderRencana(){
               let acc2=r.terkumpul;
               for(let i=0;i<=months.indexOf(mm);i++) acc2+= r.bulanan[months[i]]||0;
               const isLunas = acc2>=r.target;
-              return `<tr style="${isLunas?'background:#ECFDF5':''}"><td>${mm}</td><td><input type="text" class="txt" style="width:110px; padding:4px 6px; font-size:.76rem" value="${fmtRibuan(r.bulanan[mm]||0)}" oninput="updateBulanan(${r.id},'${mm}',this.value)"></td><td class="muted">${rp(acc2)} ${isLunas?'✓':''}</td></tr>`;
+              return `<tr style="${isLunas?'background:#CDEDF6':''}"><td>${mm}</td><td><input type="text" class="txt" style="width:110px; padding:4px 6px; font-size:.76rem" value="${fmtRibuan(r.bulanan[mm]||0)}" oninput="updateBulanan(${r.id},'${mm}',this.value)"></td><td class="muted">${rp(acc2)} ${isLunas?'✓':''}</td></tr>`;
             }).join('')}
           </tbody></table>
         </div>
@@ -2076,16 +2288,16 @@ function drawDonut(values, colors){
   ctx.clearRect(0,0,w,h);
   const total=values.reduce((a,b)=>a+b,0)||1;
   let a0=-Math.PI/2;
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle='#F1F5F9'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle='#F6FBFC'; ctx.fill();
   values.forEach((v,i)=>{
     const ang=(v/total)*Math.PI*2;
     ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a0,a0+ang); ctx.closePath(); ctx.fillStyle=colors[i]; ctx.fill();
     a0+=ang;
   });
   ctx.beginPath(); ctx.arc(cx,cy,r2,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
-  ctx.fillStyle='#0F172A'; ctx.font='800 13px Segoe UI'; ctx.textAlign='center';
+  ctx.fillStyle='#042A2B'; ctx.font='800 13px Segoe UI'; ctx.textAlign='center';
   ctx.fillText(rp(total),cx,cy-2);
-  ctx.fillStyle='#64748B'; ctx.font='600 10px Segoe UI'; ctx.fillText('dialokasikan',cx,cy+12);
+  ctx.fillStyle='#4A6668'; ctx.font='600 10px Segoe UI'; ctx.fillText('dialokasikan',cx,cy+12);
 }
 // === KUNCI ALOKASI — mandiri, tidak bergantung hitungan lain ===
 const ALOKASI_IDS=["alDapur","alCemilan","alTabungan","alCadangan","alWill","alIstri","alLaundry","alART"];
@@ -2238,7 +2450,7 @@ function calc(){
     set('kpiRencana','🎯 Rencana: '+rencana.length+' target = '+rp(_renTot)+'/bln','Sumber: Menu Rencana → '+rencana.length+' target cicilan '+rp(_renTot)+'/bulan');
     const _mutasi=num('mutasiTabungan');
     set('kpiMutasi','🏦 Mutasi: −'+rp(_mutasi),'Sumber: Mutasi Ke Tabungan → pindah '+rp(_mutasi)+' ke rek tabungan (total pengurangan tetap '+rp(_base)+' − '+rp(_mutasi)+' = '+rp(_base-_mutasi)+' kas)');
-    const eMut=document.getElementById('kpiMutasi'); if(eMut){ eMut.style.opacity=_mutasi===0?'0.42':'1'; eMut.style.background=_mutasi>0?'#FEF2F2':''; eMut.style.borderColor=_mutasi>0?'#FECACA':''; }
+    const eMut=document.getElementById('kpiMutasi'); if(eMut){ eMut.style.opacity=_mutasi===0?'0.42':'1'; eMut.style.background=_mutasi>0?'#FBE6DF':''; eMut.style.borderColor=_mutasi>0?'#D84727':''; }
     ['kpiRumah','kpiCicilan','kpiBensin','kpiPopok','kpiSusu'].forEach(id=>{
       const e=document.getElementById(id); if(!e) return;
       const v=id==='kpiPopok'?_popok: id==='kpiSusu'?_susu: id==='kpiRumah'?_rumah: id==='kpiCicilan'?_cicilan:_bensin;
@@ -2290,7 +2502,7 @@ function calc(){
     const over2 = belumDialokasi < 0 || sisaTotal < 0;
     const overAmt = Math.min(belumDialokasi, sisaTotal);
     badgeSisa2.textContent = over2 ? 'OVER '+rp(Math.abs(overAmt)) : rp(belumDialokasi);
-    badgeSisa2.style.background = over2 ? '#E11D48' : '#065F46';
+    badgeSisa2.style.background = over2 ? '#D84727' : '#042A2B';
   }
   const pctSisa2=document.getElementById('pctSisaAlokasi'); if(pctSisa2) pctSisa2.textContent=sisaAlokasi? Math.round(belumDialokasi/sisaAlokasi*100)+'% belum' : '0%';
   const barSisa2=document.getElementById('bar_sisaAlokasi'); if(barSisa2){ const f=barSisa2.querySelector('.fill-sisa'); if(f) f.style.width=(sisaAlokasi? Math.max(0, Math.min(100, Math.round(belumDialokasi/sisaAlokasi*100))):0)+'%'; }
@@ -2322,8 +2534,8 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
   ALOKASI_IDS.forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
     if(isOverAll){
-      el.style.borderColor="#FECACA";
-      el.style.background="#FEF2F2";
+      el.style.borderColor="#D84727";
+      el.style.background="#FBE6DF";
     } else {
       el.style.borderColor="";
       el.style.background="";
@@ -2350,9 +2562,9 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
   const diff=sisaAlokasi-alokasi;
   const bar=document.getElementById("barFill");
   if(sisaAlokasi<=0){
-    bar.style.background='#F43F5E'; statusEl.innerHTML='<span class="dot" style="background:#F43F5E"></span><span>⚠️ Sisa untuk alokasi minus! Kurangi variabel/rencana atau naikkan pemasukan.</span>';
+    bar.style.background='#D84727'; statusEl.innerHTML='<span class="dot" style="background:#D84727"></span><span>⚠️ Sisa untuk alokasi minus! Kurangi variabel/rencana atau naikkan pemasukan.</span>';
   } else if(diff<0){
-    bar.style.background='#F43F5E'; statusEl.innerHTML=`<span class="dot" style="background:#F43F5E"></span><span>Kelebihan ${rp(Math.abs(diff))} dari sisa untuk alokasi — kurangi alokasi.</span>`;
+    bar.style.background='#D84727'; statusEl.innerHTML=`<span class="dot" style="background:#D84727"></span><span>Kelebihan ${rp(Math.abs(diff))} dari sisa untuk alokasi — kurangi alokasi.</span>`;
   } else {
     bar.style.background='#fff'; statusEl.innerHTML=`<span class="dot"></span><span>Alokasi ${rp(alokasi)} • Sisa belum teralokasi: ${rp(diff)} — ${diff===0?'PAS!':'aman'} • <b>Sisa total ${rp(sisaTotal)}</b></span>`;
   }
@@ -2362,7 +2574,7 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
   const sisaBersihVal = getSisaUntukAlokasi();
   const sisaBelum = getSisaBelumAlokasi(); // bisa negatif = over
   const valsDraw = sisaBelum>0 ? [...valsAlok, sisaBelum] : valsAlok;
-  const colsDraw = sisaBelum>0 ? ['#0E7490','#8B5CF6','#059669','#0E7490','#0EA5E9','#EC4899','#F59E0B','#F97316','#E2E8F0'] : ['#0E7490','#8B5CF6','#059669','#0E7490','#0EA5E9','#EC4899','#F59E0B','#F97316'];
+  const colsDraw = sisaBelum>0 ? ['#042A2B','#5EB1BF','#042A2B','#042A2B','#5EB1BF','#5EB1BF','#EF7B45','#EF7B45','#BFDCE3'] : ['#042A2B','#5EB1BF','#042A2B','#042A2B','#5EB1BF','#5EB1BF','#EF7B45','#EF7B45'];
   drawDonut(valsDraw, colsDraw);
   const labels=['Dapur & Masak','Jajan/Rekreasi','Skincare','Kuota','Will','Istri','Laundry','ART'];
   const mapKat={0:'Belanja Dapur & Masak',1:'Jajan / Rekreasi',2:'Skincare / Personal Care',3:'Kuota',4:'Uang Pegangan Will',5:'Uang Pegangan Istri',6:'Laundry',7:'ART'};
@@ -2373,11 +2585,11 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
     const sisa=v - terpakai;
     const pct=sisaBersihVal? Math.round(v/sisaBersihVal*100):0;
     const terPct=v? Math.round(terpakai/v*100):0;
-    return `<span style="display:block; border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; align-items:center; gap:6px"><i style="background:${colsDraw[i]}; width:10px; height:10px; border-radius:3px; display:inline-block"></i><b>${l}</b><span style="margin-left:auto; font-size:.72rem; font-weight:700">${rp(v)} • ${pct}%</span></div><div style="height:6px; background:#E2E8F0; border-radius:999px; overflow:hidden; display:flex; margin-top:6px"><div style="width:${Math.min(100,terPct)}%; background:#E11D48; height:100%"></div><div style="width:${Math.max(0,100-terPct)}%; background:#059669; height:100%"></div></div><div style="display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(terpakai)} (${terPct}%)</span><span style="color:${sisa<0?'#E11D48':'#059669'}">Sisa ${rp(sisa)}${sisa<0?' Over!':''}</span></div></span>`;
+    return `<span style="display:block; border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; align-items:center; gap:6px"><i style="background:${colsDraw[i]}; width:10px; height:10px; border-radius:3px; display:inline-block"></i><b>${l}</b><span style="margin-left:auto; font-size:.72rem; font-weight:700">${rp(v)} • ${pct}%</span></div><div style="height:6px; background:#BFDCE3; border-radius:999px; overflow:hidden; display:flex; margin-top:6px"><div style="width:${Math.min(100,terPct)}%; background:#D84727; height:100%"></div><div style="width:${Math.max(0,100-terPct)}%; background:#042A2B; height:100%"></div></div><div style="display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(terpakai)} (${terPct}%)</span><span style="color:${sisa<0?'#D84727':'#042A2B'}">Sisa ${rp(sisa)}${sisa<0?' Over!':''}</span></div></span>`;
   }).join('') + (()=>{
-    if(sisaTotal>0) return `<span style="display:block; border:1px dashed #CBD5E1; border-radius:10px; padding:8px; background:#F8FAFC; text-align:center"><i style="background:#E2E8F0; width:10px; height:10px; border-radius:3px; display:inline-block"></i> Sisa total <b>${rp(sisaTotal)}</b> = ${rp(getSisaBelumAlokasi())} belum dialokasi + ${rp(getSumAlokasi()-getTotalTerpakai())} sisa alokasi</span>`;
-    if(sisaTotal<0) return `<span style="display:block; border:1px solid #FECACA; border-radius:10px; padding:8px; background:#FEF2F2; text-align:center; color:#991B1B"><i style="background:#E11D48; width:10px; height:10px; border-radius:3px; display:inline-block"></i> <b>OVER ${rp(Math.abs(sisaTotal))}</b> — pengeluaran melebihi sisa bersih</span>`;
-    return '<span style="display:block; text-align:center; color:#059669; font-weight:700; font-size:.78rem">✅ Sisa habis — pengeluaran = sisa bersih</span>';
+    if(sisaTotal>0) return `<span style="display:block; border:1px dashed #BFDCE3; border-radius:10px; padding:8px; background:#F6FBFC; text-align:center"><i style="background:#BFDCE3; width:10px; height:10px; border-radius:3px; display:inline-block"></i> Sisa total <b>${rp(sisaTotal)}</b> = ${rp(getSisaBelumAlokasi())} belum dialokasi + ${rp(getSumAlokasi()-getTotalTerpakai())} sisa alokasi</span>`;
+    if(sisaTotal<0) return `<span style="display:block; border:1px solid #D84727; border-radius:10px; padding:8px; background:#FBE6DF; text-align:center; color:#042A2B"><i style="background:#D84727; width:10px; height:10px; border-radius:3px; display:inline-block"></i> <b>OVER ${rp(Math.abs(sisaTotal))}</b> — pengeluaran melebihi sisa bersih</span>`;
+    return '<span style="display:block; text-align:center; color:#042A2B; font-weight:700; font-size:.78rem">✅ Sisa habis — pengeluaran = sisa bersih</span>';
   })();
   const legEl=document.getElementById('legend'); if(legEl) legEl.innerHTML=legendHtml;
   // === ALOKASI TERPAKAI & SISA — pengeluaran se-kategori kurangi alokasi ===
@@ -2393,7 +2605,7 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
       const pctSisa = 100 - pctTerpakai;
       const el=document.getElementById('info_'+alId);
       if(el){
-        const sisaColor = sisa<0 ? '#E11D48' : sisa===alVal ? '#6B7A99' : '#059669';
+        const sisaColor = sisa<0 ? '#D84727' : sisa===alVal ? '#4A6668' : '#042A2B';
         const status = sisa<0 ? `Over ${rp(Math.abs(sisa))}!` : sisa===0 ? 'Pas' : `Sisa ${rp(sisa)}`;
         el.innerHTML=`<span>Terpakai: <b>${rp(terpakai)}</b> ${terpakai?`(${variabel.filter(v=>v.kategori===kat).length})`:''}</span><span style="color:${sisaColor}; font-weight:700">${status}</span>`;
       }
@@ -2412,7 +2624,7 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
     const elT=document.getElementById('alokasiTerpakaiInfo'); if(elT) elT.textContent=rp(totalTerpakai);
     const elS=document.getElementById('alokasiSisaInfo'); if(elS){
       elS.textContent=rp(sisaAlokasi);
-      elS.style.color = sisaAlokasi<0 ? '#E11D48' : '#059669';
+      elS.style.color = sisaAlokasi<0 ? '#D84727' : '#042A2B';
     }
   })();
   // === DASHBOARD REKAP VALID — pemasukan, terpakai, persen, terbesar ===
@@ -2445,11 +2657,11 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
     // kelompok 1: NAMA pos tetap (bukan "Tetap"/"Variabel")
     const popok=num('popokQty')*num('popokHarga'), susu=num('susuQty')*num('susuHarga');
     const posTetap=[
-      {k:'Rumah',        v:num('fixRumah'),  c:'#7C3AED'},
-      {k:'Cicilan Mobil',v:num('fixCicilan'),c:'#6D28D9'},
-      {k:'Bensin',       v:num('fixBensin'), c:'#8B5CF6'},
-      {k:'Popok',        v:popok,            c:'#F59E0B'},
-      {k:'Susu',         v:susu,             c:'#FBBF24'},
+      {k:'Rumah',        v:num('fixRumah'),  c:'#5EB1BF'},
+      {k:'Cicilan Mobil',v:num('fixCicilan'),c:'#042A2B'},
+      {k:'Bensin',       v:num('fixBensin'), c:'#5EB1BF'},
+      {k:'Popok',        v:popok,            c:'#EF7B45'},
+      {k:'Susu',         v:susu,             c:'#EF7B45'},
     ];
     // kelompok 2: rekap tiap pos alokasi → terpakai & sisa.
     // alVals/terpakaiByAlokasi ada di buildSnapshot, BUKAN di scope calc() → hitung ulang di sini.
@@ -2465,14 +2677,14 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
       terpakai:terpakaiByAlokasi[id]||0,
       alok:alVals[id]||0,
       sisa:(alVals[id]||0)-(terpakaiByAlokasi[id]||0),
-      c:['#059669','#0D9488','#0891B2','#0284C7','#2563EB','#4F46E5','#7C3AED','#DB2777'][i]||'#059669'
+      c:['#042A2B','#5EB1BF','#042A2B','#042A2B','#5EB1BF','#5EB1BF','#5EB1BF','#D84727'][i]||'#042A2B'
     }));
     // kelompok 3: lainnya
     const lainnya=[];
-    if(mut>0) lainnya.push({k:'Mutasi ke Tabungan', v:mut, c:'#E11D48'});
+    if(mut>0) lainnya.push({k:'Mutasi ke Tabungan', v:mut, c:'#D84727'});
     // Rencana (nabung/bln) dihilangkan dari dashboard sesuai permintaan user
     const keluarTab=getPengeluaranTabungan();
-    if(keluarTab>0) lainnya.push({k:'Tarik Tabungan', v:keluarTab, c:'#BE185D'});
+    if(keluarTab>0) lainnya.push({k:'Tarik Tabungan', v:keluarTab, c:'#042A2B'});
 
     const bd=document.getElementById('dashBreakdown');
     if(bd){
@@ -2582,7 +2794,7 @@ ids.forEach(id=>{
           el.value = val? fmtRibuan(val) : "0";
           // feedback
           const info=document.getElementById('info_'+id);
-          if(info){ info.style.color='#E11D48'; setTimeout(()=>info.style.color='', 800); }
+          if(info){ info.style.color='#D84727'; setTimeout(()=>info.style.color='', 800); }
         } else {
           el.value = raw? fmtRibuan(val) : "";
         }
@@ -3055,7 +3267,7 @@ function updateDataUI(){
     const vCount=(all.variabel||[]).length, rCount=(all.rencana||[]).length, tCount=(all.tambahan||[]).length;
     const sCount=(all.tetapSessions||[]).length, repCount=Object.keys(all.reports||{}).length;
     const ds=document.getElementById('dataStatus');
-    if(ds) ds.innerHTML=`Core: <b>${coreCount} field</b> • Tambahan: <b>${tCount}</b><br>Variabel: <b>${vCount} transaksi</b> • Rencana: <b>${rCount} target</b><br>Sesi Tetap: <b>${sCount}</b> • Arsip Laporan: <b>${repCount}</b><br>Halaman: <b>${all.page}</b> • Auto-save: <span style="color:#059669">ON</span>`;
+    if(ds) ds.innerHTML=`Core: <b>${coreCount} field</b> • Tambahan: <b>${tCount}</b><br>Variabel: <b>${vCount} transaksi</b> • Rencana: <b>${rCount} target</b><br>Sesi Tetap: <b>${sCount}</b> • Arsip Laporan: <b>${repCount}</b><br>Halaman: <b>${all.page}</b> • Auto-save: <span style="color:#042A2B">ON</span>`;
     const snapRaw=localStorage.getItem('budget-snapshot');
     const bi=document.getElementById('backupInfo');
     if(bi){
@@ -3374,7 +3586,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-01-c';
+const APP_BUILD='2026-12-01-f';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
@@ -3574,7 +3786,7 @@ function strukItemEdit(fi,ii,field,val){
 }
 function renderStrukCalcMode(){
   return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;'
-    + 'background:#F8FAFC;border:1px solid var(--border);border-radius:10px;font-size:.78rem">'
+    + 'background:#F6FBFC;border:1px solid var(--border);border-radius:10px;font-size:.78rem">'
     + '<b>Cara hitung &ldquo;Harga per Item&rdquo;:</b>'
     + '<select class="txt" style="padding:4px 8px" onchange="strukCalcMode=this.value;renderStrukPreview()">'
     + '<option value="baris"'+(strukCalcMode==='baris'?' selected':'')+'>Harga item = Harga &minus; Hemat (default)</option>'
@@ -3700,13 +3912,13 @@ function renderStrukPreview(){
   let h='';
   strukParsed.forEach((s,fi)=>{
     if(s.error){
-      h+='<div style="padding:8px 10px;border-radius:8px;background:#FEF2F2;border:1px solid #FECACA;'
-        +'color:#B91C1C;font-size:.78rem;margin-bottom:8px"><b>'+strukEsc(s.fileName)+'</b><br>'
+      h+='<div style="padding:8px 10px;border-radius:8px;background:#FBE6DF;border:1px solid #D84727;'
+        +'color:#D84727;font-size:.78rem;margin-bottom:8px"><b>'+strukEsc(s.fileName)+'</b><br>'
         +'&#9888; Gagal baca: '+strukEsc(s.error)+'</div>';
       return;
     }
-    h+='<div style="margin-bottom:10px;border:1px solid #E0F2FE;border-radius:8px;overflow:hidden">'
-      +'<div style="background:#F0F9FF;padding:6px 10px;font-size:.78rem;display:flex;gap:8px;'
+    h+='<div style="margin-bottom:10px;border:1px solid #CDEDF6;border-radius:8px;overflow:hidden">'
+      +'<div style="background:#F6FBFC;padding:6px 10px;font-size:.78rem;display:flex;gap:8px;'
       +'flex-wrap:wrap;align-items:center"><b>'+strukEsc(s.fileName)+'</b>'
       +'<span class="muted">'+strukEsc(s.tanggalIndo)+'</span>'
       +'<span style="margin-left:auto">Total struk <b>'+rp(s.total)+'</b></span>'
@@ -3733,10 +3945,10 @@ function renderStrukPreview(){
       const sumPicked=picked.reduce((a,x)=>a+strukItemPerItem(x),0);
       const selisih=s.total-sumPicked;
       const warn=Math.abs(selisih)>1;
-      h+='<div style="padding:6px 10px;font-size:.75rem;background:'+(warn?'#FFFBEB':'#F0FDF4')
-        +';border-top:1px solid #E0F2FE">'+picked.length+'/'+s.items.length+' item dipilih &bull; '
+      h+='<div style="padding:6px 10px;font-size:.75rem;background:'+(warn?'#FCE9DF':'#F6FBFC')
+        +';border-top:1px solid #CDEDF6">'+picked.length+'/'+s.items.length+' item dipilih &bull; '
         +'jumlah <b>'+rp(sumPicked)+'</b> vs total struk '+rp(s.total)+' &bull; selisih <b>'+rp(selisih)+'</b>'
-        +(warn?'<br><span style="color:#B45309">&#9888; Selisih &ne; 0 &mdash; cek kolom Harga / Hemat, '
+        +(warn?'<br><span style="color:#EF7B45">&#9888; Selisih &ne; 0 &mdash; cek kolom Harga / Hemat, '
               +'atau centang item yang benar. Kolomnya bisa diedit.</span>':' &nbsp;&#10003; cocok')
         +'</div>';
     } else {
@@ -3959,7 +4171,7 @@ function setStatus(msg, ok){
   const el=document.getElementById('syncStatus');
   const badge=document.getElementById('badgeOnline');
   if(el) el.innerHTML=msg;
-  if(badge){ badge.textContent= ok? 'online' : (isFirebaseReady()?'offline':'belum config'); badge.style.background= ok?'#ECFDF5':'#FEF3C7'; badge.style.color= ok?'#065F46':'#92400E'; }
+  if(badge){ badge.textContent= ok? 'online' : (isFirebaseReady()?'offline':'belum config'); badge.style.background= ok?'#CDEDF6':'#FCE9DF'; badge.style.color= ok?'#042A2B':'#042A2B'; }
 }
 function getCodeFromStorage(){
   try{ return localStorage.getItem('budget-sync-code')||''; }catch(e){ return ''; }
@@ -3970,8 +4182,8 @@ function updateSyncBadge(){
   const code=getCodeFromStorage();
   const last=localPushedAt();
   if(badge){
-    if(code){ badge.textContent='🔗 '+code; badge.style.background='#ECFDF5'; badge.style.color='#065F46'; badge.style.borderColor='#A7F3D0'; }
-    else { badge.textContent='— belum ada kode'; badge.style.background='#FEF3C7'; badge.style.color='#92400E'; badge.style.borderColor='#FDE68A'; }
+    if(code){ badge.textContent='🔗 '+code; badge.style.background='#CDEDF6'; badge.style.color='#042A2B'; badge.style.borderColor='#5EB1BF'; }
+    else { badge.textContent='— belum ada kode'; badge.style.background='#FCE9DF'; badge.style.color='#042A2B'; badge.style.borderColor='#EF7B45'; }
   }
   if(info){
     info.textContent = 'Terakhir sync: ' + (last ? new Date(last).toLocaleString('id-ID') : '—') + (code ? ' • Kode aktif: '+code : '');
@@ -4486,12 +4698,12 @@ function renderPeriodeTable(el, snap, mode){
   const sums = mode==='pemasukan'
     ? [sum('will'), sum('istri'), sum('tambahan'), sum('base')]
     : [sum('fixed'), sum('anak'), sum('varTot'), sum('renTot'), sum('terpakaiAll')];
-  const th=`<tr style="background:#F1F5F9">${head.map((h,i)=>`<th style="text-align:${i?'right':'left'}; padding:4px 3px; font-size:.66rem">${h}</th>`).join('')}</tr>`;
-  const tb=rows.map(r=>`<tr style="border-bottom:1px solid #EEF2F7">
+  const th=`<tr style="background:#F6FBFC">${head.map((h,i)=>`<th style="text-align:${i?'right':'left'}; padding:4px 3px; font-size:.66rem">${h}</th>`).join('')}</tr>`;
+  const tb=rows.map(r=>`<tr style="border-bottom:1px solid #F4F8F9">
       <td style="padding:4px 3px; font-size:.68rem">${r.label}</td>
       ${cellsOf(r).map(v=>`<td style="text-align:right; padding:4px 3px; font-size:.68rem">${rp(v||0)}</td>`).join('')}
     </tr>`).join('');
-  const tf=`<tr style="font-weight:800; border-top:2px solid var(--border); background:#F8FAFC">
+  const tf=`<tr style="font-weight:800; border-top:2px solid var(--border); background:#F6FBFC">
       <td style="padding:4px 3px; font-size:.68rem">TOTAL (${rows.length} periode)</td>
       ${sums.map(v=>`<td style="text-align:right; padding:4px 3px; font-size:.68rem">${rp(v)}</td>`).join('')}
     </tr>`;
@@ -4517,15 +4729,15 @@ function renderPeriodeChart(snap){
       const x=pad+i*gw;
       const h1=(r.base/max)*(H-40);
       const h2=(r.terpakaiAll/max)*(H-40);
-      ctx.fillStyle='#059669'; ctx.fillRect(x+gw*0.12, H-22-h1, gw*0.34, h1);
-      ctx.fillStyle='#E11D48'; ctx.fillRect(x+gw*0.5,  H-22-h2, gw*0.34, h2);
-      ctx.fillStyle='#64748B'; ctx.textAlign='center';
+      ctx.fillStyle='#042A2B'; ctx.fillRect(x+gw*0.12, H-22-h1, gw*0.34, h1);
+      ctx.fillStyle='#D84727'; ctx.fillRect(x+gw*0.5,  H-22-h2, gw*0.34, h2);
+      ctx.fillStyle='#4A6668'; ctx.textAlign='center';
       ctx.fillText(r.k.slice(2).replace('-','/'), x+gw/2, H-8);
     });
     ctx.textAlign='left';
-    ctx.fillStyle='#059669'; ctx.fillRect(pad, 4, 8, 8); ctx.fillStyle='#334155'; ctx.fillText('Masuk', pad+11, 11);
-    ctx.fillStyle='#E11D48'; ctx.fillRect(pad+52, 4, 8, 8); ctx.fillStyle='#334155'; ctx.fillText('Keluar', pad+63, 11);
-    ctx.fillStyle='#475569'; ctx.fillText('maks '+rp(max), pad+112, 11);
+    ctx.fillStyle='#042A2B'; ctx.fillRect(pad, 4, 8, 8); ctx.fillStyle='#042A2B'; ctx.fillText('Masuk', pad+11, 11);
+    ctx.fillStyle='#D84727'; ctx.fillRect(pad+52, 4, 8, 8); ctx.fillStyle='#042A2B'; ctx.fillText('Keluar', pad+63, 11);
+    ctx.fillStyle='#4A6668'; ctx.fillText('maks '+rp(max), pad+112, 11);
   }catch(e){}
 }
 // === JABARAN "PENGELUARAN" PER POS (deck laporan) ===
@@ -4587,7 +4799,7 @@ function renderPengeluaranDetail(snap, totalPengeluaran){
     out.push('<div style="display:flex; justify-content:space-between; gap:8px; border-top:1px dashed var(--border); padding-top:5px; margin-top:2px; font-weight:800">'
       + '<span>= Total Pengeluaran</span><span>'+money(sum)+'</span></div>');
     if(typeof totalPengeluaran==='number' && Math.abs(totalPengeluaran-sum)>1){
-      out.push('<div style="color:#B45309; font-size:.64rem">ℹ️ Snapshot menyimpan '+money(totalPengeluaran)+' — ada pos yang tidak ikut terjabar (arsip lama).</div>');
+      out.push('<div style="color:#EF7B45; font-size:.64rem">ℹ️ Snapshot menyimpan '+money(totalPengeluaran)+' — ada pos yang tidak ikut terjabar (arsip lama).</div>');
     }
     el.innerHTML=out.join('');
     el.style.display='block';
@@ -4674,17 +4886,17 @@ function renderDeck(){
   document.getElementById('deckCoverTerpakai').textContent=rp(snap.terpakaiAll);
   document.getElementById('deckCoverSisa').textContent=rp(snap.sisa);
   const statusEl=document.getElementById('deckCoverStatus');
-  if(snap.sisa<0){ statusEl.textContent='⚠️ OVERBUDGET ' + rp(Math.abs(snap.sisa)); statusEl.style.background='#FEF2F2'; statusEl.style.borderColor='#FECACA'; statusEl.style.color='#991B1B'; }
-  else if(snap.sisa < snap.base*0.1){ statusEl.textContent='⚠️ Sisa tipis ' + Math.round(snap.sisa/snap.base*100)+'%'; statusEl.style.background='#FFFBEB'; statusEl.style.borderColor='#FDE68A'; statusEl.style.color='#92400E'; }
-  else { statusEl.textContent='✅ Sehat — sisa '+Math.round(snap.sisa/snap.base*100)+'%'; statusEl.style.background='#ECFDF5'; statusEl.style.borderColor='#A7F3D0'; statusEl.style.color='#065F46'; }
+  if(snap.sisa<0){ statusEl.textContent='⚠️ OVERBUDGET ' + rp(Math.abs(snap.sisa)); statusEl.style.background='#FBE6DF'; statusEl.style.borderColor='#D84727'; statusEl.style.color='#042A2B'; }
+  else if(snap.sisa < snap.base*0.1){ statusEl.textContent='⚠️ Sisa tipis ' + Math.round(snap.sisa/snap.base*100)+'%'; statusEl.style.background='#FCE9DF'; statusEl.style.borderColor='#EF7B45'; statusEl.style.color='#042A2B'; }
+  else { statusEl.textContent='✅ Sehat — sisa '+Math.round(snap.sisa/snap.base*100)+'%'; statusEl.style.background='#CDEDF6'; statusEl.style.borderColor='#5EB1BF'; statusEl.style.color='#042A2B'; }
 
   // Pemasukan
   const pList=document.getElementById('deckPemasukanList');
   if(pList){
     const rows=[
-      {k:'Will', v:snap.pemasukan.will, pct: snap.base? Math.round(snap.pemasukan.will/snap.base*100):0, c:'#0E7490'},
-      {k:'Istri', v:snap.pemasukan.istri, pct: snap.base? Math.round(snap.pemasukan.istri/snap.base*100):0, c:'#7C3AED'},
-      ...snap.pemasukan.tambahan.map(t=>({k:t.sumber+' ('+t.kategori+')', v:t.nominal, pct: snap.base? Math.round(t.nominal/snap.base*100):0, c:'#059669'})),
+      {k:'Will', v:snap.pemasukan.will, pct: snap.base? Math.round(snap.pemasukan.will/snap.base*100):0, c:'#042A2B'},
+      {k:'Istri', v:snap.pemasukan.istri, pct: snap.base? Math.round(snap.pemasukan.istri/snap.base*100):0, c:'#5EB1BF'},
+      ...snap.pemasukan.tambahan.map(t=>({k:t.sumber+' ('+t.kategori+')', v:t.nominal, pct: snap.base? Math.round(t.nominal/snap.base*100):0, c:'#042A2B'})),
     ];
     pList.innerHTML=rows.map(r=>`<div style="display:flex; align-items:center; gap:8px; font-size:.78rem"><span style="width:8px; height:8px; border-radius:50%; background:${r.c}"></span><span style="flex:1">${r.k}</span><b>${rp(r.v)}</b><span class="muted">${r.pct}%</span></div>`).join('') || '<span class="muted">Tidak ada tambahan</span>';
   }
@@ -4696,14 +4908,14 @@ function renderDeck(){
     const c=document.getElementById('deckPemasukanChart'); if(c){
       const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
       const vals=[snap.pemasukan.will, snap.pemasukan.istri, ...snap.pemasukan.tambahan.map(t=>t.nominal)];
-      const colors=['#0E7490','#7C3AED','#059669','#F59E0B','#E11D48','#06B6D4'];
+      const colors=['#042A2B','#5EB1BF','#042A2B','#EF7B45','#D84727','#5EB1BF'];
       const total=vals.reduce((a,b)=>a+b,0)||1; let a0=-Math.PI/2;
       const cx=80, cy=80, r=60;
       ctx.clearRect(0,0,c.width,c.height);
       vals.forEach((v,i)=>{ const ang=v/total*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a0,a0+ang); ctx.closePath(); ctx.fillStyle=colors[i%colors.length]; ctx.fill(); a0+=ang; });
       // legend
-      ctx.font='10px Segoe UI'; ctx.fillStyle='#1F2430'; let y=20;
-      ['Will','Istri',...snap.pemasukan.tambahan.map(t=>t.sumber)].forEach((k,i)=>{ ctx.fillStyle=colors[i%colors.length]; ctx.fillRect(160,y-8,10,10); ctx.fillStyle='#334155'; ctx.fillText(k+': '+rp(vals[i]||0), 175, y); y+=18; });
+      ctx.font='10px Segoe UI'; ctx.fillStyle='#042A2B'; let y=20;
+      ['Will','Istri',...snap.pemasukan.tambahan.map(t=>t.sumber)].forEach((k,i)=>{ ctx.fillStyle=colors[i%colors.length]; ctx.fillRect(160,y-8,10,10); ctx.fillStyle='#042A2B'; ctx.fillText(k+': '+rp(vals[i]||0), 175, y); y+=18; });
     }
   }catch(e){}
 
@@ -4741,9 +4953,9 @@ function renderDeck(){
     else vList.innerHTML=snap.variabel.map(v=>{
       const per=v.periode==="Tahunan"? Math.round(v.nominal/12): v.nominal;
       const dana = v.kategori===KATEGORI_TABUNGAN
-        ? `<span class="tag" style="background:#FCE7F3; color:#9D174D; font-size:.64rem; padding:1px 5px">🏦 dari Tabungan → ${v.tujuan||'?'}</span> `
+        ? `<span class="tag" style="background:#FBE6DF; color:#042A2B; font-size:.64rem; padding:1px 5px">🏦 dari Tabungan → ${v.tujuan||'?'}</span> `
         : '';
-      return `<div style="display:flex; gap:6px; font-size:.76rem; border-bottom:1px solid #F1F5F9; padding:4px 0"><span style="flex:1"><b>${v.nama}</b> ${dana}<span class="muted">${v.kategori} • ${v.periode}</span></span><span>${rp(per)}</span></div>`;
+      return `<div style="display:flex; gap:6px; font-size:.76rem; border-bottom:1px solid #F6FBFC; padding:4px 0"><span style="flex:1"><b>${v.nama}</b> ${dana}<span class="muted">${v.kategori} • ${v.periode}</span></span><span>${rp(per)}</span></div>`;
     }).join('');
   }
   document.getElementById('deckKeluarTotal').textContent=rp(snap.fixed + snap.anak + snap.varTot);
@@ -4767,8 +4979,8 @@ function renderDeck(){
     tetapList.innerHTML = tetapRows.filter(r=>r.v>0).map(r=>`
       <div style="border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff">
         <div style="display:flex; justify-content:space-between; font-size:.78rem"><b>${r.icon} ${r.k}</b><span>${rp(r.v)}</span></div>
-        <div style="height:6px; background:#E2E8F0; border-radius:999px; overflow:hidden; display:flex; margin-top:4px"><div style="width:100%; background:#7C3AED; height:100%"></div></div>
-        <div style="display:flex; justify-content:space-between; font-size:.70rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(r.v)} (100%)</span><span style="color:#6B7A99">Sisa Rp0</span></div>
+        <div style="height:6px; background:#BFDCE3; border-radius:999px; overflow:hidden; display:flex; margin-top:4px"><div style="width:100%; background:#5EB1BF; height:100%"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:.70rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(r.v)} (100%)</span><span style="color:#4A6668">Sisa Rp0</span></div>
       </div>`).join('') || '<span class="muted" style="font-size:.76rem">Tidak ada pengeluaran tetap/anak</span>';
   }
   // GRUP 2 — Alokasi 8 poin + total gabungan
@@ -4784,14 +4996,14 @@ function renderDeck(){
       const ter=snap.terpakaiByAlokasi[alId[i]]||0;
       const sisa=v - ter;
       const pct=v? Math.round(ter/v*100):0;
-      return `<div style="border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; justify-content:space-between; font-size:.78rem"><b>${alMap[i]}</b><span>${rp(v)}</span></div><div style="height:6px; background:#E2E8F0; border-radius:999px; overflow:hidden; display:flex; margin-top:4px"><div style="width:${Math.min(100,pct)}%; background:#E11D48"></div><div style="width:${Math.max(0,100-pct)}%; background:#059669"></div></div><div style="display:flex; justify-content:space-between; font-size:.70rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(ter)} (${pct}%)</span><span style="color:${sisa<0?'#E11D48':'#059669'}">Sisa ${rp(sisa)}</span></div></div>`;
+      return `<div style="border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; justify-content:space-between; font-size:.78rem"><b>${alMap[i]}</b><span>${rp(v)}</span></div><div style="height:6px; background:#BFDCE3; border-radius:999px; overflow:hidden; display:flex; margin-top:4px"><div style="width:${Math.min(100,pct)}%; background:#D84727"></div><div style="width:${Math.max(0,100-pct)}%; background:#042A2B"></div></div><div style="display:flex; justify-content:space-between; font-size:.70rem; color:var(--muted); margin-top:4px"><span>Terpakai ${rp(ter)} (${pct}%)</span><span style="color:${sisa<0?'#D84727':'#042A2B'}">Sisa ${rp(sisa)}</span></div></div>`;
     }).join('');
   }
   try{
     const c=document.getElementById('deckAlokasiChart'); if(c){
       const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
       const total=alVals.reduce((a,b)=>a+b,0)||1; let a0=-Math.PI/2; const cx=90, cy=90, r=65;
-      const cols=['#0E7490','#8B5CF6','#059669','#0EA5E9','#EC4899','#F59E0B','#F97316','#E11D48'];
+      const cols=['#042A2B','#5EB1BF','#042A2B','#5EB1BF','#5EB1BF','#EF7B45','#EF7B45','#D84727'];
       alVals.forEach((v,i)=>{ const ang=v/total*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a0,a0+ang); ctx.closePath(); ctx.fillStyle=cols[i]; ctx.fill(); a0+=ang; });
     }
   }catch(e){}
@@ -4803,19 +5015,19 @@ function renderDeck(){
     else rList.innerHTML=snap.rencana.map(r=>{
       const pct=r.target? Math.round(r.terkumpul/r.target*100):0;
       const kurang=Math.max(0, r.target - r.terkumpul);
-      return `<div style="border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; justify-content:space-between"><b style="font-size:.82rem">${r.nama}</b><span class="tag">${r.kategori}</span></div><div class="muted" style="font-size:.72rem">${r.ket||''} • ${r.deadline||'-'}</div><div style="display:flex; gap:6px; margin-top:6px; font-size:.76rem"><span class="tag">Target ${rp(r.target)}</span><span class="tag" style="background:#ECFDF5">Terkumpul ${rp(r.terkumpul)}</span><span class="tag" style="background:#FEF3C7">Kurang ${rp(kurang)}</span></div><div style="height:6px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin-top:6px"><div style="width:${Math.min(100,pct)}%; background:#0E7490; height:100%"></div></div><div style="font-size:.70rem; color:var(--muted); margin-top:4px">${pct}% • Flat ${rp(r.bulanan? Object.values(r.bulanan)[0] : Math.ceil(kurang/6))}/bln</div></div>`;
+      return `<div style="border:1px solid var(--border); border-radius:10px; padding:8px; background:#fff"><div style="display:flex; justify-content:space-between"><b style="font-size:.82rem">${r.nama}</b><span class="tag">${r.kategori}</span></div><div class="muted" style="font-size:.72rem">${r.ket||''} • ${r.deadline||'-'}</div><div style="display:flex; gap:6px; margin-top:6px; font-size:.76rem"><span class="tag">Target ${rp(r.target)}</span><span class="tag" style="background:#CDEDF6">Terkumpul ${rp(r.terkumpul)}</span><span class="tag" style="background:#FCE9DF">Kurang ${rp(kurang)}</span></div><div style="height:6px; background:#BFDCE3; border-radius:999px; overflow:hidden; margin-top:6px"><div style="width:${Math.min(100,pct)}%; background:#042A2B; height:100%"></div></div><div style="font-size:.70rem; color:var(--muted); margin-top:4px">${pct}% • Flat ${rp(r.bulanan? Object.values(r.bulanan)[0] : Math.ceil(kurang/6))}/bln</div></div>`;
     }).join('');
   }
   document.getElementById('deckRencanaTotal').textContent=rp(snap.renTot);
 
   // Ringkasan top 3
   const items=[
-    {k:'Tetap', v:snap.fixed, c:'#7C3AED'},
-    {k:'Anak', v:snap.anak, c:'#F59E0B'},
-    {k:'Variabel', v:snap.varTot, c:'#0284C7'},
-    {k:'Rencana', v:snap.renTot, c:'#EA580C'},
-    {k:'Alokasi', v:snap.alTot, c:'#059669'},
-    {k:'Mutasi', v:snap.mut, c:'#E11D48'},
+    {k:'Tetap', v:snap.fixed, c:'#5EB1BF'},
+    {k:'Anak', v:snap.anak, c:'#EF7B45'},
+    {k:'Variabel', v:snap.varTot, c:'#042A2B'},
+    {k:'Rencana', v:snap.renTot, c:'#D84727'},
+    {k:'Alokasi', v:snap.alTot, c:'#042A2B'},
+    {k:'Mutasi', v:snap.mut, c:'#D84727'},
   ].sort((a,b)=>b.v-a.v).slice(0,3);
   const top3=document.getElementById('deckTop3');
   if(top3){
@@ -4968,14 +5180,14 @@ setTimeout(initLaporan, 600);
 // sehingga PASTI sama dengan "Sisa Alokasi" di halaman Alokasi.
 // ============================================================
 const LAP_ALOK_META=[
-  {id:'alDapur',    key:'dapur',    ico:'\u{1F957}', nama:'Belanja Dapur & Masak',  warna:'#059669'},
-  {id:'alCemilan',  key:'rekreasi', ico:'\u{1F3A1}', nama:'Jajan / Rekreasi',        warna:'#F59E0B'},
-  {id:'alTabungan', key:'skincare', ico:'✨',  nama:'Skincare / Personal Care', warna:'#EC4899'},
-  {id:'alCadangan', key:'cadangan', ico:'\u{1F4E6}', nama:'Kuota',                   warna:'#8B5CF6'},
-  {id:'alWill',     key:'will',     ico:'\u{1F91D}', nama:'Uang Pegangan Will',      warna:'#0EA5E9'},
-  {id:'alIstri',    key:'istri',    ico:'\u{1F469}', nama:'Uang Pegangan Istri',     warna:'#F97316'},
-  {id:'alLaundry',  key:'laundry',  ico:'\u{1F9FA}', nama:'Laundry',                 warna:'#14B8A6'},
-  {id:'alART',      key:'art',      ico:'\u{1F9D9}', nama:'ART',                     warna:'#6366F1'},
+  {id:'alDapur',    key:'dapur',    ico:'\u{1F957}', nama:'Belanja Dapur & Masak',  warna:'#042A2B'},
+  {id:'alCemilan',  key:'rekreasi', ico:'\u{1F3A1}', nama:'Jajan / Rekreasi',        warna:'#EF7B45'},
+  {id:'alTabungan', key:'skincare', ico:'✨',  nama:'Skincare / Personal Care', warna:'#5EB1BF'},
+  {id:'alCadangan', key:'cadangan', ico:'\u{1F4E6}', nama:'Kuota',                   warna:'#5EB1BF'},
+  {id:'alWill',     key:'will',     ico:'\u{1F91D}', nama:'Uang Pegangan Will',      warna:'#5EB1BF'},
+  {id:'alIstri',    key:'istri',    ico:'\u{1F469}', nama:'Uang Pegangan Istri',     warna:'#EF7B45'},
+  {id:'alLaundry',  key:'laundry',  ico:'\u{1F9FA}', nama:'Laundry',                 warna:'#5EB1BF'},
+  {id:'alART',      key:'art',      ico:'\u{1F9D9}', nama:'ART',                     warna:'#5EB1BF'},
 ];
 let LAP_ALOK_LAST=null;
 
@@ -5086,7 +5298,7 @@ function renderLaporanAlokasi(){
   let L;
   try{ L=hitungLaporanAlokasi(src.snap); }
   catch(e){
-    root.innerHTML='<div class="card"><div style="color:#991B1B">Gagal hitung laporan: '
+    root.innerHTML='<div class="card"><div style="color:#042A2B">Gagal hitung laporan: '
       +lapAlokEsc(e.message)+'</div></div>';
     return;
   }
@@ -5094,14 +5306,14 @@ function renderLaporanAlokasi(){
 
   const bar=(pct,warna)=>{
     const w=Math.max(0,Math.min(100,(pct>999?1:pct)*100));
-    return '<div style="background:#F1F5F9;border-radius:999px;height:8px;overflow:hidden">'
+    return '<div style="background:#F6FBFC;border-radius:999px;height:8px;overflow:hidden">'
       +'<div style="width:'+w.toFixed(1)+'%;height:100%;background:'+warna+'"></div></div>';
   };
   const badge={
-    over :'<span class="tag" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA">LEBIH</span>',
-    wapas:'<span class="tag" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A">WAPAS</span>',
-    aman :'<span class="tag" style="background:#DCFCE7;color:#166534;border-color:#BBF7D0">AMAN</span>',
-    kosong:'<span class="tag" style="background:#F1F5F9;color:#64748B;border-color:#E2E8F0">KOSONG</span>',
+    over :'<span class="tag" style="background:#FBE6DF;color:#042A2B;border-color:#D84727">LEBIH</span>',
+    wapas:'<span class="tag" style="background:#FCE9DF;color:#042A2B;border-color:#EF7B45">WAPAS</span>',
+    aman :'<span class="tag" style="background:#CDEDF6;color:#042A2B;border-color:#5EB1BF">AMAN</span>',
+    kosong:'<span class="tag" style="background:#F6FBFC;color:#4A6668;border-color:#BFDCE3">KOSONG</span>',
   };
   let h='';
 
@@ -5116,17 +5328,17 @@ function renderLaporanAlokasi(){
   h+='<div class="card" style="margin-bottom:10px;padding:11px 14px">';
   h+='<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font-size:.86rem">'
    + '<span class="muted">Budget</span><b style="font-size:1rem">'+rp(L.totalBudget)+'</b>'
-   + '<span class="muted">Terpakai</span><b style="font-size:1rem;color:#DC2626">'+rp(L.totalTerpakai)+'</b>'
+   + '<span class="muted">Terpakai</span><b style="font-size:1rem;color:#D84727">'+rp(L.totalTerpakai)+'</b>'
    + '<span class="muted">'+lapAlokPct(L.pctTotal)+'</span>'
-   + '<span class="muted">Sisa</span><b style="font-size:1rem;color:'+(L.totalSisa<0?'#DC2626':'#059669')+'">'
+   + '<span class="muted">Sisa</span><b style="font-size:1rem;color:'+(L.totalSisa<0?'#D84727':'#042A2B')+'">'
    + (L.totalSisa<0?'&minus;':'')+rp(Math.abs(L.totalSisa))+'</b>'
    + '<span class="muted">Item</span><b>'+L.totalItem+'</b></div>';
-  h+='<div style="margin-top:7px">'+bar(L.pctTotal, L.totalSisa<0?'#DC2626':'#0F766E')+'</div>';
+  h+='<div style="margin-top:7px">'+bar(L.pctTotal, L.totalSisa<0?'#D84727':'#042A2B')+'</div>';
   h+='</div>';
 
   // ---------- TABUNGAN (2 baris, di luar alokasi) ----------
   if(L.tabTotal>0){
-    h+='<div class="card" style="margin-bottom:10px;padding:10px 14px;border-left:4px solid #EC4899">';
+    h+='<div class="card" style="margin-bottom:10px;padding:10px 14px;border-left:4px solid #5EB1BF">';
     h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem">'
      + '<b>\u{1F3E6} Tabungan <span class="muted" style="font-weight:600;font-size:.75rem">(di luar alokasi)</span></b>'
      + '<span><b>'+rp(L.tabTotal)+'</b> <span class="muted" style="font-size:.75rem">'+L.tabItems.length+' item</span></span></div>';
@@ -5149,11 +5361,11 @@ function renderLaporanAlokasi(){
      + '<td class="muted" style="white-space:nowrap">'+(t.jumlahItem||'')+'</td>'
      + '<td><b>'+t.m.ico+' '+lapAlokEsc(t.m.nama)+'</b></td>'
      + '<td>'+rp(t.budget)+'</td>'
-     + '<td style="font-weight:800;color:'+(t.terpakai>t.budget?'#DC2626':'#0F172A')+'">'+rp(t.terpakai)+'</td>'
-     + '<td style="color:'+(t.sisa<0?'#DC2626':'#059669')+'">'+(t.sisa<0?'&minus;'+rp(Math.abs(t.sisa)):rp(t.sisa))+'</td>'
+     + '<td style="font-weight:800;color:'+(t.terpakai>t.budget?'#D84727':'#042A2B')+'">'+rp(t.terpakai)+'</td>'
+     + '<td style="color:'+(t.sisa<0?'#D84727':'#042A2B')+'">'+(t.sisa<0?'&minus;'+rp(Math.abs(t.sisa)):rp(t.sisa))+'</td>'
      + '<td>'+bar(t.pct,t.m.warna)+'<div class="muted" style="font-size:.70rem;margin-top:3px">'+lapAlokPct(t.pct)+'</div></td>'
      + '<td>'+badge[t.status]+'</td></tr>';
-    h+='<tr id="lapAlokDet-'+i+'" style="display:none"><td colspan="7" style="background:#F8FAFC;padding:0">'
+    h+='<tr id="lapAlokDet-'+i+'" style="display:none"><td colspan="7" style="background:#F6FBFC;padding:0">'
      +lapAlokDetailHtml(t,L.totalTerpakai)+'</td></tr>';
   });
   h+='</tbody></table></div>';
@@ -5168,7 +5380,7 @@ function renderLaporanAlokasi(){
 
   // ---------- PALING BANYAK SPENDING ----------
   h+='<div class="card">';
-  h+='<div class="card-head"><div class="icon" style="background:linear-gradient(135deg,#DC2626,#F97316)">\u{1F50D}</div>'
+  h+='<div class="card-head"><div class="icon" style="background:linear-gradient(135deg,#D84727,#EF7B45)">\u{1F50D}</div>'
    + '<div><h2>Paling Banyak Spending</h2></div></div>';
 
   if(!L.urutSpending.length){
@@ -5216,7 +5428,7 @@ function lapAlokDetailHtml(t,totalTerpakai){
     const pa=t.terpakai>0 ? x.perBulan/t.terpakai : 0;
     // Periode non-bulanan ditandai sebagai tag kecil, tidak perlu kolom sendiri.
     const tag=(x.periode && x.periode!=='Bulanan Variabel')
-      ? ' <span class="tag" style="background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE">'
+      ? ' <span class="tag" style="background:#CDEDF6;color:#042A2B;border-color:#CDEDF6">'
         +lapAlokEsc(x.periode==='Tahunan' ? 'TAHUNAN \u00F712' : x.periode)+'</span>' : '';
     h+='<tr><td class="muted">'+(i+1)+'</td>'
      + '<td><b>'+lapAlokEsc(x.nama)+'</b>'+tag+'</td>'
@@ -5226,7 +5438,7 @@ function lapAlokDetailHtml(t,totalTerpakai){
   });
   h+='</tbody></table></div>';
   h+='<div style="margin-top:7px;font-size:.75rem;font-weight:800">Total '+rp(t.terpakai)+'</div>';
-  h+='<div style="background:#F1F5F9;border-radius:999px;height:8px;overflow:hidden;margin-top:4px">'
+  h+='<div style="background:#F6FBFC;border-radius:999px;height:8px;overflow:hidden;margin-top:4px">'
    + '<div style="width:100%;height:100%;background:'+t.m.warna+'"></div></div>';
   h+='</div>';
   return h;
@@ -5334,6 +5546,98 @@ function initLapAlok(){
 }
 function goPageLapAlokRefresh(){ try{ initLapAlok(); }catch(e){ console.warn('[laporan alokasi]',e); } }
 
+</script>
+
+<script>
+/* ==========================================================================
+   MOTION LAYER v2 — ENGINE-SAFE
+   Hanya menambah class/CSS variable. TIDAK mengubah textContent, state,
+   handler, localStorage, Firestore, atau rumus apa pun.
+   ========================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var mq=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if(mq && mq.matches) return;
+
+  /* 1) Parallax — satu layer dekoratif, rAF, tidak menyentuh konten. */
+  var ambient=document.querySelector('.ambient');
+  var ticking=false;
+  function paintParallax(){
+    var y=window.pageYOffset||root.scrollTop||document.body.scrollTop||0;
+    root.style.setProperty('--py',(-y*0.12).toFixed(1)+'px');
+    ticking=false;
+  }
+  function onScroll(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(paintParallax); }
+  }
+  if(ambient && window.requestAnimationFrame){
+    window.addEventListener('scroll',onScroll,{passive:true});
+    paintParallax();
+  }
+
+  /* 2) Reveal — bukan pada deckTrack (JS memakai transform untuk slide). */
+  var revealCount=0;
+  var io=null;
+  function addReveal(el){
+    if(!el || el.hasAttribute('data-reveal')) return;
+    if(el.closest && el.closest('#deckTrack')) return;
+    if(el.id==='kartuJam' || el.classList.contains('sisa-card')) return;
+    el.setAttribute('data-reveal','');
+    el.style.setProperty('--reveal-delay',((revealCount++ % 6)*40)+'ms');
+    if(io) io.observe(el);
+  }
+  function scanReveal(){
+    var nodes=document.querySelectorAll('.card, .page-title, .stat-chip, .deck-card, .rencana-card');
+    for(var i=0;i<nodes.length;i++) addReveal(nodes[i]);
+  }
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    },{threshold:0.06, rootMargin:'0px 0px -4% 0px'});
+    scanReveal();
+    root.classList.add('motion-ready');
+    /* Komponen yang dirender ulang (rencana/laporan alokasi) ikut kena reveal. */
+    window.setTimeout(scanReveal,400);
+  }
+
+  /* 3) Value pop — tambah class saat angka berubah, TIDAK menimpa nilai. */
+  if('MutationObserver' in window){
+    var watch=['hIncome','hFixed','hSisa','dashRekapPemasukan','dashRekapTerpakai',
+      'dashRekapSisa','dashVarTotal','dashRenTotal','dashAlokasiTotal',
+      'dashTransferBulananCard','sisa','sisaBersih'];
+    watch.forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el || el.dataset.valueWatch) return;
+      el.dataset.valueWatch='1';
+      var last=el.textContent;
+      var mo=new MutationObserver(function(){
+        var now=el.textContent;
+        if(now!==last){
+          last=now;
+          el.classList.remove('value-pop');
+          void el.offsetWidth;
+          el.classList.add('value-pop');
+        }
+      });
+      mo.observe(el,{childList:true, characterData:true, subtree:true});
+    });
+  }
+
+  /* 4) Kalau user menyalakan reduced motion saat aplikasi terbuka. */
+  if(mq && mq.addEventListener){
+    mq.addEventListener('change',function(e){
+      if(!e.matches) return;
+      root.classList.remove('motion-ready');
+      root.style.setProperty('--py','0px');
+      window.removeEventListener('scroll',onScroll);
+      var all=document.querySelectorAll('[data-reveal]');
+      for(var i=0;i<all.length;i++) all[i].classList.add('is-visible');
+    });
+  }
+})();
 </script>
 
 </body>

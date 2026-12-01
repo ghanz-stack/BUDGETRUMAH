@@ -1,0 +1,40 @@
+# TASK_CONTEXT — Budget Keluarga
+
+## Tujuan
+Webapp satu file (`www/index.html`) untuk planner keuangan keluarga. Pekerjaan terakhir: rombak UI ke gaya **minimalis editorial** dengan palet ASE pengguna, parallax satu layer, dan motion — **tanpa mengubah engine**.
+
+## Aturan keras
+- Jangan ubah ID/selector yang dipakai JS, handler, localStorage keys, schema Firestore/backup, atau rumus sisa.
+- Jangan ubah struktur/transform `deckTrack`.
+- Parallax hanya `.ambient` (dekoratif), faktor `0.12`, via `rAF`; mati saat reduced-motion/layar kecil.
+- Angka KPI tidak pernah ditimpa `textContent` oleh MotionObserver; observer hanya menambah class visual.
+- Uang pakai `Decimal`, pembulatan `ROUND_HALF_UP`. Format Indonesia hanya untuk tampilan.
+- Jangan menimpa file sumber; tulis hasil ke file baru berstempel waktu bila ada ekspor.
+- Tanpa framework, font eksternal, atau dependency baru.
+
+## Rumus final (jangan dinegosiasi ulang)
+- `penguranganTetap = Bensin 1.000.000 + Cicilan 1.000.000 + Rumah 1.500.000 + Mutasi Ke Tabungan 1.500.000 = 5.000.000`
+- `sisa = pemasukan − pengurangan tetap − Pengeluaran Anak − variabel`
+- `getSisaUntukAlokasi()` adalah dasar 8 alokasi (`3.323.000`), **bukan** sisa akhir.
+- Fixture QA: pemasukan `8.900.000`, anak `577.000`, variabel `1.712.000` → sisa `1.611.000`.
+
+## Negara saat ini
+- `APP_BUILD = 2026-12-01-f`.
+- UI v2 sudah aktif: `VISUAL SYSTEM v2 — "Editorial Finance Console"`.
+- Palet dari `C:\Users\Administrator\Downloads\palette.ase` sudah dipetakan ke seluruh CSS/inline/style hasil render JS.
+- Baseline engine/report ada di commit `e0efc0b` dan sudah ter-push.
+- File uji penting:
+  - `C:\Users\Administrator\AppData\Local\Temp\opencode\test_M_sisa_baru.js` → 26 PASS.
+  - `C:\Users\Administrator\AppData\Local\Temp\opencode\syntax-check-current.js` → 6 PASS, 0 FAIL.
+- Failure lama yang masih dikenal: `test_B_cicilan.js` (4), `test_C1_periode.js` (1), `test_D_arsip.js` (error harness), `test_E_rekap_dashboard.js` (error harness), `test_F_revisi.js` (4), `test_func.js`/`test_syntax.js` (error harness lama). Jangan anggap itu regresi UI.
+
+## Cara lanjut
+1. Jalankan server statis: `python -m http.server 8765 --bind 127.0.0.1 --directory www`.
+2. Buka `http://127.0.0.1:8765/index.html` (Root Pages produksi: `https://ghanz-stack.github.io/BUDGETRUMAH/`).
+3. Cek 375/768/1280 + `prefers-reduced-motion: reduce`.
+4. Jalankan test suite di `%TEMP%\opencode`, lalu commit/push.
+5. Verifikasi GitHub by SHA: `https://api.github.com/repos/ghanz-stack/BUDGETRUMAH/contents/www/index.html?ref=<sha>`.
+6. Sinkronkan `G:\WG\budget\Budget Keluarga.html` setelah deploy final.
+
+## Kontak penting kode
+`getSisaTotal`, `getSisaBersihNow`, `getSisaUntukAlokasi`, `calc`, `buildSnapshot`, `buildSnapshotFromBackup`, `importArchiveFile`, `renderDeck`; ID `#sisa`, `#sisaBersih`, `#hSisa`, `#dashRekapSisa`, `#totalFixed`, `#dashTransferBulananCard`, `#refSisaBersih`, `deckTrack`, `slDapur`…`slART`, `alDapur`…`alART`.
