@@ -51,12 +51,19 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - `#042A2B` di `#5EB1BF` / `#CDEDF6` / `#EF7B45`: aman.
 - Hindari teks putih di teal, mist, dan orange.
 
+## Halaman Pemasukan (v4 — kompak)
+- **3 kartu tetap = 3 kolom sejajar** di desktop (default `.grid3`), 1 kolom di ≤900px. Jangan dipaksa 2 kolom: dengan 3 kartu, 2 kolom membuat kartu "Pemasukan" melar setinggi kartu "Tetap" dan kartu "Pengeluaran Anak" jadi yatim di baris kedua.
+- Kompresi hanya ritme: card padding/radius 12/14, row gap 6, total-row 8, input & tombol 36px di desktop.
+- Blok **Pemasukan Tambahan** harus berada di dalam `.card` (bukan konten telanjang di atas background). Judul + form + tabel + total = satu kartu penuh lebar.
+- Target sentuh ≥44px dipulihkan khusus ≤900px (`.money`, `.qty`, `.txt`, `select`, `.btn`) — jangan diturunkan oleh aturan kompak.
+
 ## Halaman Pengeluaran
 - Style: **Kerja Padat** — tabel lebih utama daripada kartu, aksi utama konsisten di kiri.
 - Desktop (≥901px): form tambah di kiri, daftar + filter + total di kanan, dipisah garis 1px.
 - Tablet/HP (≤900px): form di atas, daftar di bawah; form 2 kolom di tablet dan 1 kolom di HP.
 - Quick-add/contoh `＋ Kuota 250rb` … `＋ Sekolah 500rb` **dihapus**, termasuk handler matinya. Tidak ada preset pengganti.
 - Daftar pengeluaran adalah kartu besar bermist-teal (`--accent-soft` = `#CDEDF6`), border teal (`--accent-2` = `#5EB1BF`), header ink (`--accent` = `#042A2B`) dengan teks putih. Tabel tetap putih agar angka mudah dipindai.
+- `.var-list-pane` padding 12px **wajib** diimbangi `.var-pane-head` margin `-12px -12px 12px`; kalau tidak, pita header menjorok keluar sudut kartu.
 - Impor struk tetap penuh lebar di bawah kedua panel.
 
 ## QA minimum

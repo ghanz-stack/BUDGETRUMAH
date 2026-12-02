@@ -19,10 +19,12 @@ Webapp satu file (`www/index.html`) untuk planner keuangan keluarga. Pekerjaan t
 - Fixture QA: pemasukan `8.900.000`, anak `577.000`, variabel `1.712.000` → sisa `1.611.000`.
 
 ## Negara saat ini
-- `APP_BUILD = 2026-12-02-a`.
+- `APP_BUILD = 2026-12-02-b`.
 - UI v2: `VISUAL SYSTEM v2 — "Editorial Finance Console"`.
 - UI v3 (SweetTape): `VISUAL SYSTEM v3` — arc mask, `--font-display` condensed, grain feTurbulence, chip leader titik-titik, `.btn-accent` cincin titik-titik. Running text/marquee: **TIDAK dipakai**.
-- UI v4 (kompak): `VISUAL SYSTEM v4` — kompresi ritme/spacing/ukuran control untuk `#page-pemasukan` & `#page-pengeluaran` (grid 2 kolom, card padding 12, row margin 6, money 140px/min-h 32, btn min-h 32, var-form gap 6). CSS-only; tidak menyentuh ID/handler/rumus/inline style.
+- UI v4 (kompak): `VISUAL SYSTEM v4` — kompresi ritme/spacing/ukuran control untuk `#page-pemasukan` & `#page-pengeluaran` (card padding 12, row margin 6, money 140px/min-h 36, btn min-h 36, var-form gap 6) + touch target 44px via `@media(pointer:coarse), (max-width:900px)`. CSS-only; tidak menyentuh ID/handler/rumus/inline style.
+- Fix v4 (build `b`): grid Pemasukan **tidak** dipaksa 2 kolom lagi (3 kartu tetap 3 kolom, ≤900px 1 kolom); blok **Pemasukan Tambahan** dibungkus `.card` (sebelumnya telanjang, sumber tampilan "berantakan"); `.var-pane-head` margin diselaraskan dengan padding pane 12px (`-12px -12px 12px`).
+- QA v4-fix: 1280/768/375 → `overflowX = 0`, 0 overlap antar blok, 1 kolom ≤900px, target sentuh 0 yang <44px di 768/375.
 - Palet dari `C:\Users\Administrator\Downloads\palette.ase` sudah dipetakan ke seluruh CSS/inline/style hasil render JS.
 - Baseline engine/report ada di commit `e0efc0b` dan sudah ter-push.
 - File uji penting:

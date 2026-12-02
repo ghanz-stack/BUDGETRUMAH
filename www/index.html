@@ -806,11 +806,16 @@ html.motion-ready [data-reveal].is-visible{
    VISUAL SYSTEM v4 — kompak halaman Pemasukan & Pengeluaran
    Hanya memangkas ritme/spacing & ukuran kontrol di halaman ini.
    Tidak menyentuh: ID, selector JS, handler, rumus, inline style, schema.
+
+   CATATAN GRID: 3 kartu di halaman Pemasukan TIDAK dipaksa jadi 2 kolom.
+   Dengan 3 kartu, 2 kolom membuat kartu "Pemasukan" melar setinggi kartu
+   "Tetap" (banyak ruang kosong) dan kartu "Pengeluaran Anak" jadi yatim di
+   baris kedua. 3 kolom sejajar (default) tetap paling rapi; ≤900px jadi 1 kolom.
    ========================================================================== */
 #page-pemasukan .card, #page-pengeluaran .card{border-radius:14px !important; padding:12px !important}
-#page-pemasukan .grid3, #page-pengeluaran .grid3{grid-template-columns:repeat(2,1fr) !important; gap:10px}
+#page-pemasukan .grid3{gap:10px}
 @media(max-width:900px){
-  #page-pemasukan .grid3, #page-pengeluaran .grid3{grid-template-columns:1fr !important}
+  #page-pemasukan .grid3{grid-template-columns:1fr !important}
 }
 #page-pemasukan .card-head, #page-pengeluaran .card-head{margin-bottom:8px}
 #page-pemasukan .row, #page-pengeluaran .row{margin-bottom:6px}
@@ -818,18 +823,32 @@ html.motion-ready [data-reveal].is-visible{
 #page-pemasukan .row label span, #page-pengeluaran .row label span{font-size:.70rem}
 #page-pemasukan .total-row, #page-pengeluaran .total-row{margin-top:8px; padding-top:8px}
 #page-pemasukan .total-row span:first-child, #page-pengeluaran .total-row span:first-child{font-size:.78rem}
-#page-pemasukan .money, #page-pengeluaran .money{min-height:32px; font-size:.84rem; width:140px}
-#page-pemasukan .qty, #page-pengeluaran .qty{min-height:32px}
-#page-pemasukan .btn, #page-pengeluaran .btn{min-height:32px; font-size:.76rem}
+#page-pemasukan .money, #page-pengeluaran .money{min-height:36px; font-size:.84rem; width:140px}
+#page-pemasukan .qty, #page-pengeluaran .qty{min-height:36px}
+#page-pemasukan .btn, #page-pengeluaran .btn{min-height:36px; font-size:.78rem}
 #page-pemasukan .tmb-form, #page-pengeluaran .tmb-form{gap:6px}
 #page-pemasukan .var-form, #page-pengeluaran .var-form{gap:6px}
 #page-pemasukan .var-table-wrap{max-height:300px !important}
 #page-pemasukan .var-layout, #page-pengeluaran .var-layout{gap:12px}
 #page-pemasukan .var-form-pane, #page-pengeluaran .var-form-pane{padding-right:12px}
 #page-pemasukan .var-list-pane, #page-pengeluaran .var-list-pane{padding:12px}
+/* Kepala pane daftar memakai margin negatif sebesar padding pane. Kalau padding
+   pane diubah ke 12px, margin kepala HARUS ikut -12px; kalau tidak pita header
+   menjorok keluar dari sudut kartu (tampak tumpang tindih). */
+#page-pemasukan .var-list-pane .var-pane-head,
+#page-pengeluaran .var-list-pane .var-pane-head{margin:-12px -12px 12px; padding:12px}
 #page-pemasukan .page-title p, #page-pengeluaran .page-title p{font-size:.76rem}
 @media(max-width:900px){
   #page-pemasukan .var-form-pane, #page-pengeluaran .var-form-pane{padding-right:0; padding-bottom:12px; border-right:none; border-bottom:1px solid var(--line)}
+}
+/* Touch target: di perangkat sentuh (atau layar sempit) kontrol tidak boleh
+   lebih pendek dari 44px, berapa pun lebar layarnya. Mouse tetap kompak. */
+@media(pointer:coarse), (max-width:900px){
+  #page-pemasukan .money, #page-pengeluaran .money,
+  #page-pemasukan .qty, #page-pengeluaran .qty,
+  #page-pemasukan .txt, #page-pengeluaran .txt,
+  #page-pemasukan select, #page-pengeluaran select,
+  #page-pemasukan .btn, #page-pengeluaran .btn{min-height:44px}
 }
 @media(max-width:640px){
   #page-pemasukan .money, #page-pengeluaran .money{width:100%}
@@ -1081,6 +1100,7 @@ html.motion-ready [data-reveal].is-visible{
         <div class="total-row"><span>Total Anak</span><span id="totalAnak">Rp0</span></div>
       </div>
     </div>
+      <div class="card" style="margin-top:12px">
       <div class="card-head"><div class="icon teal">➕</div><div><h2>Pemasukan Tambahan</h2><p>Bonus, freelance, jualan, THR — tambah/edit/hapus, total langsung ke pemasukan</p></div><span class="badge" id="badgeTambahan" style="background:#CDEDF6; color:#042A2B; border-color:#5EB1BF">Rp0</span></div>
       <div class="tmb-form" style="display:grid; gap:8px; align-items:end; margin-bottom:10px">
         <div><label style="font-size:.70rem; font-weight:700; color:var(--muted); text-transform:uppercase">Sumber</label><input class="txt" id="tmbSumber" placeholder="cth: Bonus Q3"></div>
@@ -3703,7 +3723,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-02-a';
+const APP_BUILD='2026-12-02-b';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
