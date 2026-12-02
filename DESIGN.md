@@ -1,7 +1,8 @@
-# DESIGN.md — Editorial Finance Console v2
+# DESIGN.md — Editorial Finance Console v2 + SweetTape Layer
 
 ## Arah visual
 Minimalis, padat, dan tenang seperti konsol keuangan editorial. Tidak ada keyboard visual, blob, glow, atau dekorasi yang bersaing dengan angka. Satu sistem warna, satu hierarki, satu layer parallax.
+Layer **SweetTape** (v3) dimasukkan sebagai dekorasi tipis: arc mask, display condensed, grain kertas, chip bertitik, tombol titik-titik. Tidak mengubah engine, rumus, ID, atau handler.
 
 ## Palet (sumber: `palette.ase`)
 | Peran | Hex | Catatan |
@@ -20,6 +21,8 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 --dur-2: 200ms;   /* hover/active */
 --dur-3: 360ms;   /* reveal/value pop */
 --ease-out: cubic-bezier(.22,1,.36,1);
+--font-display:"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed","Inter Tight",system-ui,sans-serif;
+--curve-depth:clamp(20px,5vw,60px);
 ```
 
 ## Layout
@@ -33,6 +36,15 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - Value pop: `MutationObserver` menambah `[data-value-pop]`; tidak menimpa `textContent`.
 - Parallax: `.ambient` saja, `translate3d(0, --py, 0)`, `py = scrollY * -0.12`, di-`rAF`.
 - `prefers-reduced-motion: reduce` → `motion-ready` tidak dipasang, parallax `none`, reveal langsung tampil.
+
+## Dekorasi SweetTape (baru, v3)
+- Arc mask (SVG inline, `--arc-curve`) di puncak panel gelap (`.sisa-card`, `#kartuJam`).
+- Display condensed kapital untuk `.page-title h2` dan `.card-head h2` (`--font-display`).
+- Grain kertas via feTurbulence inline di `.ambient::after`.
+- Chip (`.badge`, `.tag`) dengan titik-titik leader di kiri.
+- `.btn-accent` mendapat cincin titik-titik saat hover.
+- Kartu mendapat lift spring saat hover (hover-capable saja).
+- Running text/marquee: **tidak dipakai**.
 
 ## Kontras
 - Putih di `#042A2B`: aman.
