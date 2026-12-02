@@ -842,8 +842,9 @@ html.motion-ready [data-reveal].is-visible{
   #page-pemasukan .var-form-pane, #page-pengeluaran .var-form-pane{padding-right:0; padding-bottom:12px; border-right:none; border-bottom:1px solid var(--line)}
 }
 /* Touch target: di perangkat sentuh (atau layar sempit) kontrol tidak boleh
-   lebih pendek dari 44px, berapa pun lebar layarnya. Mouse tetap kompak. */
-@media(pointer:coarse), (max-width:900px){
+   lebih pendek dari 44px, berapa pun lebar layarnya. Mouse tetap kompak.
+   `any-pointer` ikut menangkap laptop hybrid yang punya layar sentuh. */
+@media(pointer:coarse), (any-pointer:coarse), (max-width:900px){
   #page-pemasukan .money, #page-pengeluaran .money,
   #page-pemasukan .qty, #page-pengeluaran .qty,
   #page-pemasukan .txt, #page-pengeluaran .txt,
@@ -3723,7 +3724,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-02-b';
+const APP_BUILD='2026-12-02-c';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
