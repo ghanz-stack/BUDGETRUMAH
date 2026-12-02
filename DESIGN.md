@@ -28,7 +28,7 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 ## Layout
 - Mobile-first. Grid 1 kolom di ≤720px, 3 kolom di ≥1100px.
 - Top nav dipakai di tablet/desktop; bottom nav 8 menu dipakai di HP.
-- Target sentuh minimal 44px pada ≤1024px; bottom nav 48px + safe-area.
+- Target sentuh minimal 44px pada perangkat sentuh (`pointer:coarse`/`any-pointer:coarse`) dan layar ≤900px; bottom nav 48px + safe-area.
 - Kartu, tabel, input, dan deck **tidak** ikut parallax.
 
 ## Motion
@@ -55,7 +55,7 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - **3 kartu tetap = 3 kolom sejajar** di desktop (default `.grid3`), 1 kolom di ≤900px. Jangan dipaksa 2 kolom: dengan 3 kartu, 2 kolom membuat kartu "Pemasukan" melar setinggi kartu "Tetap" dan kartu "Pengeluaran Anak" jadi yatim di baris kedua.
 - Kompresi hanya ritme: card padding/radius 12/14, row gap 6, total-row 8, input & tombol 36px di desktop.
 - Blok **Pemasukan Tambahan** harus berada di dalam `.card` (bukan konten telanjang di atas background). Judul + form + tabel + total = satu kartu penuh lebar.
-- Target sentuh ≥44px dipulihkan khusus ≤900px (`.money`, `.qty`, `.txt`, `select`, `.btn`) — jangan diturunkan oleh aturan kompak.
+- Target sentuh ≥44px dipulihkan pada perangkat sentuh (`pointer:coarse`/`any-pointer:coarse`) dan ≤900px (`.money`, `.qty`, `.txt`, `select`, `.btn`) — jangan diturunkan oleh aturan kompak. Mouse di desktop tetap 36px agar padat.
 
 ## Halaman Pengeluaran
 - Style: **Kerja Padat** — tabel lebih utama daripada kartu, aksi utama konsisten di kiri.
