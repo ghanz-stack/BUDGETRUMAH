@@ -801,6 +801,39 @@ html.motion-ready [data-reveal].is-visible{
   .card:hover{transform:none !important}
   .btn-accent::after{display:none}
 }
+
+/* ==========================================================================
+   VISUAL SYSTEM v4 — kompak halaman Pemasukan & Pengeluaran
+   Hanya memangkas ritme/spacing & ukuran kontrol di halaman ini.
+   Tidak menyentuh: ID, selector JS, handler, rumus, inline style, schema.
+   ========================================================================== */
+#page-pemasukan .card, #page-pengeluaran .card{border-radius:14px !important; padding:12px !important}
+#page-pemasukan .grid3, #page-pengeluaran .grid3{grid-template-columns:repeat(2,1fr) !important; gap:10px}
+@media(max-width:900px){
+  #page-pemasukan .grid3, #page-pengeluaran .grid3{grid-template-columns:1fr !important}
+}
+#page-pemasukan .card-head, #page-pengeluaran .card-head{margin-bottom:8px}
+#page-pemasukan .row, #page-pengeluaran .row{margin-bottom:6px}
+#page-pemasukan .row label, #page-pengeluaran .row label{font-size:.78rem}
+#page-pemasukan .row label span, #page-pengeluaran .row label span{font-size:.70rem}
+#page-pemasukan .total-row, #page-pengeluaran .total-row{margin-top:8px; padding-top:8px}
+#page-pemasukan .total-row span:first-child, #page-pengeluaran .total-row span:first-child{font-size:.78rem}
+#page-pemasukan .money, #page-pengeluaran .money{min-height:32px; font-size:.84rem; width:140px}
+#page-pemasukan .qty, #page-pengeluaran .qty{min-height:32px}
+#page-pemasukan .btn, #page-pengeluaran .btn{min-height:32px; font-size:.76rem}
+#page-pemasukan .tmb-form, #page-pengeluaran .tmb-form{gap:6px}
+#page-pemasukan .var-form, #page-pengeluaran .var-form{gap:6px}
+#page-pemasukan .var-table-wrap{max-height:300px !important}
+#page-pemasukan .var-layout, #page-pengeluaran .var-layout{gap:12px}
+#page-pemasukan .var-form-pane, #page-pengeluaran .var-form-pane{padding-right:12px}
+#page-pemasukan .var-list-pane, #page-pengeluaran .var-list-pane{padding:12px}
+#page-pemasukan .page-title p, #page-pengeluaran .page-title p{font-size:.76rem}
+@media(max-width:900px){
+  #page-pemasukan .var-form-pane, #page-pengeluaran .var-form-pane{padding-right:0; padding-bottom:12px; border-right:none; border-bottom:1px solid var(--line)}
+}
+@media(max-width:640px){
+  #page-pemasukan .money, #page-pengeluaran .money{width:100%}
+}
 </style>
 </head>
 <body>
