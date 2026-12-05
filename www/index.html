@@ -643,7 +643,7 @@ body{background:var(--bg); color:var(--ink); font-size:14px; -webkit-font-smooth
 .var-layout{display:grid; grid-template-columns:minmax(280px,340px) minmax(0,1fr); gap:18px; align-items:start}
 .var-form-pane{padding-right:18px; border-right:1px solid var(--line)}
 .var-list-pane{min-width:0; padding:16px; background:var(--accent-soft);
-  border:1px solid var(--accent-2); border-radius:var(--r-card)}
+  border:1px solid var(--accent-2); border-radius:var(--r-card); overflow:hidden}
 .var-list-pane .var-pane-head{margin:-16px -16px 14px; padding:12px 16px;
   background:var(--accent); border-radius:var(--r-card) var(--r-card) 0 0}
 .var-list-pane .var-pane-head h3{color:var(--accent-ink); font-size:.88rem}
@@ -1176,10 +1176,9 @@ html.motion-ready [data-reveal].is-visible{
   <!-- VARIABEL -->
   <section class="page" id="page-pengeluaran">
     <div class="page-title"><div class="icon sky">📦</div><div><h2>Pengeluaran</h2><p>Catat pengeluaran yang nominalnya beda tiap bulan. Tambah/edit/hapus, kategori auto-rekap.</p></div><span class="badge" id="badgeVariabel">Rp0 /bulan</span></div>
-    <div class="card">
-      <div class="var-layout">
-        <div class="var-pane var-form-pane">
-          <div class="var-pane-head"><h3>Tambah pengeluaran</h3><p>Satu baris untuk satu item atau estimasi bulanan.</p></div>
+    <div class="var-layout">
+      <div class="card var-input-card">
+        <div class="card-head"><div class="icon sky">➕</div><div><h2>Tambah pengeluaran</h2><p>Satu baris untuk satu item atau estimasi bulanan.</p></div></div>
           <div class="var-form" id="varForm">
             <div><label>Nama pengeluaran</label><input class="txt" id="varNama" placeholder="cth: Kuota Internet"></div>
             <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varKategori">
@@ -1200,7 +1199,7 @@ html.motion-ready [data-reveal].is-visible{
             </div>
           </div>
         </div>
-        <div class="var-pane var-list-pane">
+        <div class="var-list-pane">
           <div class="var-pane-head"><h3>Daftar pengeluaran</h3><p>Filter, ubah, atau hapus item yang sudah dicatat.</p></div>
           <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center">
             <input class="txt" id="varFilter" placeholder="🔍 Filter nama/kategori..." style="flex:1; min-width:160px; font-size:.78rem; padding:6px 10px">
@@ -1219,9 +1218,8 @@ html.motion-ready [data-reveal].is-visible{
           <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px" id="catRekap"></div>
               <div class="total-row"><span>Total Variabel per bulan</span><span id="totalVariabel">Rp0</span></div>
         </div>
-      </div>
-      <hr class="sep">
-      <div style="background:#F6FBFC; border:1px solid #5EB1BF; border-radius:12px; padding:12px">
+    </div>
+    <div class="card" style="margin-top:12px; background:#F6FBFC; border-color:#5EB1BF">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px"><span style="font-size:18px">🧾</span><b style="font-size:.9rem">Import Struk Belanja (Super Indo E-Receipt)</b><span class="badge" style="margin-left:auto">PDF → Variabel</span></div>
         <div class="muted" style="margin-bottom:8px">Format: <code>E-Receipt_*.pdf</code> Super Indo — baca <b>Tanggal, Total, Hemat</b> dan <b>item per baris</b> (nama, qty, harga, hemat). Pilih <b>Import per Item</b> untuk catat tiap baris sebagai 1 pengeluaran. File diproses lokal (tidak upload).</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
@@ -1234,7 +1232,6 @@ html.motion-ready [data-reveal].is-visible{
         <div id="strukRekap" style="margin-top:8px"></div>
 <div id="strukPreview" style="margin-top:10px; overflow:auto; max-height:320px; border:1px solid #CDEDF6; border-radius:10px; background:#fff; display:none"></div>
         <div class="muted" style="margin-top:6px">Format tiap item yang disimpan: <code>{nama:"AYAM SAYAP UJUNG", kategori:"Belanja Kebutuhan", nominal:13180, periode:"Bulanan Variabel", ket:"QTY 220"}</code> — <b>nominal = harga per item setelah dikurangi hemat/diskon</b>. Langsung masuk tabel di atas &amp; ikut hitung Sisa Alokasi.</div>
-      </div>
     </div>
   </section>
 
@@ -3786,7 +3783,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-05-b';
+const APP_BUILD='2026-12-05-c';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
