@@ -70,5 +70,9 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - **Mobile (≤640px): tabel daftar berubah jadi kartu baris.** Header tabel disembunyikan dan tiap `<td>` diberi label `::before` (Nama/Kategori/Harga/Periode/Keterangan/Aksi lewat `nth-child`, jadi jangan ubah urutan kolom). Tidak boleh ada `min-width:580px` yang memaksa geser horizontal. Baris kosong tetap punya petunjuk (`.var-table tbody:empty::after`).
 - Pemasukan Tambahan memakai pola kartu baris yang sama (`#tmbTable`) di ≤640px.
 
+## Penamaan kategori
+- Pos alokasi pertama bernama **Belanja Kebutuhan** (dulu "Belanja Dapur & Masak"). Nama lama tetap ada di `KATEGORI_LAMA_MAP` dan dinormalkan oleh `normalisasiKategori()` — jangan hapus pemetaan itu, karena data lama ada di localStorage, backup, dan Firestore.
+- Singkatan tampilan (legend donut, deck, export) memakai "Kebutuhan".
+
 ## QA minimum
 375 / 768 / 1280 px, tanpa overflow horizontal; reduced-motion aktif; console error = 0; regresi rumus sisa 26/26 PASS.
