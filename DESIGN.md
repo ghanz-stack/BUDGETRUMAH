@@ -28,7 +28,9 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 ## Layout
 - Mobile-first. Grid 1 kolom di ≤720px, 3 kolom di ≥1100px.
 - Top nav dipakai di tablet/desktop; bottom nav 8 menu dipakai di HP.
-- Target sentuh minimal 44px pada perangkat sentuh (`pointer:coarse`/`any-pointer:coarse`) dan layar ≤900px; bottom nav 48px + safe-area.
+- **Navigasi mengambang:** `.nav-wrap` sticky di atas (desktop/tablet), `.bottom-nav` fixed di bawah (≤720px). Jangan menimpa keduanya dengan `position:relative`; jangan pasang `overflow-x:hidden` di `body`/`html` karena itu membuat body jadi scroll container dan mematikan sticky. Pakai `overflow-x:clip` (dengan `hidden` sebagai fallback).
+- `.wrap` wajib punya padding bawah ≥ tinggi bottom nav + safe-area (96px) supaya konten terakhir tidak tertutup menu.
+- Target sentuh minimal 44px pada perangkat sentuh (`pointer:coarse`/`any-pointer:coarse`) dan layar ≤900px; bottom nav 48px + safe-area; tombol aksi baris (`.btn-icon` edit/hapus) 44px di ≤720px.
 - Kartu, tabel, input, dan deck **tidak** ikut parallax.
 
 ## Motion
@@ -65,6 +67,8 @@ Pendukung netral: `#F6FBFC`, `#F4F8F9`, `#BFDCE3`, `#FBE6DF`, `#FCE9DF`, `#4A666
 - Daftar pengeluaran adalah kartu besar bermist-teal (`--accent-soft` = `#CDEDF6`), border teal (`--accent-2` = `#5EB1BF`), header ink (`--accent` = `#042A2B`) dengan teks putih. Tabel tetap putih agar angka mudah dipindai.
 - `.var-list-pane` padding 12px **wajib** diimbangi `.var-pane-head` margin `-12px -12px 12px`; kalau tidak, pita header menjorok keluar sudut kartu.
 - Impor struk tetap penuh lebar di bawah kedua panel.
+- **Mobile (≤640px): tabel daftar berubah jadi kartu baris.** Header tabel disembunyikan dan tiap `<td>` diberi label `::before` (Nama/Kategori/Harga/Periode/Keterangan/Aksi lewat `nth-child`, jadi jangan ubah urutan kolom). Tidak boleh ada `min-width:580px` yang memaksa geser horizontal. Baris kosong tetap punya petunjuk (`.var-table tbody:empty::after`).
+- Pemasukan Tambahan memakai pola kartu baris yang sama (`#tmbTable`) di ≤640px.
 
 ## QA minimum
 375 / 768 / 1280 px, tanpa overflow horizontal; reduced-motion aktif; console error = 0; regresi rumus sisa 26/26 PASS.

@@ -19,12 +19,14 @@ Webapp satu file (`www/index.html`) untuk planner keuangan keluarga. Pekerjaan t
 - Fixture QA: pemasukan `8.900.000`, anak `577.000`, variabel `1.712.000` → sisa `1.611.000`.
 
 ## Negara saat ini
-- `APP_BUILD = 2026-12-02-c`.
+- `APP_BUILD = 2026-12-05-a`.
 - UI v2: `VISUAL SYSTEM v2 — "Editorial Finance Console"`.
 - UI v3 (SweetTape): `VISUAL SYSTEM v3` — arc mask, `--font-display` condensed, grain feTurbulence, chip leader titik-titik, `.btn-accent` cincin titik-titik. Running text/marquee: **TIDAK dipakai**.
 - UI v4 (kompak): `VISUAL SYSTEM v4` — kompresi ritme/spacing/ukuran control untuk `#page-pemasukan` & `#page-pengeluaran` (card padding 12, row margin 6, money 140px/min-h 36, btn min-h 36, var-form gap 6) + touch target 44px via `@media(pointer:coarse), (any-pointer:coarse), (max-width:900px)`. CSS-only; tidak menyentuh ID/handler/rumus/inline style.
 - Fix v4 (build `b`): grid Pemasukan **tidak** dipaksa 2 kolom lagi (3 kartu tetap 3 kolom, ≤900px 1 kolom); blok **Pemasukan Tambahan** dibungkus `.card` (sebelumnya telanjang, sumber tampilan "berantakan"); `.var-pane-head` margin diselaraskan dengan padding pane 12px (`-12px -12px 12px`).
 - QA v4-fix: 1280/768/375 → `overflowX = 0`, 0 overlap antar blok, 1 kolom ≤900px, target sentuh 0 yang <44px di 768/375.
+- **v5 (build `2026-12-05-a`): menu kembali mengambang + mobile tidak terpotong.** Penyebab menu "tidak floating": aturan layer v4 menimpa `.nav-wrap`/`.bottom-nav` jadi `position:relative`; `body{overflow-x:hidden}` juga mematikan `position:sticky`. Perbaikan: aturan itu dibatasi ke `.header/.wrap/#periodeBanner/#periodeModal`, `html,body` pakai `overflow-x:clip`, `.wrap` padding bawah 96px. Tabel Pengeluaran & Pemasukan Tambahan (≤640px) jadi kartu baris berlabel, tanpa `min-width:580px`/geser horizontal; keadaan kosong tetap punya teks. `.btn-icon` 44px di ≤720px.
+- QA v5 (375 × 812, vw 360): semua 8 halaman `bad past-viewport = 0` (kecuali tabel laporan-alokasi yang memang di dalam `div[style*="overflow:auto"]` dan deck carousel — keduanya scroll/geser by design); baris Pengeluaran dengan teks panjang tetap muat (row 276px, `right` 318 < 360); sticky nav `afterTop = 0`; bottom nav fixed 61px, jarak konten terakhir ke menu 47px; target sentuh <44px = 0 termasuk `.btn-icon` (44×44). Tambah/edit/hapus Pengeluaran & Pemasukan Tambahan tetap berfungsi (dialog konfirmasi hapus muncul).
 - Palet dari `C:\Users\Administrator\Downloads\palette.ase` sudah dipetakan ke seluruh CSS/inline/style hasil render JS.
 - Baseline engine/report ada di commit `e0efc0b` dan sudah ter-push.
 - File uji penting:
