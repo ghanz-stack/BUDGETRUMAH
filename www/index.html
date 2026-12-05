@@ -1063,7 +1063,7 @@ html.motion-ready [data-reveal].is-visible{
     <div class="grid3" style="margin-top:14px">
       <div class="card"><div class="card-head"><div class="icon sky">💸</div><div><h2>Pengeluaran</h2><p id="dashVarCount">0 pos</p></div></div><div class="big" id="dashVarTotal">Rp0</div><div class="muted">Total per bulan</div><button class="btn btn-soft" style="width:100%; margin-top:10px" onclick="goPage('pengeluaran')">Kelola Variabel →</button></div>
       <div class="card"><div class="card-head"><div class="icon orange">🎯</div><div><h2>Rencana</h2><p id="dashRenCount">0 target</p></div></div><div class="big" id="dashRenTotal">Rp0</div><div class="muted">Cicilan tabung /bulan</div><button class="btn btn-soft" style="width:100%; margin-top:10px" onclick="goPage('rencana')">Kelola Rencana →</button></div>
-      <div class="card"><div class="card-head"><div class="icon emerald">🍳</div><div><h2>Alokasi</h2><p id="dashAlokasiPct">0% terpakai</p></div></div><div class="big" id="dashAlokasiTotal">Rp0</div><div class="muted">Dapur + jajan + tabung</div><button class="btn btn-soft" style="width:100%; margin-top:10px" onclick="goPage('alokasi')">Atur Alokasi →</button></div>
+      <div class="card"><div class="card-head"><div class="icon emerald">🍳</div><div><h2>Alokasi</h2><p id="dashAlokasiPct">0% terpakai</p></div></div><div class="big" id="dashAlokasiTotal">Rp0</div><div class="muted">Kebutuhan + jajan + tabung</div><button class="btn btn-soft" style="width:100%; margin-top:10px" onclick="goPage('alokasi')">Atur Alokasi →</button></div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -1183,10 +1183,10 @@ html.motion-ready [data-reveal].is-visible{
           <div class="var-form" id="varForm">
             <div><label>Nama pengeluaran</label><input class="txt" id="varNama" placeholder="cth: Kuota Internet"></div>
             <div><label>Kategori <span title="Pengeluaran mengurangi alokasi yang sesuai — wajib salah satu dari 8 alokasi, atau 'Tabungan' kalau dananya ditarik dari saldo tabungan" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varKategori">
-              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
+              <option>Belanja Kebutuhan</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
             </select></div>
             <div id="varTujuanWrap" style="display:none"><label>🏦 Alokasi tujuan <span>— dari 8 pos alokasi mana dananya diambil</span></label><select id="varTujuan">
-              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option>
+              <option>Belanja Kebutuhan</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option>
             </select></div>
             <div><label>Harga per Item (Rp) <span title="Yang dicatat untuk 1 item pembelian. Kalau struk di-import per item, isi ini = harga item SETELAH dikurangi hemat/diskon. Example: AYAM SAYAP UJUNG, QTY 220, 14.940 - 1.760 hemat = 13.180" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><input class="txt" id="varNominal" inputmode="numeric" placeholder="13180"></div>
             <div><label>Periode <span title="Bulanan=tap bulan nominal tetap | Bulanan Variabel=tap bulan nominal beda (isi estimasi) | Tidak Tentu=insidental, isi estimasi/bulan atau 0 | Tahunan=1x/tahun auto ÷12" style="cursor:help; border:1px solid var(--border); border-radius:50%; width:16px; height:16px; display:inline-grid; place-items:center; font-size:10px; background:#F6FBFC">?</span></label><select id="varPeriode">
@@ -1206,7 +1206,7 @@ html.motion-ready [data-reveal].is-visible{
             <input class="txt" id="varFilter" placeholder="🔍 Filter nama/kategori..." style="flex:1; min-width:160px; font-size:.78rem; padding:6px 10px">
             <select id="varFilterKat" class="txt" style="width:180px; font-size:.78rem; padding:6px 8px">
               <option value="">Semua kategori</option>
-              <option>Belanja Dapur & Masak</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
+              <option>Belanja Kebutuhan</option><option>Jajan / Rekreasi</option><option>Skincare / Personal Care</option><option>Kuota</option><option>Uang Pegangan Will</option><option>Uang Pegangan Istri</option><option>Laundry</option><option>ART</option><option>Tabungan</option>
             </select>
           </div>
           <div class="var-table-wrap" style="overflow:auto; border:1px solid var(--border); border-radius:12px; max-height:320px">
@@ -1233,7 +1233,7 @@ html.motion-ready [data-reveal].is-visible{
         </div>
         <div id="strukRekap" style="margin-top:8px"></div>
 <div id="strukPreview" style="margin-top:10px; overflow:auto; max-height:320px; border:1px solid #CDEDF6; border-radius:10px; background:#fff; display:none"></div>
-        <div class="muted" style="margin-top:6px">Format tiap item yang disimpan: <code>{nama:"AYAM SAYAP UJUNG", kategori:"Belanja Dapur &amp; Masak", nominal:13180, periode:"Bulanan Variabel", ket:"QTY 220"}</code> — <b>nominal = harga per item setelah dikurangi hemat/diskon</b>. Langsung masuk tabel di atas &amp; ikut hitung Sisa Alokasi.</div>
+        <div class="muted" style="margin-top:6px">Format tiap item yang disimpan: <code>{nama:"AYAM SAYAP UJUNG", kategori:"Belanja Kebutuhan", nominal:13180, periode:"Bulanan Variabel", ket:"QTY 220"}</code> — <b>nominal = harga per item setelah dikurangi hemat/diskon</b>. Langsung masuk tabel di atas &amp; ikut hitung Sisa Alokasi.</div>
       </div>
     </div>
   </section>
@@ -1268,7 +1268,7 @@ html.motion-ready [data-reveal].is-visible{
 
   <!-- ALOKASI -->
   <section class="page" id="page-alokasi">
-    <div class="page-title"><div class="icon emerald">🍳</div><div><h2>Alokasi Sisa Bersih</h2><p>Dari sisa bersih — 8 poin: Dapur, Jajan, Skincare, Kuota, Will, Istri, Laundry, ART</p></div><span class="badge" id="pctAlokasi">0%</span></div>
+    <div class="page-title"><div class="icon emerald">🍳</div><div><h2>Alokasi Sisa Bersih</h2><p>Dari sisa bersih — 8 poin: Kebutuhan, Jajan, Skincare, Kuota, Will, Istri, Laundry, ART</p></div><span class="badge" id="pctAlokasi">0%</span></div>
     <div class="card" style="margin-bottom:12px; border-left:4px solid #042A2B">
       <div class="card-head"><div class="icon teal">📌</div><div><h2>Acuan — Tabungan & Anak</h2><p>Live dari Menu Pemasukan, jadi dasar hitung alokasi</p></div><button class="btn btn-soft" style="margin-left:auto; padding:6px 10px; font-size:.76rem" onclick="goPage('pemasukan')">✏️ Edit di Pemasukan</button></div>
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px" class="rekap-grid">
@@ -1301,7 +1301,7 @@ html.motion-ready [data-reveal].is-visible{
           <div class="muted" style="font-size:.76rem">Ini bukan terkunci — total alokasi sudah Rp<span id="overSelisih">0</span> melebihi sisa bersih. Turunkan salah satu alokasi dulu untuk bisa menambah yang lain.</div>
         </div>
         <div class="row" style="flex-direction:column; align-items:stretch; gap:6px">
-          <div style="display:flex; justify-content:space-between"><label>🥦 Belanja Dapur & Masak</label><input class="money" id="alDapur" inputmode="numeric" style="width:140px"></div>
+          <div style="display:flex; justify-content:space-between"><label>🥦 Belanja Kebutuhan</label><input class="money" id="alDapur" inputmode="numeric" style="width:140px"></div>
           <input type="range" class="slider" id="slDapur" min="0" max="4000000" step="50000">
         
         
@@ -2511,20 +2511,28 @@ function drawDonut(values, colors){
 const ALOKASI_IDS=["alDapur","alCemilan","alTabungan","alCadangan","alWill","alIstri","alLaundry","alART"];
 const ALOKASI_SLIDERS=["slDapur","slCemilan","slTabungan","slCadangan","slWill","slIstri","slLaundry","slART"];
 // Kategori pengeluaran WAJIB salah satu dari 8 alokasi — tidak boleh ada di luar alokasi
-const ALOKASI_KATEGORI=['Belanja Dapur & Masak','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
-const ALOKASI_MAP={alDapur:'Belanja Dapur & Masak',alCemilan:'Jajan / Rekreasi',alTabungan:'Skincare / Personal Care',alCadangan:'Kuota',alWill:'Uang Pegangan Will',alIstri:'Uang Pegangan Istri',alLaundry:'Laundry',alART:'ART'};
-// migrasi kategori lama (di luar 8 alokasi) → Kuota sebagai catch-all
-const KATEGORI_LAMA_MAP={'Komunikasi':'Kuota','Kendaraan':'Kuota','Pajak & STNK':'Kuota','Anak & Susu':'Kuota','Pendidikan':'Kuota','Perawatan':'Skincare / Personal Care','Langganan':'Kuota','Lainnya':'Kuota','Belanja Bulanan':'Belanja Dapur & Masak','Belanja Dapur':'Belanja Dapur & Masak'};
+const ALOKASI_KATEGORI=['Belanja Kebutuhan','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
+const ALOKASI_MAP={alDapur:'Belanja Kebutuhan',alCemilan:'Jajan / Rekreasi',alTabungan:'Skincare / Personal Care',alCadangan:'Kuota',alWill:'Uang Pegangan Will',alIstri:'Uang Pegangan Istri',alLaundry:'Laundry',alART:'ART'};
+// Migrasi kategori lama → 8 alokasi. Nama "Belanja Dapur & Masak"/"Belanja Dapur"
+// masih muncul di data lama (localStorage, backup, Firestore), jadi WAJIB tetap
+// dipetakan ke "Belanja Kebutuhan" — jangan dihapus dari map ini.
+const KATEGORI_LAMA_MAP={'Komunikasi':'Kuota','Kendaraan':'Kuota','Pajak & STNK':'Kuota','Anak & Susu':'Kuota','Pendidikan':'Kuota','Perawatan':'Skincare / Personal Care','Langganan':'Kuota','Lainnya':'Kuota','Belanja Bulanan':'Belanja Kebutuhan','Belanja Dapur':'Belanja Kebutuhan','Belanja Dapur & Masak':'Belanja Kebutuhan'};
+// Satu tempat untuk menormalkan kategori (dan tujuan tabungan) dari data lama.
+function normalisasiKategori(v){
+  if(!v || typeof v!=='object') return false;
+  let ubah=false;
+  if(v.kategori==='Cadangan Dana'){ v.kategori='Kuota'; ubah=true; }
+  else if(v.kategori!==KATEGORI_TABUNGAN && !ALOKASI_KATEGORI.includes(v.kategori)){
+    v.kategori=KATEGORI_LAMA_MAP[v.kategori]||'Kuota'; ubah=true;
+  }
+  if(v.tujuan && KATEGORI_LAMA_MAP[v.tujuan]){ v.tujuan=KATEGORI_LAMA_MAP[v.tujuan]; ubah=true; }
+  return ubah;
+}
 // migrasi kategori lama → 8 alokasi (pengeluaran tidak boleh di luar alokasi).
 // Harus di SINI (setelah konstanta dideklarasikan) — kalau dipindah ke atas, kena TDZ.
 try{
   let changed=false;
-  variabel.forEach(v=>{
-    if(v.kategori==='Cadangan Dana'){ v.kategori='Kuota'; changed=true; }
-    else if(v.kategori!==KATEGORI_TABUNGAN && !ALOKASI_KATEGORI.includes(v.kategori)){
-      v.kategori=KATEGORI_LAMA_MAP[v.kategori]||'Kuota'; changed=true;
-    }
-  });
+  variabel.forEach(v=>{ if(normalisasiKategori(v)) changed=true; });
   if(changed){ localStorage.setItem('budget-variabel', JSON.stringify(variabel)); }
 }catch(e){ console.warn('[migrasi kategori] gagal', e); }
 function isAlokasiLocked(){ try{ return localStorage.getItem('budget-alokasi-locked')==='1'; }catch(e){ return false; } }
@@ -2784,8 +2792,8 @@ const isOverAll = totalAlokasiForPagar > sisaAlokasi;
   const valsDraw = sisaBelum>0 ? [...valsAlok, sisaBelum] : valsAlok;
   const colsDraw = sisaBelum>0 ? ['#042A2B','#5EB1BF','#042A2B','#042A2B','#5EB1BF','#5EB1BF','#EF7B45','#EF7B45','#BFDCE3'] : ['#042A2B','#5EB1BF','#042A2B','#042A2B','#5EB1BF','#5EB1BF','#EF7B45','#EF7B45'];
   drawDonut(valsDraw, colsDraw);
-  const labels=['Dapur & Masak','Jajan/Rekreasi','Skincare','Kuota','Will','Istri','Laundry','ART'];
-  const mapKat={0:'Belanja Dapur & Masak',1:'Jajan / Rekreasi',2:'Skincare / Personal Care',3:'Kuota',4:'Uang Pegangan Will',5:'Uang Pegangan Istri',6:'Laundry',7:'ART'};
+  const labels=['Kebutuhan','Jajan/Rekreasi','Skincare','Kuota','Will','Istri','Laundry','ART'];
+  const mapKat={0:'Belanja Kebutuhan',1:'Jajan / Rekreasi',2:'Skincare / Personal Care',3:'Kuota',4:'Uang Pegangan Will',5:'Uang Pegangan Istri',6:'Laundry',7:'ART'};
   const legendHtml = labels.map((l,i)=> {
     const v=valsAlok[i]||0;
     const kat=mapKat[i];
@@ -3136,7 +3144,7 @@ document.getElementById('btnExport').addEventListener('click', async ()=>{
   t+=`Total Rencana: ${rp(totalRencana)}/bln\n`;
   t+=`Sisa Bersih: ${rp(sisaBersih)}\n`;
   t+=`Sisa Akhir: ${rp(getSisaBersihNow())}\n`;
-  t+=`Alokasi: Dapur ${rp(num("alDapur"))} | Jajan ${rp(num("alCemilan"))} | Skincare ${rp(num("alTabungan"))} | Cadangan ${rp(num("alCadangan"))} | Will ${rp(num("alWill"))} | Istri ${rp(num("alIstri"))} | Laundry ${rp(num("alLaundry"))} | ART ${rp(num("alART"))}\n`;
+  t+=`Alokasi: Kebutuhan ${rp(num("alDapur"))} | Jajan ${rp(num("alCemilan"))} | Skincare ${rp(num("alTabungan"))} | Cadangan ${rp(num("alCadangan"))} | Will ${rp(num("alWill"))} | Istri ${rp(num("alIstri"))} | Laundry ${rp(num("alLaundry"))} | ART ${rp(num("alART"))}\n`;
   await saveFileCapacitorOrBrowser('rekap-budget-lengkap.txt', t, 'text/plain');
 });
 
@@ -3778,7 +3786,7 @@ setTimeout(()=>{ updateHeaderSubtitle(); updateDataUI(); }, 80);
 // perubahan berikutnya (termasuk perbaikan parser struk) tidak pernah sampai.
 // STAMP ini dipaksa naik setiap rilis. Kalau perangkat menemukan STAMP berbeda,
 // ia membersihkan semua cache + service worker lama lalu reload sekali.
-const APP_BUILD='2026-12-05-a';
+const APP_BUILD='2026-12-05-b';
 (function(){
   try{
     const prev=localStorage.getItem('budget-app-build');
@@ -4177,11 +4185,11 @@ document.getElementById('btnClearStruk')?.addEventListener('click', ()=>{ strukP
 document.getElementById('strukCalcModeProbe')?.addEventListener('change', e=>{ strukCalcMode=e.target.value; renderStrukPreview(); });
 // === IMPORT PER ITEM: 1 baris struk = 1 baris Pengeluaran ===
 // Nama  : AYAM SAYAP UJUNG
-// Kategori : Belanja Dapur & Masak
+// Kategori : Belanja Kebutuhan
 // Periode  : Bulanan Variabel
 // Harga per Item : 13.180   (= 14.940 - 1.760 hemat)
 // Keterangan : QTY 220
-const STRUK_ITEM_KATEGORI='Belanja Dapur & Masak';
+const STRUK_ITEM_KATEGORI='Belanja Kebutuhan';
 const STRUK_ITEM_PERIODE='Bulanan Variabel';
 function importStrukItem(){
   const rows=[];
@@ -4543,7 +4551,13 @@ function applyDataSilent(obj){
       Object.keys(d).forEach(k=>{ const el=document.getElementById(k); if(!el) return; if(document.activeElement===el) return; el.value = (["incWill","incWife","fixBensin","fixCicilan","fixRumah","popokHarga","susuHarga","alDapur","alCemilan","alTabungan","alCadangan","alWill","alIstri","alLaundry","alART","mutasiTabungan"].includes(k) ? fmtRibuan(d[k]) : d[k]); });
     }catch(e){}
     try{ pemasukanTambahan=JSON.parse(localStorage.getItem('budget-tambahan')||'[]'); renderTambahan(); }catch(e){}
-    try{ variabel=JSON.parse(localStorage.getItem('budget-variabel')||'[]'); renderVariabel(); }catch(e){}
+    try{
+      variabel=JSON.parse(localStorage.getItem('budget-variabel')||'[]');
+      // Data dari device lain bisa masih memakai nama kategori lama.
+      let _chg=false; variabel.forEach(v=>{ if(normalisasiKategori(v)) _chg=true; });
+      if(_chg) localStorage.setItem('budget-variabel', JSON.stringify(variabel));
+      renderVariabel();
+    }catch(e){}
     try{ rencana=JSON.parse(localStorage.getItem('budget-rencana')||'[]'); renderRencana(); }catch(e){}
     try{ customModes=JSON.parse(localStorage.getItem('budget-modes')||'[]'); renderCustomModes(); }catch(e){}
     try{ tetapSessions=JSON.parse(localStorage.getItem('budget-tetap-sessions')||'[]'); renderTetapSessions(); }catch(e){}
@@ -5153,8 +5167,8 @@ function renderDeck(){
   document.getElementById('deckKeluarTotal').textContent=rp(snap.fixed + snap.anak + snap.varTot);
 
   // Alokasi
-  const alMap=['Dapur & Masak','Jajan/Rekreasi','Skincare','Kuota','Will','Istri','Laundry','ART'];
-  const alKat=['Belanja Dapur & Masak','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
+  const alMap=['Kebutuhan','Jajan/Rekreasi','Skincare','Kuota','Will','Istri','Laundry','ART'];
+  const alKat=['Belanja Kebutuhan','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
   const alId=['alDapur','alCemilan','alTabungan','alCadangan','alWill','alIstri','alLaundry','alART'];
   const alVals=alId.map(id=> (snap.alokasi||{})[({alDapur:'dapur',alCemilan:'rekreasi',alTabungan:'skincare',alCadangan:'cadangan',alWill:'will',alIstri:'istri',alLaundry:'laundry',alART:'art'})[id]] || 0);
   // GRUP 1 — Alokasi Tetap (Pengeluaran Tetap + Anak) — kepotong sebelum dibagi
@@ -5229,7 +5243,7 @@ function renderDeck(){
   if(rekom){
     let txt='';
     if(snap.sisa<0) txt='⚠️ OVERBUDGET — kurangi Alokasi atau Pengeluaran variabel. Prioritaskan potong Jajan/Rekreasi & Skincare.';
-    else if(snap.sisa < snap.base*0.1) txt='⚠️ Sisa tipis — pertimbangkan hemat di Dapur atau tunda Rencana.';
+    else if(snap.sisa < snap.base*0.1) txt='⚠️ Sisa tipis — pertimbangkan hemat di Kebutuhan atau tunda Rencana.';
     else txt='✅ Sehat — sisa '+Math.round(snap.sisa/snap.base*100)+'%. Pertahankan alokasi & lanjutkan tabungan rencana.';
     if(snap.varTot > snap.base*0.3) txt+=' Variabel tinggi — cek kategori terbesar.';
     rekom.textContent=txt;
@@ -5323,7 +5337,7 @@ document.getElementById('btnExportLaporan')?.addEventListener('click', async ()=
   txt+=`${_ar.map(r=>`${r.k}${(r.qty&&r.hrg)?` ${r.qty} ${r.unit}×${rp(r.hrg)}`:''}=${rp(rowVal(r))}`).join(' | ')||'Anak: -'}\n`;
   txt+=`\n=== PENGELUARAN PER ALOKASI (terpakai / sisa) ===\n`;
   const _alId=['alDapur','alCemilan','alTabungan','alCadangan','alWill','alIstri','alLaundry','alART'];
-  const _alKat=['Belanja Dapur & Masak','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
+  const _alKat=['Belanja Kebutuhan','Jajan / Rekreasi','Skincare / Personal Care','Kuota','Uang Pegangan Will','Uang Pegangan Istri','Laundry','ART'];
   _alId.forEach((id,i)=>{
     const v=((snap.alokasi||{})[ALOKASI_KUNCI[id]])||0;
     const ter=(snap.terpakaiByAlokasi||{})[id]||0;
@@ -5338,7 +5352,7 @@ document.getElementById('btnExportLaporan')?.addEventListener('click', async ()=
   snap.variabel.forEach(v=> txt+=`- ${v.nama} [${v.kategori}${v.tujuan? ' → '+v.tujuan : ''}] ${rp(v.periode==="Tahunan"?Math.round(v.nominal/12):v.nominal)} — ${v.ket}\n`);
   txt+=`Rencana: ${rp(snap.renTot)}/bln\n`;
   snap.rencana.forEach(r=> txt+=`- ${r.nama} Target ${rp(r.target)} Terkumpul ${rp(r.terkumpul)} Kurang ${rp(Math.max(0,r.target-r.terkumpul))}\n`);
-  txt+=`Alokasi 8: Dapur ${rp(snap.alokasi.dapur)} | Jajan ${rp(snap.alokasi.rekreasi)} | Skincare ${rp(snap.alokasi.skincare)} | Kuota ${rp(snap.alokasi.cadangan)} | Will ${rp(snap.alokasi.will)} | Istri ${rp(snap.alokasi.istri)} | Laundry ${rp(snap.alokasi.laundry)} | ART ${rp(snap.alokasi.art||0)}\n`;
+  txt+=`Alokasi 8: Kebutuhan ${rp(snap.alokasi.dapur)} | Jajan ${rp(snap.alokasi.rekreasi)} | Skincare ${rp(snap.alokasi.skincare)} | Kuota ${rp(snap.alokasi.cadangan)} | Will ${rp(snap.alokasi.will)} | Istri ${rp(snap.alokasi.istri)} | Laundry ${rp(snap.alokasi.laundry)} | ART ${rp(snap.alokasi.art||0)}\n`;
   txt+=`Terpakai: ${rp(snap.terpakaiAll)} | Sisa: ${rp(snap.sisa)}\n`;
   await saveFileCapacitorOrBrowser((key==='__ALL__'? 'rekap-semua-periode' : 'laporan-'+key)+'.txt', txt, 'text/plain');
 });
@@ -5372,7 +5386,7 @@ setTimeout(initLaporan, 600);
 // sehingga PASTI sama dengan "Sisa Alokasi" di halaman Alokasi.
 // ============================================================
 const LAP_ALOK_META=[
-  {id:'alDapur',    key:'dapur',    ico:'\u{1F957}', nama:'Belanja Dapur & Masak',  warna:'#042A2B'},
+  {id:'alDapur',    key:'dapur',    ico:'\u{1F957}', nama:'Belanja Kebutuhan',  warna:'#042A2B'},
   {id:'alCemilan',  key:'rekreasi', ico:'\u{1F3A1}', nama:'Jajan / Rekreasi',        warna:'#EF7B45'},
   {id:'alTabungan', key:'skincare', ico:'✨',  nama:'Skincare / Personal Care', warna:'#5EB1BF'},
   {id:'alCadangan', key:'cadangan', ico:'\u{1F4E6}', nama:'Kuota',                   warna:'#5EB1BF'},
